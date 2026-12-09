@@ -35,11 +35,12 @@
       <div class="tb-tools">
         <button class="tb-btn" id="tourBtn" title="Show me around (F1)"><i data-icon="bulb"></i></button>
         <button class="tb-btn" id="miniBtn" title="Mini mode (Ctrl+M)"><i data-icon="minimize"></i></button>
+        <button class="tb-btn quit-btn" id="quitBtn" title="Quit ROcat completely (Ctrl+Q)"><i data-icon="power"></i></button>
       </div>
       <div class="win-btns">
         <button onclick="api('win_minimize')" title="Minimize"><i data-icon="min"></i></button>
         <button onclick="api('win_toggle_max')" title="Maximize"><i data-icon="max"></i></button>
-        <button class="close" onclick="api('win_close')" title="Close"><i data-icon="x"></i></button>
+        <button class="close" id="closeBtn" onclick="api('win_close')" title="Close"><i data-icon="x"></i></button>
       </div>
     </header>
     <div id="pages">

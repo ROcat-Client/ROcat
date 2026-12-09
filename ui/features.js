@@ -419,7 +419,7 @@ function bindSettingsExtra(pg, save) {
   const on = (id, key, after) => { const el = $('#' + id, pg); if (el) el.onchange = e => { save({ [key]: e.target.checked }); after && after(e.target.checked); }; };
   on('xSeason', 'autoSeasons', async v => { if (v) { const r = await api('auto_season'); if (r.message) { toast(r.message, 'ok'); await refresh(false); } } });
   on('xDiscord', 'discord', v => $('.discord-id', pg)?.classList.toggle('hide', !v));
-  on('xNotify', 'notify'); on('xTray', 'closeToTray'); on('xOnTop', 'miniOnTop'); on('xUpd', 'autoUpdate');
+  on('xNotify', 'notify'); on('xTray', 'closeToTray', () => syncCloseTitle()); on('xOnTop', 'miniOnTop'); on('xUpd', 'autoUpdate');
   const did = $('#xDiscordId', pg); if (did) did.oninput = debounce(() => save({ discordAppId: did.value.trim() }), 400);
   const dt = $('#xDiscordTest', pg); if (dt) dt.onclick = async () => { const r = await api('discord_test'); toast(r.ok ? 'Check your Discord profile for 15 seconds' : r.error, r.ok ? 'ok' : 'error'); };
   const repo = $('#xRepo', pg); repo.oninput = debounce(() => save({ updateRepo: repo.value.trim() }), 500);
@@ -458,7 +458,8 @@ function renderMini() {
   el.innerHTML = `
     <div class="mini-top pywebview-drag-region"><div class="logo"><img src="${$('#logoImg').src}"></div><b>ROcat</b><span class="chip">${S.st.running} running</span><div class="grow"></div>
       <button class="tb-btn ${F.pinned ? 'on' : ''}" id="mnPin" title="Keep on top (Ctrl+P)">${ic('pin')}</button>
-      <button class="tb-btn" id="mnExit" title="Back to full size (Ctrl+M)">${ic('expand')}</button></div>
+      <button class="tb-btn" id="mnExit" title="Back to full size (Ctrl+M)">${ic('expand')}</button>
+      <button class="tb-btn quit-btn" onclick="quitApp()" title="Quit ROcat completely (Ctrl+Q)">${ic('power')}</button></div>
     ${purr ? `<div class="mini-launch"><div class="muted" style="font-size:11px">${a ? esc(accName(a)) : 'No account'} · ${esc(l?.name || 'Roblox default')}</div>
       <button class="launch-big" id="mnLaunch"><span class="lb-fill"></span><span class="lb-text">LAUNCH</span><small class="lb-sub"></small></button><button class="btn sm lb-close" id="mnClose">${ic('power')}Close</button></div>`
       : `<div class="mini-presets">${S.st.presets.slice(0, 6).map(p => `<button class="mini-p" onclick="launchPreset('${p.id}')">${ic('play')}<span>${esc(p.name)}</span><small>${p.accounts.length}</small></button>`).join('')}</div>
@@ -480,10 +481,22 @@ function renderMini() {
   }
 }
 
+/* ============================================================ quit */
+async function quitApp() {
+  const n = S.st.accounts.filter(a => ALIVE.includes(a.status)).length;
+  if (n && !await confirmBox('Quit ROcat?', `Your ${n} Roblox window${n > 1 ? 's' : ''} stay open, but auto-rejoin, schedules and notifications stop until you start ROcat again.`, 'Quit')) return;
+  document.body.classList.add('quitting');
+  setTimeout(() => api('quit_app'), 180);
+}
+function syncCloseTitle() {
+  const b = $('#closeBtn');
+  if (b) b.title = S.st.settings.closeToTray !== false ? 'Close (ROcat keeps running in the tray)' : 'Close';
+}
+
 /* ============================================================ keyboard shortcuts */
 const SHORTCUTS = [
   ['Ctrl+L', 'Launch'], ['Ctrl+T', 'Tile Roblox windows'], ['Ctrl+K', 'Search accounts'], ['Ctrl+1…9', 'Go to page'],
-  ['Ctrl+Tab', 'Switch side'], ['Ctrl+M', 'Mini mode'], ['Ctrl+P', 'Keep mini on top'], ['Ctrl+Shift+L', 'Lock ROcat'], ['F1', 'Tutorial'], ['Esc', 'Close popups'],
+  ['Ctrl+Tab', 'Switch side'], ['Ctrl+M', 'Mini mode'], ['Ctrl+Q', 'Quit ROcat'], ['Ctrl+P', 'Keep mini on top'], ['Ctrl+Shift+L', 'Lock ROcat'], ['F1', 'Tutorial'], ['Esc', 'Close popups'],
 ];
 document.addEventListener('keydown', e => {
   if ($('#lock') || $('.tour-ov')) return;
@@ -494,6 +507,7 @@ document.addEventListener('keydown', e => {
   if (k === 'l' && e.shiftKey) { e.preventDefault(); lockNow(); return; }
   if (k === 'tab') { e.preventDefault(); toggleSide(); return; }
   if (k === 'm') { e.preventDefault(); toggleMini(); return; }
+  if (k === 'q') { e.preventDefault(); quitApp(); return; }
   if (k === 'p' && F.mini) { e.preventDefault(); $('#mnPin')?.click(); return; }
   if (k === 't') { e.preventDefault(); tileWindows(); return; }
   if (k === 'k') { e.preventDefault(); if (S.mode !== 'alts') toggleSide(); setTimeout(() => { if (S.page !== 'accounts') setPage('accounts'); setTimeout(() => $('#accSearch')?.focus(), 60); }, S.mode !== 'alts' ? 320 : 0); return; }
@@ -517,6 +531,8 @@ Object.assign(RENDER, { servers: renderServers, friends: renderFriends, gallery:
 window.afterBoot = async function () {
   $('#tourBtn').onclick = () => startTour();
   $('#miniBtn').onclick = () => toggleMini(true);
+  $('#quitBtn').onclick = () => quitApp();
+  syncCloseTitle();
   const r = await api('auto_season');
   if (r && r.message) { toast(r.message, 'ok'); await refresh(false); if (S.page === 'play') renderPlay(); }
   api('health_check');

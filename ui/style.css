@@ -993,3 +993,8 @@ select.dd-native { position: absolute !important; width: 1px !important; height:
 .dd-menu.show .dd-opt:nth-child(n+6) { animation-delay: .075s }
 @keyframes ddIn { from { opacity: 0; transform: translateY(-3px); } }
 body.noanim .dd-menu, body.noanim .dd-opt, body.noanim .dd-chev { transition: none !important; animation: none !important; }
+
+/* quit button: quiet until hovered */
+.tb-btn.quit-btn:hover { color: var(--err); background: color-mix(in srgb, var(--err) 14%, transparent); }
+.tb-btn.quit-btn:hover svg { filter: drop-shadow(0 0 6px var(--err)); }
+body.quitting #app, body.quitting #mini { opacity: 0; transform: scale(.985); transition: opacity .18s ease, transform .18s ease; }
