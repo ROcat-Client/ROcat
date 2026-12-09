@@ -143,7 +143,7 @@ const RENDER = {};
 S.mode = 'alts';
 const lastPage = { alts: 'home', purrfect: 'play' };
 const SIDE_SUB = { alts: 'Roblox alt manager', purrfect: 'Purrfect client' };
-function sideTheme(side = S.mode) { return side === 'purrfect' ? (S.st.settings.themeClient || 'blossom') : S.st.settings.theme; }
+function sideTheme(side = S.mode) { return side === 'purrfect' ? (S.st.settings.themeClient || 'midnight') : S.st.settings.theme; }
 function buildNav() {
   const nav = $('#nav');
   nav.innerHTML = '<div class="nav-indicator"></div>' + NAV[S.mode].map(([p, icon, label], i) =>
@@ -631,7 +631,9 @@ async function renderSettings(animate) {
       <div class="prev" style="background:${bg}"><div class="sb" style="background:${pn}"></div><div class="mn"><i style="background:linear-gradient(90deg,${a1},${a2})"></i><i style="background:${pn}"></i><i style="background:${pn}"></i></div></div>
       <div class="nm">${name}${curTheme === id ? ic('check') : ''}</div></div>`).join('');
   $('#page-settings').innerHTML = `<div class="${stag(animate)}">
-    <div class="section-title" style="--i:0"><span class="label">Appearance</span><span class="line"></span></div>
+    <div class="section-title" style="--i:0"><span class="label">${S.mode === 'purrfect' ? 'Purrfect theme' : 'Alt manager theme'}</span><span class="line"></span>
+      ${S.mode === 'purrfect' && st.themeClient !== st.theme ? `<button class="btn sm ghost" id="sMatch">${ic('copy')}Same as Alt manager</button>` : ''}</div>
+    <div class="theme-note" style="--i:0">Each side keeps its own colours. Click the logo to switch side and pick a theme there too.</div>
     <div class="themes" style="--i:1">${themes}</div>
     <div class="card setting-list" style="margin-top:12px;--i:2">
       ${optRow('Logo', 'Auto follows the theme', `<div class="logo-pick">${['auto', 'angels', 'kitten'].map(k => `<button data-logo="${k}" class="${k === 'auto' ? 'auto' : ''} ${(st.logo || 'auto') === k ? 'on' : ''}">${k === 'auto' ? 'AUTO' : `<img src="${LOGOS[k]}">`}</button>`).join('')}</div>`)}
@@ -675,6 +677,8 @@ async function renderSettings(animate) {
     const key = S.mode === 'purrfect' ? 'themeClient' : 'theme';
     S.st.settings[key] = c.dataset.themeId; applyTheme(c.dataset.themeId); save({ [key]: c.dataset.themeId }); renderSettings();
   });
+  const match = $('#sMatch', pg);
+  if (match) match.onclick = () => { S.st.settings.themeClient = st.theme; applyTheme(st.theme); save({ themeClient: st.theme }); renderSettings(); };
   $$('.logo-pick button', pg).forEach(b => b.onclick = () => {
     st.logo = b.dataset.logo; applyLogo(); save({ logo: b.dataset.logo });
     $$('.logo-pick button', pg).forEach(x => x.classList.toggle('on', x === b));

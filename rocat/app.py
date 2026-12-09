@@ -774,7 +774,7 @@ class Api:
         st = self._store.settings
         side = st.get("side", "alts")
         return {"setup": self._lock.has_password(), "locked": not self._lock.unlocked,
-                "theme": st.get("themeClient", "blossom") if side == "purrfect" else st.get("theme", "midnight"),
+                "theme": st.get("themeClient", "midnight") if side == "purrfect" else st.get("theme", "midnight"),
                 "side": side, "logo": st.get("logo", "auto"), "wait": self._lock.wait_left()}
 
     def create_password(self, pw):
@@ -953,7 +953,7 @@ def main():
     winsys.set_dpi_aware()
     engine = Engine()
     api = Api(engine)
-    bg = {"blossom": "#fff4f8", "void": "#08060d", "sakura": "#0e070f"}.get(engine.store.settings["theme"], "#070b16")
+    bg = {"blossom": "#fff4f8", "void": "#08060d", "sakura": "#0e070f"}.get(engine.store.settings["themeClient"] if engine.store.settings.get("side") == "purrfect" else engine.store.settings["theme"], "#070b16")
     win = webview.create_window("ROcat", url=str(resource("ui", "index.html")), js_api=api,
                                 width=1200, height=760, min_size=(340, 480), frameless=True,
                                 easy_drag=False, background_color=bg)

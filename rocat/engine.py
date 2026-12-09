@@ -35,7 +35,8 @@ DEFAULT_SETTINGS = {
     "quickProfile": "__account__",
     "globalLook": "",          # look used by alt accounts set to "Global"
     "side": "alts",            # alts | purrfect
-    "themeClient": "blossom",  # Purrfect remembers its own theme
+    "themeClient": "midnight",  # Purrfect keeps its own theme; blue by default like the alt manager
+    "themeV": 2,
     "clientAccount": 0,
     "clientLook": "cutecore",
     "clientGame": "",
@@ -79,13 +80,18 @@ class Store:
                 raw = json.loads(self.path.read_text(encoding="utf-8"))
                 for k in self.d:
                     if k in raw:
-                        self.d[k] = raw[k] if k != "settings" else {**DEFAULT_SETTINGS, **raw[k]}
+                        self.d[k] = raw[k] if k != "settings" else {**DEFAULT_SETTINGS, "themeV": 1, **raw[k]}
             except Exception:
                 self.path.rename(self.path.with_suffix(f".broken-{int(time.time())}.json"))
         elif self._import_zod():
             return self.load()
         else:
             self._import_roalt()
+        st = self.d["settings"]
+        if st.get("themeV", 1) < 2:
+            # older versions forced pink on the Purrfect side; start it on the alt manager's colours
+            st["themeClient"] = st.get("theme", "midnight")
+            st["themeV"] = 2
         have = {p["id"] for p in self.d["profiles"]}
         missing = [optimize.builtin(i) for i in ("slight", "medium", "hard", "max") if i not in have]
         self.d["profiles"] = missing + self.d["profiles"]

@@ -38,7 +38,7 @@ SETTING_RULES = {
     "autoSeasons": bool, "closeToTray": bool, "notify": bool, "discord": bool,
     "discordAppId": lambda v: re.sub(r"\D", "", s(v, 24)),
     "autoUpdate": bool, "updateRepo": lambda v: v if re.fullmatch(r"[\w.\-]{1,39}/[\w.\-]{1,100}", s(v, 140)) or v == "" else None,
-    "tourDone": bool, "miniOnTop": bool,
+    "tourDone": bool, "miniOnTop": bool, "themeV": lambda v: num(v, 1, 9, 2),
     "savedGames": lambda v: saved_games(v),
 }
 
