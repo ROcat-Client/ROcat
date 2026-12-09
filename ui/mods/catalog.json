@@ -1,0 +1,3953 @@
+{
+ "skies": [
+  {
+   "id": "cotton_candy",
+   "name": "Cotton Candy",
+   "vibe": "cute",
+   "img": "mods/skies/cotton_candy/preview.jpg"
+  },
+  {
+   "id": "strawberry_milk",
+   "name": "Strawberry Milk",
+   "vibe": "cute",
+   "img": "mods/skies/strawberry_milk/preview.jpg"
+  },
+  {
+   "id": "kitty_night",
+   "name": "Kitty Night",
+   "vibe": "cute",
+   "img": "mods/skies/kitty_night/preview.jpg"
+  },
+  {
+   "id": "sakura_dusk",
+   "name": "Sakura Dusk",
+   "vibe": "cute",
+   "img": "mods/skies/sakura_dusk/preview.jpg"
+  },
+  {
+   "id": "lavender_dream",
+   "name": "Lavender Dream",
+   "vibe": "cute",
+   "img": "mods/skies/lavender_dream/preview.jpg"
+  },
+  {
+   "id": "bubblegum",
+   "name": "Bubblegum",
+   "vibe": "cute",
+   "img": "mods/skies/bubblegum/preview.jpg"
+  },
+  {
+   "id": "midnight",
+   "name": "Midnight",
+   "vibe": "clean",
+   "img": "mods/skies/midnight/preview.jpg"
+  },
+  {
+   "id": "void",
+   "name": "Void",
+   "vibe": "clean",
+   "img": "mods/skies/void/preview.jpg"
+  },
+  {
+   "id": "aurora",
+   "name": "Aurora",
+   "vibe": "clean",
+   "img": "mods/skies/aurora/preview.jpg"
+  },
+  {
+   "id": "frost",
+   "name": "Frost",
+   "vibe": "clean",
+   "img": "mods/skies/frost/preview.jpg"
+  },
+  {
+   "id": "blue_hour",
+   "name": "Blue Hour",
+   "vibe": "clean",
+   "img": "mods/skies/blue_hour/preview.jpg"
+  },
+  {
+   "id": "deep_ocean",
+   "name": "Deep Blue",
+   "vibe": "clean",
+   "img": "mods/skies/deep_ocean/preview.jpg"
+  },
+  {
+   "id": "mono",
+   "name": "Monochrome",
+   "vibe": "clean",
+   "img": "mods/skies/mono/preview.jpg"
+  },
+  {
+   "id": "halloween",
+   "name": "Spooky Night",
+   "vibe": "season",
+   "img": "mods/skies/halloween/preview.jpg"
+  },
+  {
+   "id": "easter",
+   "name": "Spring Morning",
+   "vibe": "season",
+   "img": "mods/skies/easter/preview.jpg"
+  },
+  {
+   "id": "christmas",
+   "name": "Snowy Night",
+   "vibe": "season",
+   "img": "mods/skies/christmas/preview.jpg"
+  }
+ ],
+ "cursors": [
+  {
+   "id": "kitty-pink",
+   "shape": "kitty",
+   "color": "pink",
+   "name": "Kitty",
+   "img": "mods/cursors/hd/kitty-pink.png"
+  },
+  {
+   "id": "kitty-rose",
+   "shape": "kitty",
+   "color": "rose",
+   "name": "Kitty",
+   "img": "mods/cursors/hd/kitty-rose.png"
+  },
+  {
+   "id": "kitty-peach",
+   "shape": "kitty",
+   "color": "peach",
+   "name": "Kitty",
+   "img": "mods/cursors/hd/kitty-peach.png"
+  },
+  {
+   "id": "kitty-butter",
+   "shape": "kitty",
+   "color": "butter",
+   "name": "Kitty",
+   "img": "mods/cursors/hd/kitty-butter.png"
+  },
+  {
+   "id": "kitty-mint",
+   "shape": "kitty",
+   "color": "mint",
+   "name": "Kitty",
+   "img": "mods/cursors/hd/kitty-mint.png"
+  },
+  {
+   "id": "kitty-sky",
+   "shape": "kitty",
+   "color": "sky",
+   "name": "Kitty",
+   "img": "mods/cursors/hd/kitty-sky.png"
+  },
+  {
+   "id": "kitty-blue",
+   "shape": "kitty",
+   "color": "blue",
+   "name": "Kitty",
+   "img": "mods/cursors/hd/kitty-blue.png"
+  },
+  {
+   "id": "kitty-lavender",
+   "shape": "kitty",
+   "color": "lavender",
+   "name": "Kitty",
+   "img": "mods/cursors/hd/kitty-lavender.png"
+  },
+  {
+   "id": "kitty-purple",
+   "shape": "kitty",
+   "color": "purple",
+   "name": "Kitty",
+   "img": "mods/cursors/hd/kitty-purple.png"
+  },
+  {
+   "id": "kitty-white",
+   "shape": "kitty",
+   "color": "white",
+   "name": "Kitty",
+   "img": "mods/cursors/hd/kitty-white.png"
+  },
+  {
+   "id": "kitty-gray",
+   "shape": "kitty",
+   "color": "gray",
+   "name": "Kitty",
+   "img": "mods/cursors/hd/kitty-gray.png"
+  },
+  {
+   "id": "kitty-black",
+   "shape": "kitty",
+   "color": "black",
+   "name": "Kitty",
+   "img": "mods/cursors/hd/kitty-black.png"
+  },
+  {
+   "id": "meow-pink",
+   "shape": "meow",
+   "color": "pink",
+   "name": "=^.^=",
+   "img": "mods/cursors/hd/meow-pink.png"
+  },
+  {
+   "id": "meow-rose",
+   "shape": "meow",
+   "color": "rose",
+   "name": "=^.^=",
+   "img": "mods/cursors/hd/meow-rose.png"
+  },
+  {
+   "id": "meow-peach",
+   "shape": "meow",
+   "color": "peach",
+   "name": "=^.^=",
+   "img": "mods/cursors/hd/meow-peach.png"
+  },
+  {
+   "id": "meow-butter",
+   "shape": "meow",
+   "color": "butter",
+   "name": "=^.^=",
+   "img": "mods/cursors/hd/meow-butter.png"
+  },
+  {
+   "id": "meow-mint",
+   "shape": "meow",
+   "color": "mint",
+   "name": "=^.^=",
+   "img": "mods/cursors/hd/meow-mint.png"
+  },
+  {
+   "id": "meow-sky",
+   "shape": "meow",
+   "color": "sky",
+   "name": "=^.^=",
+   "img": "mods/cursors/hd/meow-sky.png"
+  },
+  {
+   "id": "meow-blue",
+   "shape": "meow",
+   "color": "blue",
+   "name": "=^.^=",
+   "img": "mods/cursors/hd/meow-blue.png"
+  },
+  {
+   "id": "meow-lavender",
+   "shape": "meow",
+   "color": "lavender",
+   "name": "=^.^=",
+   "img": "mods/cursors/hd/meow-lavender.png"
+  },
+  {
+   "id": "meow-purple",
+   "shape": "meow",
+   "color": "purple",
+   "name": "=^.^=",
+   "img": "mods/cursors/hd/meow-purple.png"
+  },
+  {
+   "id": "meow-white",
+   "shape": "meow",
+   "color": "white",
+   "name": "=^.^=",
+   "img": "mods/cursors/hd/meow-white.png"
+  },
+  {
+   "id": "meow-gray",
+   "shape": "meow",
+   "color": "gray",
+   "name": "=^.^=",
+   "img": "mods/cursors/hd/meow-gray.png"
+  },
+  {
+   "id": "meow-black",
+   "shape": "meow",
+   "color": "black",
+   "name": "=^.^=",
+   "img": "mods/cursors/hd/meow-black.png"
+  },
+  {
+   "id": "sleepy-pink",
+   "shape": "sleepy",
+   "color": "pink",
+   "name": "Sleepy",
+   "img": "mods/cursors/hd/sleepy-pink.png"
+  },
+  {
+   "id": "sleepy-rose",
+   "shape": "sleepy",
+   "color": "rose",
+   "name": "Sleepy",
+   "img": "mods/cursors/hd/sleepy-rose.png"
+  },
+  {
+   "id": "sleepy-peach",
+   "shape": "sleepy",
+   "color": "peach",
+   "name": "Sleepy",
+   "img": "mods/cursors/hd/sleepy-peach.png"
+  },
+  {
+   "id": "sleepy-butter",
+   "shape": "sleepy",
+   "color": "butter",
+   "name": "Sleepy",
+   "img": "mods/cursors/hd/sleepy-butter.png"
+  },
+  {
+   "id": "sleepy-mint",
+   "shape": "sleepy",
+   "color": "mint",
+   "name": "Sleepy",
+   "img": "mods/cursors/hd/sleepy-mint.png"
+  },
+  {
+   "id": "sleepy-sky",
+   "shape": "sleepy",
+   "color": "sky",
+   "name": "Sleepy",
+   "img": "mods/cursors/hd/sleepy-sky.png"
+  },
+  {
+   "id": "sleepy-blue",
+   "shape": "sleepy",
+   "color": "blue",
+   "name": "Sleepy",
+   "img": "mods/cursors/hd/sleepy-blue.png"
+  },
+  {
+   "id": "sleepy-lavender",
+   "shape": "sleepy",
+   "color": "lavender",
+   "name": "Sleepy",
+   "img": "mods/cursors/hd/sleepy-lavender.png"
+  },
+  {
+   "id": "sleepy-purple",
+   "shape": "sleepy",
+   "color": "purple",
+   "name": "Sleepy",
+   "img": "mods/cursors/hd/sleepy-purple.png"
+  },
+  {
+   "id": "sleepy-white",
+   "shape": "sleepy",
+   "color": "white",
+   "name": "Sleepy",
+   "img": "mods/cursors/hd/sleepy-white.png"
+  },
+  {
+   "id": "sleepy-gray",
+   "shape": "sleepy",
+   "color": "gray",
+   "name": "Sleepy",
+   "img": "mods/cursors/hd/sleepy-gray.png"
+  },
+  {
+   "id": "sleepy-black",
+   "shape": "sleepy",
+   "color": "black",
+   "name": "Sleepy",
+   "img": "mods/cursors/hd/sleepy-black.png"
+  },
+  {
+   "id": "wink-pink",
+   "shape": "wink",
+   "color": "pink",
+   "name": "Wink",
+   "img": "mods/cursors/hd/wink-pink.png"
+  },
+  {
+   "id": "wink-rose",
+   "shape": "wink",
+   "color": "rose",
+   "name": "Wink",
+   "img": "mods/cursors/hd/wink-rose.png"
+  },
+  {
+   "id": "wink-peach",
+   "shape": "wink",
+   "color": "peach",
+   "name": "Wink",
+   "img": "mods/cursors/hd/wink-peach.png"
+  },
+  {
+   "id": "wink-butter",
+   "shape": "wink",
+   "color": "butter",
+   "name": "Wink",
+   "img": "mods/cursors/hd/wink-butter.png"
+  },
+  {
+   "id": "wink-mint",
+   "shape": "wink",
+   "color": "mint",
+   "name": "Wink",
+   "img": "mods/cursors/hd/wink-mint.png"
+  },
+  {
+   "id": "wink-sky",
+   "shape": "wink",
+   "color": "sky",
+   "name": "Wink",
+   "img": "mods/cursors/hd/wink-sky.png"
+  },
+  {
+   "id": "wink-blue",
+   "shape": "wink",
+   "color": "blue",
+   "name": "Wink",
+   "img": "mods/cursors/hd/wink-blue.png"
+  },
+  {
+   "id": "wink-lavender",
+   "shape": "wink",
+   "color": "lavender",
+   "name": "Wink",
+   "img": "mods/cursors/hd/wink-lavender.png"
+  },
+  {
+   "id": "wink-purple",
+   "shape": "wink",
+   "color": "purple",
+   "name": "Wink",
+   "img": "mods/cursors/hd/wink-purple.png"
+  },
+  {
+   "id": "wink-white",
+   "shape": "wink",
+   "color": "white",
+   "name": "Wink",
+   "img": "mods/cursors/hd/wink-white.png"
+  },
+  {
+   "id": "wink-gray",
+   "shape": "wink",
+   "color": "gray",
+   "name": "Wink",
+   "img": "mods/cursors/hd/wink-gray.png"
+  },
+  {
+   "id": "wink-black",
+   "shape": "wink",
+   "color": "black",
+   "name": "Wink",
+   "img": "mods/cursors/hd/wink-black.png"
+  },
+  {
+   "id": "catshape-pink",
+   "shape": "catshape",
+   "color": "pink",
+   "name": "Cat head",
+   "img": "mods/cursors/hd/catshape-pink.png"
+  },
+  {
+   "id": "catshape-rose",
+   "shape": "catshape",
+   "color": "rose",
+   "name": "Cat head",
+   "img": "mods/cursors/hd/catshape-rose.png"
+  },
+  {
+   "id": "catshape-peach",
+   "shape": "catshape",
+   "color": "peach",
+   "name": "Cat head",
+   "img": "mods/cursors/hd/catshape-peach.png"
+  },
+  {
+   "id": "catshape-butter",
+   "shape": "catshape",
+   "color": "butter",
+   "name": "Cat head",
+   "img": "mods/cursors/hd/catshape-butter.png"
+  },
+  {
+   "id": "catshape-mint",
+   "shape": "catshape",
+   "color": "mint",
+   "name": "Cat head",
+   "img": "mods/cursors/hd/catshape-mint.png"
+  },
+  {
+   "id": "catshape-sky",
+   "shape": "catshape",
+   "color": "sky",
+   "name": "Cat head",
+   "img": "mods/cursors/hd/catshape-sky.png"
+  },
+  {
+   "id": "catshape-blue",
+   "shape": "catshape",
+   "color": "blue",
+   "name": "Cat head",
+   "img": "mods/cursors/hd/catshape-blue.png"
+  },
+  {
+   "id": "catshape-lavender",
+   "shape": "catshape",
+   "color": "lavender",
+   "name": "Cat head",
+   "img": "mods/cursors/hd/catshape-lavender.png"
+  },
+  {
+   "id": "catshape-purple",
+   "shape": "catshape",
+   "color": "purple",
+   "name": "Cat head",
+   "img": "mods/cursors/hd/catshape-purple.png"
+  },
+  {
+   "id": "catshape-white",
+   "shape": "catshape",
+   "color": "white",
+   "name": "Cat head",
+   "img": "mods/cursors/hd/catshape-white.png"
+  },
+  {
+   "id": "catshape-gray",
+   "shape": "catshape",
+   "color": "gray",
+   "name": "Cat head",
+   "img": "mods/cursors/hd/catshape-gray.png"
+  },
+  {
+   "id": "catshape-black",
+   "shape": "catshape",
+   "color": "black",
+   "name": "Cat head",
+   "img": "mods/cursors/hd/catshape-black.png"
+  },
+  {
+   "id": "paw-pink",
+   "shape": "paw",
+   "color": "pink",
+   "name": "Paw",
+   "img": "mods/cursors/hd/paw-pink.png"
+  },
+  {
+   "id": "paw-rose",
+   "shape": "paw",
+   "color": "rose",
+   "name": "Paw",
+   "img": "mods/cursors/hd/paw-rose.png"
+  },
+  {
+   "id": "paw-peach",
+   "shape": "paw",
+   "color": "peach",
+   "name": "Paw",
+   "img": "mods/cursors/hd/paw-peach.png"
+  },
+  {
+   "id": "paw-butter",
+   "shape": "paw",
+   "color": "butter",
+   "name": "Paw",
+   "img": "mods/cursors/hd/paw-butter.png"
+  },
+  {
+   "id": "paw-mint",
+   "shape": "paw",
+   "color": "mint",
+   "name": "Paw",
+   "img": "mods/cursors/hd/paw-mint.png"
+  },
+  {
+   "id": "paw-sky",
+   "shape": "paw",
+   "color": "sky",
+   "name": "Paw",
+   "img": "mods/cursors/hd/paw-sky.png"
+  },
+  {
+   "id": "paw-blue",
+   "shape": "paw",
+   "color": "blue",
+   "name": "Paw",
+   "img": "mods/cursors/hd/paw-blue.png"
+  },
+  {
+   "id": "paw-lavender",
+   "shape": "paw",
+   "color": "lavender",
+   "name": "Paw",
+   "img": "mods/cursors/hd/paw-lavender.png"
+  },
+  {
+   "id": "paw-purple",
+   "shape": "paw",
+   "color": "purple",
+   "name": "Paw",
+   "img": "mods/cursors/hd/paw-purple.png"
+  },
+  {
+   "id": "paw-white",
+   "shape": "paw",
+   "color": "white",
+   "name": "Paw",
+   "img": "mods/cursors/hd/paw-white.png"
+  },
+  {
+   "id": "paw-gray",
+   "shape": "paw",
+   "color": "gray",
+   "name": "Paw",
+   "img": "mods/cursors/hd/paw-gray.png"
+  },
+  {
+   "id": "paw-black",
+   "shape": "paw",
+   "color": "black",
+   "name": "Paw",
+   "img": "mods/cursors/hd/paw-black.png"
+  },
+  {
+   "id": "fish-pink",
+   "shape": "fish",
+   "color": "pink",
+   "name": "Fish",
+   "img": "mods/cursors/hd/fish-pink.png"
+  },
+  {
+   "id": "fish-rose",
+   "shape": "fish",
+   "color": "rose",
+   "name": "Fish",
+   "img": "mods/cursors/hd/fish-rose.png"
+  },
+  {
+   "id": "fish-peach",
+   "shape": "fish",
+   "color": "peach",
+   "name": "Fish",
+   "img": "mods/cursors/hd/fish-peach.png"
+  },
+  {
+   "id": "fish-butter",
+   "shape": "fish",
+   "color": "butter",
+   "name": "Fish",
+   "img": "mods/cursors/hd/fish-butter.png"
+  },
+  {
+   "id": "fish-mint",
+   "shape": "fish",
+   "color": "mint",
+   "name": "Fish",
+   "img": "mods/cursors/hd/fish-mint.png"
+  },
+  {
+   "id": "fish-sky",
+   "shape": "fish",
+   "color": "sky",
+   "name": "Fish",
+   "img": "mods/cursors/hd/fish-sky.png"
+  },
+  {
+   "id": "fish-blue",
+   "shape": "fish",
+   "color": "blue",
+   "name": "Fish",
+   "img": "mods/cursors/hd/fish-blue.png"
+  },
+  {
+   "id": "fish-lavender",
+   "shape": "fish",
+   "color": "lavender",
+   "name": "Fish",
+   "img": "mods/cursors/hd/fish-lavender.png"
+  },
+  {
+   "id": "fish-purple",
+   "shape": "fish",
+   "color": "purple",
+   "name": "Fish",
+   "img": "mods/cursors/hd/fish-purple.png"
+  },
+  {
+   "id": "fish-white",
+   "shape": "fish",
+   "color": "white",
+   "name": "Fish",
+   "img": "mods/cursors/hd/fish-white.png"
+  },
+  {
+   "id": "fish-gray",
+   "shape": "fish",
+   "color": "gray",
+   "name": "Fish",
+   "img": "mods/cursors/hd/fish-gray.png"
+  },
+  {
+   "id": "fish-black",
+   "shape": "fish",
+   "color": "black",
+   "name": "Fish",
+   "img": "mods/cursors/hd/fish-black.png"
+  },
+  {
+   "id": "bone-pink",
+   "shape": "bone",
+   "color": "pink",
+   "name": "Fish bone",
+   "img": "mods/cursors/hd/bone-pink.png"
+  },
+  {
+   "id": "bone-rose",
+   "shape": "bone",
+   "color": "rose",
+   "name": "Fish bone",
+   "img": "mods/cursors/hd/bone-rose.png"
+  },
+  {
+   "id": "bone-peach",
+   "shape": "bone",
+   "color": "peach",
+   "name": "Fish bone",
+   "img": "mods/cursors/hd/bone-peach.png"
+  },
+  {
+   "id": "bone-butter",
+   "shape": "bone",
+   "color": "butter",
+   "name": "Fish bone",
+   "img": "mods/cursors/hd/bone-butter.png"
+  },
+  {
+   "id": "bone-mint",
+   "shape": "bone",
+   "color": "mint",
+   "name": "Fish bone",
+   "img": "mods/cursors/hd/bone-mint.png"
+  },
+  {
+   "id": "bone-sky",
+   "shape": "bone",
+   "color": "sky",
+   "name": "Fish bone",
+   "img": "mods/cursors/hd/bone-sky.png"
+  },
+  {
+   "id": "bone-blue",
+   "shape": "bone",
+   "color": "blue",
+   "name": "Fish bone",
+   "img": "mods/cursors/hd/bone-blue.png"
+  },
+  {
+   "id": "bone-lavender",
+   "shape": "bone",
+   "color": "lavender",
+   "name": "Fish bone",
+   "img": "mods/cursors/hd/bone-lavender.png"
+  },
+  {
+   "id": "bone-purple",
+   "shape": "bone",
+   "color": "purple",
+   "name": "Fish bone",
+   "img": "mods/cursors/hd/bone-purple.png"
+  },
+  {
+   "id": "bone-white",
+   "shape": "bone",
+   "color": "white",
+   "name": "Fish bone",
+   "img": "mods/cursors/hd/bone-white.png"
+  },
+  {
+   "id": "bone-gray",
+   "shape": "bone",
+   "color": "gray",
+   "name": "Fish bone",
+   "img": "mods/cursors/hd/bone-gray.png"
+  },
+  {
+   "id": "bone-black",
+   "shape": "bone",
+   "color": "black",
+   "name": "Fish bone",
+   "img": "mods/cursors/hd/bone-black.png"
+  },
+  {
+   "id": "treat-pink",
+   "shape": "treat",
+   "color": "pink",
+   "name": "Cookie",
+   "img": "mods/cursors/hd/treat-pink.png"
+  },
+  {
+   "id": "treat-rose",
+   "shape": "treat",
+   "color": "rose",
+   "name": "Cookie",
+   "img": "mods/cursors/hd/treat-rose.png"
+  },
+  {
+   "id": "treat-peach",
+   "shape": "treat",
+   "color": "peach",
+   "name": "Cookie",
+   "img": "mods/cursors/hd/treat-peach.png"
+  },
+  {
+   "id": "treat-butter",
+   "shape": "treat",
+   "color": "butter",
+   "name": "Cookie",
+   "img": "mods/cursors/hd/treat-butter.png"
+  },
+  {
+   "id": "treat-mint",
+   "shape": "treat",
+   "color": "mint",
+   "name": "Cookie",
+   "img": "mods/cursors/hd/treat-mint.png"
+  },
+  {
+   "id": "treat-sky",
+   "shape": "treat",
+   "color": "sky",
+   "name": "Cookie",
+   "img": "mods/cursors/hd/treat-sky.png"
+  },
+  {
+   "id": "treat-blue",
+   "shape": "treat",
+   "color": "blue",
+   "name": "Cookie",
+   "img": "mods/cursors/hd/treat-blue.png"
+  },
+  {
+   "id": "treat-lavender",
+   "shape": "treat",
+   "color": "lavender",
+   "name": "Cookie",
+   "img": "mods/cursors/hd/treat-lavender.png"
+  },
+  {
+   "id": "treat-purple",
+   "shape": "treat",
+   "color": "purple",
+   "name": "Cookie",
+   "img": "mods/cursors/hd/treat-purple.png"
+  },
+  {
+   "id": "treat-white",
+   "shape": "treat",
+   "color": "white",
+   "name": "Cookie",
+   "img": "mods/cursors/hd/treat-white.png"
+  },
+  {
+   "id": "treat-gray",
+   "shape": "treat",
+   "color": "gray",
+   "name": "Cookie",
+   "img": "mods/cursors/hd/treat-gray.png"
+  },
+  {
+   "id": "treat-black",
+   "shape": "treat",
+   "color": "black",
+   "name": "Cookie",
+   "img": "mods/cursors/hd/treat-black.png"
+  },
+  {
+   "id": "yarn-pink",
+   "shape": "yarn",
+   "color": "pink",
+   "name": "Yarn",
+   "img": "mods/cursors/hd/yarn-pink.png"
+  },
+  {
+   "id": "yarn-rose",
+   "shape": "yarn",
+   "color": "rose",
+   "name": "Yarn",
+   "img": "mods/cursors/hd/yarn-rose.png"
+  },
+  {
+   "id": "yarn-peach",
+   "shape": "yarn",
+   "color": "peach",
+   "name": "Yarn",
+   "img": "mods/cursors/hd/yarn-peach.png"
+  },
+  {
+   "id": "yarn-butter",
+   "shape": "yarn",
+   "color": "butter",
+   "name": "Yarn",
+   "img": "mods/cursors/hd/yarn-butter.png"
+  },
+  {
+   "id": "yarn-mint",
+   "shape": "yarn",
+   "color": "mint",
+   "name": "Yarn",
+   "img": "mods/cursors/hd/yarn-mint.png"
+  },
+  {
+   "id": "yarn-sky",
+   "shape": "yarn",
+   "color": "sky",
+   "name": "Yarn",
+   "img": "mods/cursors/hd/yarn-sky.png"
+  },
+  {
+   "id": "yarn-blue",
+   "shape": "yarn",
+   "color": "blue",
+   "name": "Yarn",
+   "img": "mods/cursors/hd/yarn-blue.png"
+  },
+  {
+   "id": "yarn-lavender",
+   "shape": "yarn",
+   "color": "lavender",
+   "name": "Yarn",
+   "img": "mods/cursors/hd/yarn-lavender.png"
+  },
+  {
+   "id": "yarn-purple",
+   "shape": "yarn",
+   "color": "purple",
+   "name": "Yarn",
+   "img": "mods/cursors/hd/yarn-purple.png"
+  },
+  {
+   "id": "yarn-white",
+   "shape": "yarn",
+   "color": "white",
+   "name": "Yarn",
+   "img": "mods/cursors/hd/yarn-white.png"
+  },
+  {
+   "id": "yarn-gray",
+   "shape": "yarn",
+   "color": "gray",
+   "name": "Yarn",
+   "img": "mods/cursors/hd/yarn-gray.png"
+  },
+  {
+   "id": "yarn-black",
+   "shape": "yarn",
+   "color": "black",
+   "name": "Yarn",
+   "img": "mods/cursors/hd/yarn-black.png"
+  },
+  {
+   "id": "heart-pink",
+   "shape": "heart",
+   "color": "pink",
+   "name": "Heart",
+   "img": "mods/cursors/hd/heart-pink.png"
+  },
+  {
+   "id": "heart-rose",
+   "shape": "heart",
+   "color": "rose",
+   "name": "Heart",
+   "img": "mods/cursors/hd/heart-rose.png"
+  },
+  {
+   "id": "heart-peach",
+   "shape": "heart",
+   "color": "peach",
+   "name": "Heart",
+   "img": "mods/cursors/hd/heart-peach.png"
+  },
+  {
+   "id": "heart-butter",
+   "shape": "heart",
+   "color": "butter",
+   "name": "Heart",
+   "img": "mods/cursors/hd/heart-butter.png"
+  },
+  {
+   "id": "heart-mint",
+   "shape": "heart",
+   "color": "mint",
+   "name": "Heart",
+   "img": "mods/cursors/hd/heart-mint.png"
+  },
+  {
+   "id": "heart-sky",
+   "shape": "heart",
+   "color": "sky",
+   "name": "Heart",
+   "img": "mods/cursors/hd/heart-sky.png"
+  },
+  {
+   "id": "heart-blue",
+   "shape": "heart",
+   "color": "blue",
+   "name": "Heart",
+   "img": "mods/cursors/hd/heart-blue.png"
+  },
+  {
+   "id": "heart-lavender",
+   "shape": "heart",
+   "color": "lavender",
+   "name": "Heart",
+   "img": "mods/cursors/hd/heart-lavender.png"
+  },
+  {
+   "id": "heart-purple",
+   "shape": "heart",
+   "color": "purple",
+   "name": "Heart",
+   "img": "mods/cursors/hd/heart-purple.png"
+  },
+  {
+   "id": "heart-white",
+   "shape": "heart",
+   "color": "white",
+   "name": "Heart",
+   "img": "mods/cursors/hd/heart-white.png"
+  },
+  {
+   "id": "heart-gray",
+   "shape": "heart",
+   "color": "gray",
+   "name": "Heart",
+   "img": "mods/cursors/hd/heart-gray.png"
+  },
+  {
+   "id": "heart-black",
+   "shape": "heart",
+   "color": "black",
+   "name": "Heart",
+   "img": "mods/cursors/hd/heart-black.png"
+  },
+  {
+   "id": "star-pink",
+   "shape": "star",
+   "color": "pink",
+   "name": "Star",
+   "img": "mods/cursors/hd/star-pink.png"
+  },
+  {
+   "id": "star-rose",
+   "shape": "star",
+   "color": "rose",
+   "name": "Star",
+   "img": "mods/cursors/hd/star-rose.png"
+  },
+  {
+   "id": "star-peach",
+   "shape": "star",
+   "color": "peach",
+   "name": "Star",
+   "img": "mods/cursors/hd/star-peach.png"
+  },
+  {
+   "id": "star-butter",
+   "shape": "star",
+   "color": "butter",
+   "name": "Star",
+   "img": "mods/cursors/hd/star-butter.png"
+  },
+  {
+   "id": "star-mint",
+   "shape": "star",
+   "color": "mint",
+   "name": "Star",
+   "img": "mods/cursors/hd/star-mint.png"
+  },
+  {
+   "id": "star-sky",
+   "shape": "star",
+   "color": "sky",
+   "name": "Star",
+   "img": "mods/cursors/hd/star-sky.png"
+  },
+  {
+   "id": "star-blue",
+   "shape": "star",
+   "color": "blue",
+   "name": "Star",
+   "img": "mods/cursors/hd/star-blue.png"
+  },
+  {
+   "id": "star-lavender",
+   "shape": "star",
+   "color": "lavender",
+   "name": "Star",
+   "img": "mods/cursors/hd/star-lavender.png"
+  },
+  {
+   "id": "star-purple",
+   "shape": "star",
+   "color": "purple",
+   "name": "Star",
+   "img": "mods/cursors/hd/star-purple.png"
+  },
+  {
+   "id": "star-white",
+   "shape": "star",
+   "color": "white",
+   "name": "Star",
+   "img": "mods/cursors/hd/star-white.png"
+  },
+  {
+   "id": "star-gray",
+   "shape": "star",
+   "color": "gray",
+   "name": "Star",
+   "img": "mods/cursors/hd/star-gray.png"
+  },
+  {
+   "id": "star-black",
+   "shape": "star",
+   "color": "black",
+   "name": "Star",
+   "img": "mods/cursors/hd/star-black.png"
+  },
+  {
+   "id": "sparkle-pink",
+   "shape": "sparkle",
+   "color": "pink",
+   "name": "Sparkle",
+   "img": "mods/cursors/hd/sparkle-pink.png"
+  },
+  {
+   "id": "sparkle-rose",
+   "shape": "sparkle",
+   "color": "rose",
+   "name": "Sparkle",
+   "img": "mods/cursors/hd/sparkle-rose.png"
+  },
+  {
+   "id": "sparkle-peach",
+   "shape": "sparkle",
+   "color": "peach",
+   "name": "Sparkle",
+   "img": "mods/cursors/hd/sparkle-peach.png"
+  },
+  {
+   "id": "sparkle-butter",
+   "shape": "sparkle",
+   "color": "butter",
+   "name": "Sparkle",
+   "img": "mods/cursors/hd/sparkle-butter.png"
+  },
+  {
+   "id": "sparkle-mint",
+   "shape": "sparkle",
+   "color": "mint",
+   "name": "Sparkle",
+   "img": "mods/cursors/hd/sparkle-mint.png"
+  },
+  {
+   "id": "sparkle-sky",
+   "shape": "sparkle",
+   "color": "sky",
+   "name": "Sparkle",
+   "img": "mods/cursors/hd/sparkle-sky.png"
+  },
+  {
+   "id": "sparkle-blue",
+   "shape": "sparkle",
+   "color": "blue",
+   "name": "Sparkle",
+   "img": "mods/cursors/hd/sparkle-blue.png"
+  },
+  {
+   "id": "sparkle-lavender",
+   "shape": "sparkle",
+   "color": "lavender",
+   "name": "Sparkle",
+   "img": "mods/cursors/hd/sparkle-lavender.png"
+  },
+  {
+   "id": "sparkle-purple",
+   "shape": "sparkle",
+   "color": "purple",
+   "name": "Sparkle",
+   "img": "mods/cursors/hd/sparkle-purple.png"
+  },
+  {
+   "id": "sparkle-white",
+   "shape": "sparkle",
+   "color": "white",
+   "name": "Sparkle",
+   "img": "mods/cursors/hd/sparkle-white.png"
+  },
+  {
+   "id": "sparkle-gray",
+   "shape": "sparkle",
+   "color": "gray",
+   "name": "Sparkle",
+   "img": "mods/cursors/hd/sparkle-gray.png"
+  },
+  {
+   "id": "sparkle-black",
+   "shape": "sparkle",
+   "color": "black",
+   "name": "Sparkle",
+   "img": "mods/cursors/hd/sparkle-black.png"
+  },
+  {
+   "id": "arrow-pink",
+   "shape": "arrow",
+   "color": "pink",
+   "name": "Arrow",
+   "img": "mods/cursors/hd/arrow-pink.png"
+  },
+  {
+   "id": "arrow-rose",
+   "shape": "arrow",
+   "color": "rose",
+   "name": "Arrow",
+   "img": "mods/cursors/hd/arrow-rose.png"
+  },
+  {
+   "id": "arrow-peach",
+   "shape": "arrow",
+   "color": "peach",
+   "name": "Arrow",
+   "img": "mods/cursors/hd/arrow-peach.png"
+  },
+  {
+   "id": "arrow-butter",
+   "shape": "arrow",
+   "color": "butter",
+   "name": "Arrow",
+   "img": "mods/cursors/hd/arrow-butter.png"
+  },
+  {
+   "id": "arrow-mint",
+   "shape": "arrow",
+   "color": "mint",
+   "name": "Arrow",
+   "img": "mods/cursors/hd/arrow-mint.png"
+  },
+  {
+   "id": "arrow-sky",
+   "shape": "arrow",
+   "color": "sky",
+   "name": "Arrow",
+   "img": "mods/cursors/hd/arrow-sky.png"
+  },
+  {
+   "id": "arrow-blue",
+   "shape": "arrow",
+   "color": "blue",
+   "name": "Arrow",
+   "img": "mods/cursors/hd/arrow-blue.png"
+  },
+  {
+   "id": "arrow-lavender",
+   "shape": "arrow",
+   "color": "lavender",
+   "name": "Arrow",
+   "img": "mods/cursors/hd/arrow-lavender.png"
+  },
+  {
+   "id": "arrow-purple",
+   "shape": "arrow",
+   "color": "purple",
+   "name": "Arrow",
+   "img": "mods/cursors/hd/arrow-purple.png"
+  },
+  {
+   "id": "arrow-white",
+   "shape": "arrow",
+   "color": "white",
+   "name": "Arrow",
+   "img": "mods/cursors/hd/arrow-white.png"
+  },
+  {
+   "id": "arrow-gray",
+   "shape": "arrow",
+   "color": "gray",
+   "name": "Arrow",
+   "img": "mods/cursors/hd/arrow-gray.png"
+  },
+  {
+   "id": "arrow-black",
+   "shape": "arrow",
+   "color": "black",
+   "name": "Arrow",
+   "img": "mods/cursors/hd/arrow-black.png"
+  },
+  {
+   "id": "pointer-pink",
+   "shape": "pointer",
+   "color": "pink",
+   "name": "Pointer",
+   "img": "mods/cursors/hd/pointer-pink.png"
+  },
+  {
+   "id": "pointer-rose",
+   "shape": "pointer",
+   "color": "rose",
+   "name": "Pointer",
+   "img": "mods/cursors/hd/pointer-rose.png"
+  },
+  {
+   "id": "pointer-peach",
+   "shape": "pointer",
+   "color": "peach",
+   "name": "Pointer",
+   "img": "mods/cursors/hd/pointer-peach.png"
+  },
+  {
+   "id": "pointer-butter",
+   "shape": "pointer",
+   "color": "butter",
+   "name": "Pointer",
+   "img": "mods/cursors/hd/pointer-butter.png"
+  },
+  {
+   "id": "pointer-mint",
+   "shape": "pointer",
+   "color": "mint",
+   "name": "Pointer",
+   "img": "mods/cursors/hd/pointer-mint.png"
+  },
+  {
+   "id": "pointer-sky",
+   "shape": "pointer",
+   "color": "sky",
+   "name": "Pointer",
+   "img": "mods/cursors/hd/pointer-sky.png"
+  },
+  {
+   "id": "pointer-blue",
+   "shape": "pointer",
+   "color": "blue",
+   "name": "Pointer",
+   "img": "mods/cursors/hd/pointer-blue.png"
+  },
+  {
+   "id": "pointer-lavender",
+   "shape": "pointer",
+   "color": "lavender",
+   "name": "Pointer",
+   "img": "mods/cursors/hd/pointer-lavender.png"
+  },
+  {
+   "id": "pointer-purple",
+   "shape": "pointer",
+   "color": "purple",
+   "name": "Pointer",
+   "img": "mods/cursors/hd/pointer-purple.png"
+  },
+  {
+   "id": "pointer-white",
+   "shape": "pointer",
+   "color": "white",
+   "name": "Pointer",
+   "img": "mods/cursors/hd/pointer-white.png"
+  },
+  {
+   "id": "pointer-gray",
+   "shape": "pointer",
+   "color": "gray",
+   "name": "Pointer",
+   "img": "mods/cursors/hd/pointer-gray.png"
+  },
+  {
+   "id": "pointer-black",
+   "shape": "pointer",
+   "color": "black",
+   "name": "Pointer",
+   "img": "mods/cursors/hd/pointer-black.png"
+  },
+  {
+   "id": "dot-pink",
+   "shape": "dot",
+   "color": "pink",
+   "name": "Dot",
+   "img": "mods/cursors/hd/dot-pink.png"
+  },
+  {
+   "id": "dot-rose",
+   "shape": "dot",
+   "color": "rose",
+   "name": "Dot",
+   "img": "mods/cursors/hd/dot-rose.png"
+  },
+  {
+   "id": "dot-peach",
+   "shape": "dot",
+   "color": "peach",
+   "name": "Dot",
+   "img": "mods/cursors/hd/dot-peach.png"
+  },
+  {
+   "id": "dot-butter",
+   "shape": "dot",
+   "color": "butter",
+   "name": "Dot",
+   "img": "mods/cursors/hd/dot-butter.png"
+  },
+  {
+   "id": "dot-mint",
+   "shape": "dot",
+   "color": "mint",
+   "name": "Dot",
+   "img": "mods/cursors/hd/dot-mint.png"
+  },
+  {
+   "id": "dot-sky",
+   "shape": "dot",
+   "color": "sky",
+   "name": "Dot",
+   "img": "mods/cursors/hd/dot-sky.png"
+  },
+  {
+   "id": "dot-blue",
+   "shape": "dot",
+   "color": "blue",
+   "name": "Dot",
+   "img": "mods/cursors/hd/dot-blue.png"
+  },
+  {
+   "id": "dot-lavender",
+   "shape": "dot",
+   "color": "lavender",
+   "name": "Dot",
+   "img": "mods/cursors/hd/dot-lavender.png"
+  },
+  {
+   "id": "dot-purple",
+   "shape": "dot",
+   "color": "purple",
+   "name": "Dot",
+   "img": "mods/cursors/hd/dot-purple.png"
+  },
+  {
+   "id": "dot-white",
+   "shape": "dot",
+   "color": "white",
+   "name": "Dot",
+   "img": "mods/cursors/hd/dot-white.png"
+  },
+  {
+   "id": "dot-gray",
+   "shape": "dot",
+   "color": "gray",
+   "name": "Dot",
+   "img": "mods/cursors/hd/dot-gray.png"
+  },
+  {
+   "id": "dot-black",
+   "shape": "dot",
+   "color": "black",
+   "name": "Dot",
+   "img": "mods/cursors/hd/dot-black.png"
+  },
+  {
+   "id": "ring-pink",
+   "shape": "ring",
+   "color": "pink",
+   "name": "Ring",
+   "img": "mods/cursors/hd/ring-pink.png"
+  },
+  {
+   "id": "ring-rose",
+   "shape": "ring",
+   "color": "rose",
+   "name": "Ring",
+   "img": "mods/cursors/hd/ring-rose.png"
+  },
+  {
+   "id": "ring-peach",
+   "shape": "ring",
+   "color": "peach",
+   "name": "Ring",
+   "img": "mods/cursors/hd/ring-peach.png"
+  },
+  {
+   "id": "ring-butter",
+   "shape": "ring",
+   "color": "butter",
+   "name": "Ring",
+   "img": "mods/cursors/hd/ring-butter.png"
+  },
+  {
+   "id": "ring-mint",
+   "shape": "ring",
+   "color": "mint",
+   "name": "Ring",
+   "img": "mods/cursors/hd/ring-mint.png"
+  },
+  {
+   "id": "ring-sky",
+   "shape": "ring",
+   "color": "sky",
+   "name": "Ring",
+   "img": "mods/cursors/hd/ring-sky.png"
+  },
+  {
+   "id": "ring-blue",
+   "shape": "ring",
+   "color": "blue",
+   "name": "Ring",
+   "img": "mods/cursors/hd/ring-blue.png"
+  },
+  {
+   "id": "ring-lavender",
+   "shape": "ring",
+   "color": "lavender",
+   "name": "Ring",
+   "img": "mods/cursors/hd/ring-lavender.png"
+  },
+  {
+   "id": "ring-purple",
+   "shape": "ring",
+   "color": "purple",
+   "name": "Ring",
+   "img": "mods/cursors/hd/ring-purple.png"
+  },
+  {
+   "id": "ring-white",
+   "shape": "ring",
+   "color": "white",
+   "name": "Ring",
+   "img": "mods/cursors/hd/ring-white.png"
+  },
+  {
+   "id": "ring-gray",
+   "shape": "ring",
+   "color": "gray",
+   "name": "Ring",
+   "img": "mods/cursors/hd/ring-gray.png"
+  },
+  {
+   "id": "ring-black",
+   "shape": "ring",
+   "color": "black",
+   "name": "Ring",
+   "img": "mods/cursors/hd/ring-black.png"
+  },
+  {
+   "id": "plus-pink",
+   "shape": "plus",
+   "color": "pink",
+   "name": "Cross",
+   "img": "mods/cursors/hd/plus-pink.png"
+  },
+  {
+   "id": "plus-rose",
+   "shape": "plus",
+   "color": "rose",
+   "name": "Cross",
+   "img": "mods/cursors/hd/plus-rose.png"
+  },
+  {
+   "id": "plus-peach",
+   "shape": "plus",
+   "color": "peach",
+   "name": "Cross",
+   "img": "mods/cursors/hd/plus-peach.png"
+  },
+  {
+   "id": "plus-butter",
+   "shape": "plus",
+   "color": "butter",
+   "name": "Cross",
+   "img": "mods/cursors/hd/plus-butter.png"
+  },
+  {
+   "id": "plus-mint",
+   "shape": "plus",
+   "color": "mint",
+   "name": "Cross",
+   "img": "mods/cursors/hd/plus-mint.png"
+  },
+  {
+   "id": "plus-sky",
+   "shape": "plus",
+   "color": "sky",
+   "name": "Cross",
+   "img": "mods/cursors/hd/plus-sky.png"
+  },
+  {
+   "id": "plus-blue",
+   "shape": "plus",
+   "color": "blue",
+   "name": "Cross",
+   "img": "mods/cursors/hd/plus-blue.png"
+  },
+  {
+   "id": "plus-lavender",
+   "shape": "plus",
+   "color": "lavender",
+   "name": "Cross",
+   "img": "mods/cursors/hd/plus-lavender.png"
+  },
+  {
+   "id": "plus-purple",
+   "shape": "plus",
+   "color": "purple",
+   "name": "Cross",
+   "img": "mods/cursors/hd/plus-purple.png"
+  },
+  {
+   "id": "plus-white",
+   "shape": "plus",
+   "color": "white",
+   "name": "Cross",
+   "img": "mods/cursors/hd/plus-white.png"
+  },
+  {
+   "id": "plus-gray",
+   "shape": "plus",
+   "color": "gray",
+   "name": "Cross",
+   "img": "mods/cursors/hd/plus-gray.png"
+  },
+  {
+   "id": "plus-black",
+   "shape": "plus",
+   "color": "black",
+   "name": "Cross",
+   "img": "mods/cursors/hd/plus-black.png"
+  },
+  {
+   "id": "gap-pink",
+   "shape": "gap",
+   "color": "pink",
+   "name": "Gap",
+   "img": "mods/cursors/hd/gap-pink.png"
+  },
+  {
+   "id": "gap-rose",
+   "shape": "gap",
+   "color": "rose",
+   "name": "Gap",
+   "img": "mods/cursors/hd/gap-rose.png"
+  },
+  {
+   "id": "gap-peach",
+   "shape": "gap",
+   "color": "peach",
+   "name": "Gap",
+   "img": "mods/cursors/hd/gap-peach.png"
+  },
+  {
+   "id": "gap-butter",
+   "shape": "gap",
+   "color": "butter",
+   "name": "Gap",
+   "img": "mods/cursors/hd/gap-butter.png"
+  },
+  {
+   "id": "gap-mint",
+   "shape": "gap",
+   "color": "mint",
+   "name": "Gap",
+   "img": "mods/cursors/hd/gap-mint.png"
+  },
+  {
+   "id": "gap-sky",
+   "shape": "gap",
+   "color": "sky",
+   "name": "Gap",
+   "img": "mods/cursors/hd/gap-sky.png"
+  },
+  {
+   "id": "gap-blue",
+   "shape": "gap",
+   "color": "blue",
+   "name": "Gap",
+   "img": "mods/cursors/hd/gap-blue.png"
+  },
+  {
+   "id": "gap-lavender",
+   "shape": "gap",
+   "color": "lavender",
+   "name": "Gap",
+   "img": "mods/cursors/hd/gap-lavender.png"
+  },
+  {
+   "id": "gap-purple",
+   "shape": "gap",
+   "color": "purple",
+   "name": "Gap",
+   "img": "mods/cursors/hd/gap-purple.png"
+  },
+  {
+   "id": "gap-white",
+   "shape": "gap",
+   "color": "white",
+   "name": "Gap",
+   "img": "mods/cursors/hd/gap-white.png"
+  },
+  {
+   "id": "gap-gray",
+   "shape": "gap",
+   "color": "gray",
+   "name": "Gap",
+   "img": "mods/cursors/hd/gap-gray.png"
+  },
+  {
+   "id": "gap-black",
+   "shape": "gap",
+   "color": "black",
+   "name": "Gap",
+   "img": "mods/cursors/hd/gap-black.png"
+  },
+  {
+   "id": "diamond-pink",
+   "shape": "diamond",
+   "color": "pink",
+   "name": "Diamond",
+   "img": "mods/cursors/hd/diamond-pink.png"
+  },
+  {
+   "id": "diamond-rose",
+   "shape": "diamond",
+   "color": "rose",
+   "name": "Diamond",
+   "img": "mods/cursors/hd/diamond-rose.png"
+  },
+  {
+   "id": "diamond-peach",
+   "shape": "diamond",
+   "color": "peach",
+   "name": "Diamond",
+   "img": "mods/cursors/hd/diamond-peach.png"
+  },
+  {
+   "id": "diamond-butter",
+   "shape": "diamond",
+   "color": "butter",
+   "name": "Diamond",
+   "img": "mods/cursors/hd/diamond-butter.png"
+  },
+  {
+   "id": "diamond-mint",
+   "shape": "diamond",
+   "color": "mint",
+   "name": "Diamond",
+   "img": "mods/cursors/hd/diamond-mint.png"
+  },
+  {
+   "id": "diamond-sky",
+   "shape": "diamond",
+   "color": "sky",
+   "name": "Diamond",
+   "img": "mods/cursors/hd/diamond-sky.png"
+  },
+  {
+   "id": "diamond-blue",
+   "shape": "diamond",
+   "color": "blue",
+   "name": "Diamond",
+   "img": "mods/cursors/hd/diamond-blue.png"
+  },
+  {
+   "id": "diamond-lavender",
+   "shape": "diamond",
+   "color": "lavender",
+   "name": "Diamond",
+   "img": "mods/cursors/hd/diamond-lavender.png"
+  },
+  {
+   "id": "diamond-purple",
+   "shape": "diamond",
+   "color": "purple",
+   "name": "Diamond",
+   "img": "mods/cursors/hd/diamond-purple.png"
+  },
+  {
+   "id": "diamond-white",
+   "shape": "diamond",
+   "color": "white",
+   "name": "Diamond",
+   "img": "mods/cursors/hd/diamond-white.png"
+  },
+  {
+   "id": "diamond-gray",
+   "shape": "diamond",
+   "color": "gray",
+   "name": "Diamond",
+   "img": "mods/cursors/hd/diamond-gray.png"
+  },
+  {
+   "id": "diamond-black",
+   "shape": "diamond",
+   "color": "black",
+   "name": "Diamond",
+   "img": "mods/cursors/hd/diamond-black.png"
+  },
+  {
+   "id": "pumpkin-classic",
+   "shape": "pumpkin",
+   "color": "classic",
+   "name": "Pumpkin",
+   "img": "mods/cursors/hd/pumpkin-classic.png"
+  },
+  {
+   "id": "pumpkin-pastel",
+   "shape": "pumpkin",
+   "color": "pastel",
+   "name": "Pumpkin",
+   "img": "mods/cursors/hd/pumpkin-pastel.png"
+  },
+  {
+   "id": "ghost-classic",
+   "shape": "ghost",
+   "color": "classic",
+   "name": "Ghost",
+   "img": "mods/cursors/hd/ghost-classic.png"
+  },
+  {
+   "id": "ghost-pastel",
+   "shape": "ghost",
+   "color": "pastel",
+   "name": "Ghost",
+   "img": "mods/cursors/hd/ghost-pastel.png"
+  },
+  {
+   "id": "bat-classic",
+   "shape": "bat",
+   "color": "classic",
+   "name": "Bat",
+   "img": "mods/cursors/hd/bat-classic.png"
+  },
+  {
+   "id": "bat-pastel",
+   "shape": "bat",
+   "color": "pastel",
+   "name": "Bat",
+   "img": "mods/cursors/hd/bat-pastel.png"
+  },
+  {
+   "id": "candycorn-classic",
+   "shape": "candycorn",
+   "color": "classic",
+   "name": "Candy corn",
+   "img": "mods/cursors/hd/candycorn-classic.png"
+  },
+  {
+   "id": "candycorn-pastel",
+   "shape": "candycorn",
+   "color": "pastel",
+   "name": "Candy corn",
+   "img": "mods/cursors/hd/candycorn-pastel.png"
+  },
+  {
+   "id": "witchhat-classic",
+   "shape": "witchhat",
+   "color": "classic",
+   "name": "Witch hat",
+   "img": "mods/cursors/hd/witchhat-classic.png"
+  },
+  {
+   "id": "witchhat-pastel",
+   "shape": "witchhat",
+   "color": "pastel",
+   "name": "Witch hat",
+   "img": "mods/cursors/hd/witchhat-pastel.png"
+  },
+  {
+   "id": "egg-classic",
+   "shape": "egg",
+   "color": "classic",
+   "name": "Egg",
+   "img": "mods/cursors/hd/egg-classic.png"
+  },
+  {
+   "id": "egg-pastel",
+   "shape": "egg",
+   "color": "pastel",
+   "name": "Egg",
+   "img": "mods/cursors/hd/egg-pastel.png"
+  },
+  {
+   "id": "bunny-classic",
+   "shape": "bunny",
+   "color": "classic",
+   "name": "Bunny",
+   "img": "mods/cursors/hd/bunny-classic.png"
+  },
+  {
+   "id": "bunny-pastel",
+   "shape": "bunny",
+   "color": "pastel",
+   "name": "Bunny",
+   "img": "mods/cursors/hd/bunny-pastel.png"
+  },
+  {
+   "id": "chick-classic",
+   "shape": "chick",
+   "color": "classic",
+   "name": "Chick",
+   "img": "mods/cursors/hd/chick-classic.png"
+  },
+  {
+   "id": "chick-pastel",
+   "shape": "chick",
+   "color": "pastel",
+   "name": "Chick",
+   "img": "mods/cursors/hd/chick-pastel.png"
+  },
+  {
+   "id": "carrot-classic",
+   "shape": "carrot",
+   "color": "classic",
+   "name": "Carrot",
+   "img": "mods/cursors/hd/carrot-classic.png"
+  },
+  {
+   "id": "carrot-pastel",
+   "shape": "carrot",
+   "color": "pastel",
+   "name": "Carrot",
+   "img": "mods/cursors/hd/carrot-pastel.png"
+  },
+  {
+   "id": "tree-classic",
+   "shape": "tree",
+   "color": "classic",
+   "name": "Tree",
+   "img": "mods/cursors/hd/tree-classic.png"
+  },
+  {
+   "id": "tree-pastel",
+   "shape": "tree",
+   "color": "pastel",
+   "name": "Tree",
+   "img": "mods/cursors/hd/tree-pastel.png"
+  },
+  {
+   "id": "candycane-classic",
+   "shape": "candycane",
+   "color": "classic",
+   "name": "Candy cane",
+   "img": "mods/cursors/hd/candycane-classic.png"
+  },
+  {
+   "id": "candycane-pastel",
+   "shape": "candycane",
+   "color": "pastel",
+   "name": "Candy cane",
+   "img": "mods/cursors/hd/candycane-pastel.png"
+  },
+  {
+   "id": "snowflake-classic",
+   "shape": "snowflake",
+   "color": "classic",
+   "name": "Snowflake",
+   "img": "mods/cursors/hd/snowflake-classic.png"
+  },
+  {
+   "id": "snowflake-pastel",
+   "shape": "snowflake",
+   "color": "pastel",
+   "name": "Snowflake",
+   "img": "mods/cursors/hd/snowflake-pastel.png"
+  },
+  {
+   "id": "gift-classic",
+   "shape": "gift",
+   "color": "classic",
+   "name": "Gift",
+   "img": "mods/cursors/hd/gift-classic.png"
+  },
+  {
+   "id": "gift-pastel",
+   "shape": "gift",
+   "color": "pastel",
+   "name": "Gift",
+   "img": "mods/cursors/hd/gift-pastel.png"
+  },
+  {
+   "id": "ornament-classic",
+   "shape": "ornament",
+   "color": "classic",
+   "name": "Ornament",
+   "img": "mods/cursors/hd/ornament-classic.png"
+  },
+  {
+   "id": "ornament-pastel",
+   "shape": "ornament",
+   "color": "pastel",
+   "name": "Ornament",
+   "img": "mods/cursors/hd/ornament-pastel.png"
+  },
+  {
+   "id": "santahat-classic",
+   "shape": "santahat",
+   "color": "classic",
+   "name": "Santa hat",
+   "img": "mods/cursors/hd/santahat-classic.png"
+  },
+  {
+   "id": "santahat-pastel",
+   "shape": "santahat",
+   "color": "pastel",
+   "name": "Santa hat",
+   "img": "mods/cursors/hd/santahat-pastel.png"
+  }
+ ],
+ "shiftlock": [
+  {
+   "id": "sl-pumpkin-classic",
+   "shape": "pumpkin",
+   "color": "classic",
+   "name": "Pumpkin",
+   "img": "mods/shiftlock/hd/sl-pumpkin-classic.png"
+  },
+  {
+   "id": "sl-pumpkin-pastel",
+   "shape": "pumpkin",
+   "color": "pastel",
+   "name": "Pumpkin",
+   "img": "mods/shiftlock/hd/sl-pumpkin-pastel.png"
+  },
+  {
+   "id": "sl-ghost-classic",
+   "shape": "ghost",
+   "color": "classic",
+   "name": "Ghost",
+   "img": "mods/shiftlock/hd/sl-ghost-classic.png"
+  },
+  {
+   "id": "sl-ghost-pastel",
+   "shape": "ghost",
+   "color": "pastel",
+   "name": "Ghost",
+   "img": "mods/shiftlock/hd/sl-ghost-pastel.png"
+  },
+  {
+   "id": "sl-candycorn-classic",
+   "shape": "candycorn",
+   "color": "classic",
+   "name": "Candy corn",
+   "img": "mods/shiftlock/hd/sl-candycorn-classic.png"
+  },
+  {
+   "id": "sl-candycorn-pastel",
+   "shape": "candycorn",
+   "color": "pastel",
+   "name": "Candy corn",
+   "img": "mods/shiftlock/hd/sl-candycorn-pastel.png"
+  },
+  {
+   "id": "sl-bunny-classic",
+   "shape": "bunny",
+   "color": "classic",
+   "name": "Bunny",
+   "img": "mods/shiftlock/hd/sl-bunny-classic.png"
+  },
+  {
+   "id": "sl-bunny-pastel",
+   "shape": "bunny",
+   "color": "pastel",
+   "name": "Bunny",
+   "img": "mods/shiftlock/hd/sl-bunny-pastel.png"
+  },
+  {
+   "id": "sl-snowflake-classic",
+   "shape": "snowflake",
+   "color": "classic",
+   "name": "Snowflake",
+   "img": "mods/shiftlock/hd/sl-snowflake-classic.png"
+  },
+  {
+   "id": "sl-snowflake-pastel",
+   "shape": "snowflake",
+   "color": "pastel",
+   "name": "Snowflake",
+   "img": "mods/shiftlock/hd/sl-snowflake-pastel.png"
+  },
+  {
+   "id": "sl-ornament-classic",
+   "shape": "ornament",
+   "color": "classic",
+   "name": "Ornament",
+   "img": "mods/shiftlock/hd/sl-ornament-classic.png"
+  },
+  {
+   "id": "sl-ornament-pastel",
+   "shape": "ornament",
+   "color": "pastel",
+   "name": "Ornament",
+   "img": "mods/shiftlock/hd/sl-ornament-pastel.png"
+  },
+  {
+   "id": "sl-dot-pink",
+   "shape": "dot",
+   "color": "pink",
+   "name": "Dot",
+   "img": "mods/shiftlock/hd/sl-dot-pink.png"
+  },
+  {
+   "id": "sl-dot-rose",
+   "shape": "dot",
+   "color": "rose",
+   "name": "Dot",
+   "img": "mods/shiftlock/hd/sl-dot-rose.png"
+  },
+  {
+   "id": "sl-dot-peach",
+   "shape": "dot",
+   "color": "peach",
+   "name": "Dot",
+   "img": "mods/shiftlock/hd/sl-dot-peach.png"
+  },
+  {
+   "id": "sl-dot-butter",
+   "shape": "dot",
+   "color": "butter",
+   "name": "Dot",
+   "img": "mods/shiftlock/hd/sl-dot-butter.png"
+  },
+  {
+   "id": "sl-dot-mint",
+   "shape": "dot",
+   "color": "mint",
+   "name": "Dot",
+   "img": "mods/shiftlock/hd/sl-dot-mint.png"
+  },
+  {
+   "id": "sl-dot-sky",
+   "shape": "dot",
+   "color": "sky",
+   "name": "Dot",
+   "img": "mods/shiftlock/hd/sl-dot-sky.png"
+  },
+  {
+   "id": "sl-dot-blue",
+   "shape": "dot",
+   "color": "blue",
+   "name": "Dot",
+   "img": "mods/shiftlock/hd/sl-dot-blue.png"
+  },
+  {
+   "id": "sl-dot-lavender",
+   "shape": "dot",
+   "color": "lavender",
+   "name": "Dot",
+   "img": "mods/shiftlock/hd/sl-dot-lavender.png"
+  },
+  {
+   "id": "sl-dot-purple",
+   "shape": "dot",
+   "color": "purple",
+   "name": "Dot",
+   "img": "mods/shiftlock/hd/sl-dot-purple.png"
+  },
+  {
+   "id": "sl-dot-white",
+   "shape": "dot",
+   "color": "white",
+   "name": "Dot",
+   "img": "mods/shiftlock/hd/sl-dot-white.png"
+  },
+  {
+   "id": "sl-dot-gray",
+   "shape": "dot",
+   "color": "gray",
+   "name": "Dot",
+   "img": "mods/shiftlock/hd/sl-dot-gray.png"
+  },
+  {
+   "id": "sl-dot-black",
+   "shape": "dot",
+   "color": "black",
+   "name": "Dot",
+   "img": "mods/shiftlock/hd/sl-dot-black.png"
+  },
+  {
+   "id": "sl-ring-pink",
+   "shape": "ring",
+   "color": "pink",
+   "name": "Ring",
+   "img": "mods/shiftlock/hd/sl-ring-pink.png"
+  },
+  {
+   "id": "sl-ring-rose",
+   "shape": "ring",
+   "color": "rose",
+   "name": "Ring",
+   "img": "mods/shiftlock/hd/sl-ring-rose.png"
+  },
+  {
+   "id": "sl-ring-peach",
+   "shape": "ring",
+   "color": "peach",
+   "name": "Ring",
+   "img": "mods/shiftlock/hd/sl-ring-peach.png"
+  },
+  {
+   "id": "sl-ring-butter",
+   "shape": "ring",
+   "color": "butter",
+   "name": "Ring",
+   "img": "mods/shiftlock/hd/sl-ring-butter.png"
+  },
+  {
+   "id": "sl-ring-mint",
+   "shape": "ring",
+   "color": "mint",
+   "name": "Ring",
+   "img": "mods/shiftlock/hd/sl-ring-mint.png"
+  },
+  {
+   "id": "sl-ring-sky",
+   "shape": "ring",
+   "color": "sky",
+   "name": "Ring",
+   "img": "mods/shiftlock/hd/sl-ring-sky.png"
+  },
+  {
+   "id": "sl-ring-blue",
+   "shape": "ring",
+   "color": "blue",
+   "name": "Ring",
+   "img": "mods/shiftlock/hd/sl-ring-blue.png"
+  },
+  {
+   "id": "sl-ring-lavender",
+   "shape": "ring",
+   "color": "lavender",
+   "name": "Ring",
+   "img": "mods/shiftlock/hd/sl-ring-lavender.png"
+  },
+  {
+   "id": "sl-ring-purple",
+   "shape": "ring",
+   "color": "purple",
+   "name": "Ring",
+   "img": "mods/shiftlock/hd/sl-ring-purple.png"
+  },
+  {
+   "id": "sl-ring-white",
+   "shape": "ring",
+   "color": "white",
+   "name": "Ring",
+   "img": "mods/shiftlock/hd/sl-ring-white.png"
+  },
+  {
+   "id": "sl-ring-gray",
+   "shape": "ring",
+   "color": "gray",
+   "name": "Ring",
+   "img": "mods/shiftlock/hd/sl-ring-gray.png"
+  },
+  {
+   "id": "sl-ring-black",
+   "shape": "ring",
+   "color": "black",
+   "name": "Ring",
+   "img": "mods/shiftlock/hd/sl-ring-black.png"
+  },
+  {
+   "id": "sl-plus-pink",
+   "shape": "plus",
+   "color": "pink",
+   "name": "Cross",
+   "img": "mods/shiftlock/hd/sl-plus-pink.png"
+  },
+  {
+   "id": "sl-plus-rose",
+   "shape": "plus",
+   "color": "rose",
+   "name": "Cross",
+   "img": "mods/shiftlock/hd/sl-plus-rose.png"
+  },
+  {
+   "id": "sl-plus-peach",
+   "shape": "plus",
+   "color": "peach",
+   "name": "Cross",
+   "img": "mods/shiftlock/hd/sl-plus-peach.png"
+  },
+  {
+   "id": "sl-plus-butter",
+   "shape": "plus",
+   "color": "butter",
+   "name": "Cross",
+   "img": "mods/shiftlock/hd/sl-plus-butter.png"
+  },
+  {
+   "id": "sl-plus-mint",
+   "shape": "plus",
+   "color": "mint",
+   "name": "Cross",
+   "img": "mods/shiftlock/hd/sl-plus-mint.png"
+  },
+  {
+   "id": "sl-plus-sky",
+   "shape": "plus",
+   "color": "sky",
+   "name": "Cross",
+   "img": "mods/shiftlock/hd/sl-plus-sky.png"
+  },
+  {
+   "id": "sl-plus-blue",
+   "shape": "plus",
+   "color": "blue",
+   "name": "Cross",
+   "img": "mods/shiftlock/hd/sl-plus-blue.png"
+  },
+  {
+   "id": "sl-plus-lavender",
+   "shape": "plus",
+   "color": "lavender",
+   "name": "Cross",
+   "img": "mods/shiftlock/hd/sl-plus-lavender.png"
+  },
+  {
+   "id": "sl-plus-purple",
+   "shape": "plus",
+   "color": "purple",
+   "name": "Cross",
+   "img": "mods/shiftlock/hd/sl-plus-purple.png"
+  },
+  {
+   "id": "sl-plus-white",
+   "shape": "plus",
+   "color": "white",
+   "name": "Cross",
+   "img": "mods/shiftlock/hd/sl-plus-white.png"
+  },
+  {
+   "id": "sl-plus-gray",
+   "shape": "plus",
+   "color": "gray",
+   "name": "Cross",
+   "img": "mods/shiftlock/hd/sl-plus-gray.png"
+  },
+  {
+   "id": "sl-plus-black",
+   "shape": "plus",
+   "color": "black",
+   "name": "Cross",
+   "img": "mods/shiftlock/hd/sl-plus-black.png"
+  },
+  {
+   "id": "sl-gap-pink",
+   "shape": "gap",
+   "color": "pink",
+   "name": "Gap",
+   "img": "mods/shiftlock/hd/sl-gap-pink.png"
+  },
+  {
+   "id": "sl-gap-rose",
+   "shape": "gap",
+   "color": "rose",
+   "name": "Gap",
+   "img": "mods/shiftlock/hd/sl-gap-rose.png"
+  },
+  {
+   "id": "sl-gap-peach",
+   "shape": "gap",
+   "color": "peach",
+   "name": "Gap",
+   "img": "mods/shiftlock/hd/sl-gap-peach.png"
+  },
+  {
+   "id": "sl-gap-butter",
+   "shape": "gap",
+   "color": "butter",
+   "name": "Gap",
+   "img": "mods/shiftlock/hd/sl-gap-butter.png"
+  },
+  {
+   "id": "sl-gap-mint",
+   "shape": "gap",
+   "color": "mint",
+   "name": "Gap",
+   "img": "mods/shiftlock/hd/sl-gap-mint.png"
+  },
+  {
+   "id": "sl-gap-sky",
+   "shape": "gap",
+   "color": "sky",
+   "name": "Gap",
+   "img": "mods/shiftlock/hd/sl-gap-sky.png"
+  },
+  {
+   "id": "sl-gap-blue",
+   "shape": "gap",
+   "color": "blue",
+   "name": "Gap",
+   "img": "mods/shiftlock/hd/sl-gap-blue.png"
+  },
+  {
+   "id": "sl-gap-lavender",
+   "shape": "gap",
+   "color": "lavender",
+   "name": "Gap",
+   "img": "mods/shiftlock/hd/sl-gap-lavender.png"
+  },
+  {
+   "id": "sl-gap-purple",
+   "shape": "gap",
+   "color": "purple",
+   "name": "Gap",
+   "img": "mods/shiftlock/hd/sl-gap-purple.png"
+  },
+  {
+   "id": "sl-gap-white",
+   "shape": "gap",
+   "color": "white",
+   "name": "Gap",
+   "img": "mods/shiftlock/hd/sl-gap-white.png"
+  },
+  {
+   "id": "sl-gap-gray",
+   "shape": "gap",
+   "color": "gray",
+   "name": "Gap",
+   "img": "mods/shiftlock/hd/sl-gap-gray.png"
+  },
+  {
+   "id": "sl-gap-black",
+   "shape": "gap",
+   "color": "black",
+   "name": "Gap",
+   "img": "mods/shiftlock/hd/sl-gap-black.png"
+  },
+  {
+   "id": "sl-diamond-pink",
+   "shape": "diamond",
+   "color": "pink",
+   "name": "Diamond",
+   "img": "mods/shiftlock/hd/sl-diamond-pink.png"
+  },
+  {
+   "id": "sl-diamond-rose",
+   "shape": "diamond",
+   "color": "rose",
+   "name": "Diamond",
+   "img": "mods/shiftlock/hd/sl-diamond-rose.png"
+  },
+  {
+   "id": "sl-diamond-peach",
+   "shape": "diamond",
+   "color": "peach",
+   "name": "Diamond",
+   "img": "mods/shiftlock/hd/sl-diamond-peach.png"
+  },
+  {
+   "id": "sl-diamond-butter",
+   "shape": "diamond",
+   "color": "butter",
+   "name": "Diamond",
+   "img": "mods/shiftlock/hd/sl-diamond-butter.png"
+  },
+  {
+   "id": "sl-diamond-mint",
+   "shape": "diamond",
+   "color": "mint",
+   "name": "Diamond",
+   "img": "mods/shiftlock/hd/sl-diamond-mint.png"
+  },
+  {
+   "id": "sl-diamond-sky",
+   "shape": "diamond",
+   "color": "sky",
+   "name": "Diamond",
+   "img": "mods/shiftlock/hd/sl-diamond-sky.png"
+  },
+  {
+   "id": "sl-diamond-blue",
+   "shape": "diamond",
+   "color": "blue",
+   "name": "Diamond",
+   "img": "mods/shiftlock/hd/sl-diamond-blue.png"
+  },
+  {
+   "id": "sl-diamond-lavender",
+   "shape": "diamond",
+   "color": "lavender",
+   "name": "Diamond",
+   "img": "mods/shiftlock/hd/sl-diamond-lavender.png"
+  },
+  {
+   "id": "sl-diamond-purple",
+   "shape": "diamond",
+   "color": "purple",
+   "name": "Diamond",
+   "img": "mods/shiftlock/hd/sl-diamond-purple.png"
+  },
+  {
+   "id": "sl-diamond-white",
+   "shape": "diamond",
+   "color": "white",
+   "name": "Diamond",
+   "img": "mods/shiftlock/hd/sl-diamond-white.png"
+  },
+  {
+   "id": "sl-diamond-gray",
+   "shape": "diamond",
+   "color": "gray",
+   "name": "Diamond",
+   "img": "mods/shiftlock/hd/sl-diamond-gray.png"
+  },
+  {
+   "id": "sl-diamond-black",
+   "shape": "diamond",
+   "color": "black",
+   "name": "Diamond",
+   "img": "mods/shiftlock/hd/sl-diamond-black.png"
+  },
+  {
+   "id": "sl-kitty-pink",
+   "shape": "kitty",
+   "color": "pink",
+   "name": "Kitty",
+   "img": "mods/shiftlock/hd/sl-kitty-pink.png"
+  },
+  {
+   "id": "sl-kitty-rose",
+   "shape": "kitty",
+   "color": "rose",
+   "name": "Kitty",
+   "img": "mods/shiftlock/hd/sl-kitty-rose.png"
+  },
+  {
+   "id": "sl-kitty-peach",
+   "shape": "kitty",
+   "color": "peach",
+   "name": "Kitty",
+   "img": "mods/shiftlock/hd/sl-kitty-peach.png"
+  },
+  {
+   "id": "sl-kitty-butter",
+   "shape": "kitty",
+   "color": "butter",
+   "name": "Kitty",
+   "img": "mods/shiftlock/hd/sl-kitty-butter.png"
+  },
+  {
+   "id": "sl-kitty-mint",
+   "shape": "kitty",
+   "color": "mint",
+   "name": "Kitty",
+   "img": "mods/shiftlock/hd/sl-kitty-mint.png"
+  },
+  {
+   "id": "sl-kitty-sky",
+   "shape": "kitty",
+   "color": "sky",
+   "name": "Kitty",
+   "img": "mods/shiftlock/hd/sl-kitty-sky.png"
+  },
+  {
+   "id": "sl-kitty-blue",
+   "shape": "kitty",
+   "color": "blue",
+   "name": "Kitty",
+   "img": "mods/shiftlock/hd/sl-kitty-blue.png"
+  },
+  {
+   "id": "sl-kitty-lavender",
+   "shape": "kitty",
+   "color": "lavender",
+   "name": "Kitty",
+   "img": "mods/shiftlock/hd/sl-kitty-lavender.png"
+  },
+  {
+   "id": "sl-kitty-purple",
+   "shape": "kitty",
+   "color": "purple",
+   "name": "Kitty",
+   "img": "mods/shiftlock/hd/sl-kitty-purple.png"
+  },
+  {
+   "id": "sl-kitty-white",
+   "shape": "kitty",
+   "color": "white",
+   "name": "Kitty",
+   "img": "mods/shiftlock/hd/sl-kitty-white.png"
+  },
+  {
+   "id": "sl-kitty-gray",
+   "shape": "kitty",
+   "color": "gray",
+   "name": "Kitty",
+   "img": "mods/shiftlock/hd/sl-kitty-gray.png"
+  },
+  {
+   "id": "sl-kitty-black",
+   "shape": "kitty",
+   "color": "black",
+   "name": "Kitty",
+   "img": "mods/shiftlock/hd/sl-kitty-black.png"
+  },
+  {
+   "id": "sl-meow-pink",
+   "shape": "meow",
+   "color": "pink",
+   "name": "=^.^=",
+   "img": "mods/shiftlock/hd/sl-meow-pink.png"
+  },
+  {
+   "id": "sl-meow-rose",
+   "shape": "meow",
+   "color": "rose",
+   "name": "=^.^=",
+   "img": "mods/shiftlock/hd/sl-meow-rose.png"
+  },
+  {
+   "id": "sl-meow-peach",
+   "shape": "meow",
+   "color": "peach",
+   "name": "=^.^=",
+   "img": "mods/shiftlock/hd/sl-meow-peach.png"
+  },
+  {
+   "id": "sl-meow-butter",
+   "shape": "meow",
+   "color": "butter",
+   "name": "=^.^=",
+   "img": "mods/shiftlock/hd/sl-meow-butter.png"
+  },
+  {
+   "id": "sl-meow-mint",
+   "shape": "meow",
+   "color": "mint",
+   "name": "=^.^=",
+   "img": "mods/shiftlock/hd/sl-meow-mint.png"
+  },
+  {
+   "id": "sl-meow-sky",
+   "shape": "meow",
+   "color": "sky",
+   "name": "=^.^=",
+   "img": "mods/shiftlock/hd/sl-meow-sky.png"
+  },
+  {
+   "id": "sl-meow-blue",
+   "shape": "meow",
+   "color": "blue",
+   "name": "=^.^=",
+   "img": "mods/shiftlock/hd/sl-meow-blue.png"
+  },
+  {
+   "id": "sl-meow-lavender",
+   "shape": "meow",
+   "color": "lavender",
+   "name": "=^.^=",
+   "img": "mods/shiftlock/hd/sl-meow-lavender.png"
+  },
+  {
+   "id": "sl-meow-purple",
+   "shape": "meow",
+   "color": "purple",
+   "name": "=^.^=",
+   "img": "mods/shiftlock/hd/sl-meow-purple.png"
+  },
+  {
+   "id": "sl-meow-white",
+   "shape": "meow",
+   "color": "white",
+   "name": "=^.^=",
+   "img": "mods/shiftlock/hd/sl-meow-white.png"
+  },
+  {
+   "id": "sl-meow-gray",
+   "shape": "meow",
+   "color": "gray",
+   "name": "=^.^=",
+   "img": "mods/shiftlock/hd/sl-meow-gray.png"
+  },
+  {
+   "id": "sl-meow-black",
+   "shape": "meow",
+   "color": "black",
+   "name": "=^.^=",
+   "img": "mods/shiftlock/hd/sl-meow-black.png"
+  },
+  {
+   "id": "sl-paw-pink",
+   "shape": "paw",
+   "color": "pink",
+   "name": "Paw",
+   "img": "mods/shiftlock/hd/sl-paw-pink.png"
+  },
+  {
+   "id": "sl-paw-rose",
+   "shape": "paw",
+   "color": "rose",
+   "name": "Paw",
+   "img": "mods/shiftlock/hd/sl-paw-rose.png"
+  },
+  {
+   "id": "sl-paw-peach",
+   "shape": "paw",
+   "color": "peach",
+   "name": "Paw",
+   "img": "mods/shiftlock/hd/sl-paw-peach.png"
+  },
+  {
+   "id": "sl-paw-butter",
+   "shape": "paw",
+   "color": "butter",
+   "name": "Paw",
+   "img": "mods/shiftlock/hd/sl-paw-butter.png"
+  },
+  {
+   "id": "sl-paw-mint",
+   "shape": "paw",
+   "color": "mint",
+   "name": "Paw",
+   "img": "mods/shiftlock/hd/sl-paw-mint.png"
+  },
+  {
+   "id": "sl-paw-sky",
+   "shape": "paw",
+   "color": "sky",
+   "name": "Paw",
+   "img": "mods/shiftlock/hd/sl-paw-sky.png"
+  },
+  {
+   "id": "sl-paw-blue",
+   "shape": "paw",
+   "color": "blue",
+   "name": "Paw",
+   "img": "mods/shiftlock/hd/sl-paw-blue.png"
+  },
+  {
+   "id": "sl-paw-lavender",
+   "shape": "paw",
+   "color": "lavender",
+   "name": "Paw",
+   "img": "mods/shiftlock/hd/sl-paw-lavender.png"
+  },
+  {
+   "id": "sl-paw-purple",
+   "shape": "paw",
+   "color": "purple",
+   "name": "Paw",
+   "img": "mods/shiftlock/hd/sl-paw-purple.png"
+  },
+  {
+   "id": "sl-paw-white",
+   "shape": "paw",
+   "color": "white",
+   "name": "Paw",
+   "img": "mods/shiftlock/hd/sl-paw-white.png"
+  },
+  {
+   "id": "sl-paw-gray",
+   "shape": "paw",
+   "color": "gray",
+   "name": "Paw",
+   "img": "mods/shiftlock/hd/sl-paw-gray.png"
+  },
+  {
+   "id": "sl-paw-black",
+   "shape": "paw",
+   "color": "black",
+   "name": "Paw",
+   "img": "mods/shiftlock/hd/sl-paw-black.png"
+  },
+  {
+   "id": "sl-heart-pink",
+   "shape": "heart",
+   "color": "pink",
+   "name": "Heart",
+   "img": "mods/shiftlock/hd/sl-heart-pink.png"
+  },
+  {
+   "id": "sl-heart-rose",
+   "shape": "heart",
+   "color": "rose",
+   "name": "Heart",
+   "img": "mods/shiftlock/hd/sl-heart-rose.png"
+  },
+  {
+   "id": "sl-heart-peach",
+   "shape": "heart",
+   "color": "peach",
+   "name": "Heart",
+   "img": "mods/shiftlock/hd/sl-heart-peach.png"
+  },
+  {
+   "id": "sl-heart-butter",
+   "shape": "heart",
+   "color": "butter",
+   "name": "Heart",
+   "img": "mods/shiftlock/hd/sl-heart-butter.png"
+  },
+  {
+   "id": "sl-heart-mint",
+   "shape": "heart",
+   "color": "mint",
+   "name": "Heart",
+   "img": "mods/shiftlock/hd/sl-heart-mint.png"
+  },
+  {
+   "id": "sl-heart-sky",
+   "shape": "heart",
+   "color": "sky",
+   "name": "Heart",
+   "img": "mods/shiftlock/hd/sl-heart-sky.png"
+  },
+  {
+   "id": "sl-heart-blue",
+   "shape": "heart",
+   "color": "blue",
+   "name": "Heart",
+   "img": "mods/shiftlock/hd/sl-heart-blue.png"
+  },
+  {
+   "id": "sl-heart-lavender",
+   "shape": "heart",
+   "color": "lavender",
+   "name": "Heart",
+   "img": "mods/shiftlock/hd/sl-heart-lavender.png"
+  },
+  {
+   "id": "sl-heart-purple",
+   "shape": "heart",
+   "color": "purple",
+   "name": "Heart",
+   "img": "mods/shiftlock/hd/sl-heart-purple.png"
+  },
+  {
+   "id": "sl-heart-white",
+   "shape": "heart",
+   "color": "white",
+   "name": "Heart",
+   "img": "mods/shiftlock/hd/sl-heart-white.png"
+  },
+  {
+   "id": "sl-heart-gray",
+   "shape": "heart",
+   "color": "gray",
+   "name": "Heart",
+   "img": "mods/shiftlock/hd/sl-heart-gray.png"
+  },
+  {
+   "id": "sl-heart-black",
+   "shape": "heart",
+   "color": "black",
+   "name": "Heart",
+   "img": "mods/shiftlock/hd/sl-heart-black.png"
+  },
+  {
+   "id": "sl-star-pink",
+   "shape": "star",
+   "color": "pink",
+   "name": "Star",
+   "img": "mods/shiftlock/hd/sl-star-pink.png"
+  },
+  {
+   "id": "sl-star-rose",
+   "shape": "star",
+   "color": "rose",
+   "name": "Star",
+   "img": "mods/shiftlock/hd/sl-star-rose.png"
+  },
+  {
+   "id": "sl-star-peach",
+   "shape": "star",
+   "color": "peach",
+   "name": "Star",
+   "img": "mods/shiftlock/hd/sl-star-peach.png"
+  },
+  {
+   "id": "sl-star-butter",
+   "shape": "star",
+   "color": "butter",
+   "name": "Star",
+   "img": "mods/shiftlock/hd/sl-star-butter.png"
+  },
+  {
+   "id": "sl-star-mint",
+   "shape": "star",
+   "color": "mint",
+   "name": "Star",
+   "img": "mods/shiftlock/hd/sl-star-mint.png"
+  },
+  {
+   "id": "sl-star-sky",
+   "shape": "star",
+   "color": "sky",
+   "name": "Star",
+   "img": "mods/shiftlock/hd/sl-star-sky.png"
+  },
+  {
+   "id": "sl-star-blue",
+   "shape": "star",
+   "color": "blue",
+   "name": "Star",
+   "img": "mods/shiftlock/hd/sl-star-blue.png"
+  },
+  {
+   "id": "sl-star-lavender",
+   "shape": "star",
+   "color": "lavender",
+   "name": "Star",
+   "img": "mods/shiftlock/hd/sl-star-lavender.png"
+  },
+  {
+   "id": "sl-star-purple",
+   "shape": "star",
+   "color": "purple",
+   "name": "Star",
+   "img": "mods/shiftlock/hd/sl-star-purple.png"
+  },
+  {
+   "id": "sl-star-white",
+   "shape": "star",
+   "color": "white",
+   "name": "Star",
+   "img": "mods/shiftlock/hd/sl-star-white.png"
+  },
+  {
+   "id": "sl-star-gray",
+   "shape": "star",
+   "color": "gray",
+   "name": "Star",
+   "img": "mods/shiftlock/hd/sl-star-gray.png"
+  },
+  {
+   "id": "sl-star-black",
+   "shape": "star",
+   "color": "black",
+   "name": "Star",
+   "img": "mods/shiftlock/hd/sl-star-black.png"
+  },
+  {
+   "id": "sl-sparkle-pink",
+   "shape": "sparkle",
+   "color": "pink",
+   "name": "Sparkle",
+   "img": "mods/shiftlock/hd/sl-sparkle-pink.png"
+  },
+  {
+   "id": "sl-sparkle-rose",
+   "shape": "sparkle",
+   "color": "rose",
+   "name": "Sparkle",
+   "img": "mods/shiftlock/hd/sl-sparkle-rose.png"
+  },
+  {
+   "id": "sl-sparkle-peach",
+   "shape": "sparkle",
+   "color": "peach",
+   "name": "Sparkle",
+   "img": "mods/shiftlock/hd/sl-sparkle-peach.png"
+  },
+  {
+   "id": "sl-sparkle-butter",
+   "shape": "sparkle",
+   "color": "butter",
+   "name": "Sparkle",
+   "img": "mods/shiftlock/hd/sl-sparkle-butter.png"
+  },
+  {
+   "id": "sl-sparkle-mint",
+   "shape": "sparkle",
+   "color": "mint",
+   "name": "Sparkle",
+   "img": "mods/shiftlock/hd/sl-sparkle-mint.png"
+  },
+  {
+   "id": "sl-sparkle-sky",
+   "shape": "sparkle",
+   "color": "sky",
+   "name": "Sparkle",
+   "img": "mods/shiftlock/hd/sl-sparkle-sky.png"
+  },
+  {
+   "id": "sl-sparkle-blue",
+   "shape": "sparkle",
+   "color": "blue",
+   "name": "Sparkle",
+   "img": "mods/shiftlock/hd/sl-sparkle-blue.png"
+  },
+  {
+   "id": "sl-sparkle-lavender",
+   "shape": "sparkle",
+   "color": "lavender",
+   "name": "Sparkle",
+   "img": "mods/shiftlock/hd/sl-sparkle-lavender.png"
+  },
+  {
+   "id": "sl-sparkle-purple",
+   "shape": "sparkle",
+   "color": "purple",
+   "name": "Sparkle",
+   "img": "mods/shiftlock/hd/sl-sparkle-purple.png"
+  },
+  {
+   "id": "sl-sparkle-white",
+   "shape": "sparkle",
+   "color": "white",
+   "name": "Sparkle",
+   "img": "mods/shiftlock/hd/sl-sparkle-white.png"
+  },
+  {
+   "id": "sl-sparkle-gray",
+   "shape": "sparkle",
+   "color": "gray",
+   "name": "Sparkle",
+   "img": "mods/shiftlock/hd/sl-sparkle-gray.png"
+  },
+  {
+   "id": "sl-sparkle-black",
+   "shape": "sparkle",
+   "color": "black",
+   "name": "Sparkle",
+   "img": "mods/shiftlock/hd/sl-sparkle-black.png"
+  },
+  {
+   "id": "sl-fish-pink",
+   "shape": "fish",
+   "color": "pink",
+   "name": "Fish",
+   "img": "mods/shiftlock/hd/sl-fish-pink.png"
+  },
+  {
+   "id": "sl-fish-rose",
+   "shape": "fish",
+   "color": "rose",
+   "name": "Fish",
+   "img": "mods/shiftlock/hd/sl-fish-rose.png"
+  },
+  {
+   "id": "sl-fish-peach",
+   "shape": "fish",
+   "color": "peach",
+   "name": "Fish",
+   "img": "mods/shiftlock/hd/sl-fish-peach.png"
+  },
+  {
+   "id": "sl-fish-butter",
+   "shape": "fish",
+   "color": "butter",
+   "name": "Fish",
+   "img": "mods/shiftlock/hd/sl-fish-butter.png"
+  },
+  {
+   "id": "sl-fish-mint",
+   "shape": "fish",
+   "color": "mint",
+   "name": "Fish",
+   "img": "mods/shiftlock/hd/sl-fish-mint.png"
+  },
+  {
+   "id": "sl-fish-sky",
+   "shape": "fish",
+   "color": "sky",
+   "name": "Fish",
+   "img": "mods/shiftlock/hd/sl-fish-sky.png"
+  },
+  {
+   "id": "sl-fish-blue",
+   "shape": "fish",
+   "color": "blue",
+   "name": "Fish",
+   "img": "mods/shiftlock/hd/sl-fish-blue.png"
+  },
+  {
+   "id": "sl-fish-lavender",
+   "shape": "fish",
+   "color": "lavender",
+   "name": "Fish",
+   "img": "mods/shiftlock/hd/sl-fish-lavender.png"
+  },
+  {
+   "id": "sl-fish-purple",
+   "shape": "fish",
+   "color": "purple",
+   "name": "Fish",
+   "img": "mods/shiftlock/hd/sl-fish-purple.png"
+  },
+  {
+   "id": "sl-fish-white",
+   "shape": "fish",
+   "color": "white",
+   "name": "Fish",
+   "img": "mods/shiftlock/hd/sl-fish-white.png"
+  },
+  {
+   "id": "sl-fish-gray",
+   "shape": "fish",
+   "color": "gray",
+   "name": "Fish",
+   "img": "mods/shiftlock/hd/sl-fish-gray.png"
+  },
+  {
+   "id": "sl-fish-black",
+   "shape": "fish",
+   "color": "black",
+   "name": "Fish",
+   "img": "mods/shiftlock/hd/sl-fish-black.png"
+  }
+ ],
+ "fonts": [
+  {
+   "id": "fredoka",
+   "name": "Fredoka",
+   "vibe": "cute",
+   "file": "mods/fonts/fredoka.ttf"
+  },
+  {
+   "id": "comfortaa",
+   "name": "Comfortaa",
+   "vibe": "cute",
+   "file": "mods/fonts/comfortaa.ttf"
+  },
+  {
+   "id": "quicksand",
+   "name": "Quicksand",
+   "vibe": "cute",
+   "file": "mods/fonts/quicksand.ttf"
+  },
+  {
+   "id": "baloo",
+   "name": "Baloo 2",
+   "vibe": "cute",
+   "file": "mods/fonts/baloo.ttf"
+  },
+  {
+   "id": "nunito",
+   "name": "Nunito",
+   "vibe": "cute",
+   "file": "mods/fonts/nunito.ttf"
+  },
+  {
+   "id": "sniglet",
+   "name": "Sniglet",
+   "vibe": "cute",
+   "file": "mods/fonts/sniglet.ttf"
+  },
+  {
+   "id": "delius",
+   "name": "Delius",
+   "vibe": "cute",
+   "file": "mods/fonts/delius.ttf"
+  },
+  {
+   "id": "pacifico",
+   "name": "Pacifico",
+   "vibe": "cute",
+   "file": "mods/fonts/pacifico.ttf"
+  },
+  {
+   "id": "inter",
+   "name": "Inter",
+   "vibe": "clean",
+   "file": "mods/fonts/inter.ttf"
+  },
+  {
+   "id": "poppins",
+   "name": "Poppins",
+   "vibe": "clean",
+   "file": "mods/fonts/poppins.ttf"
+  },
+  {
+   "id": "spacegrotesk",
+   "name": "Space Grotesk",
+   "vibe": "clean",
+   "file": "mods/fonts/spacegrotesk.ttf"
+  },
+  {
+   "id": "jetbrains",
+   "name": "JetBrains Mono",
+   "vibe": "clean",
+   "file": "mods/fonts/jetbrains.ttf"
+  },
+  {
+   "id": "orbitron",
+   "name": "Orbitron",
+   "vibe": "clean",
+   "file": "mods/fonts/orbitron.ttf"
+  },
+  {
+   "id": "pressstart",
+   "name": "Press Start 2P",
+   "vibe": "clean",
+   "file": "mods/fonts/pressstart.ttf"
+  },
+  {
+   "id": "creepster",
+   "name": "Creepster",
+   "vibe": "season",
+   "file": "mods/fonts/creepster.ttf"
+  },
+  {
+   "id": "hennypenny",
+   "name": "Henny Penny",
+   "vibe": "season",
+   "file": "mods/fonts/hennypenny.ttf"
+  },
+  {
+   "id": "berkshire",
+   "name": "Berkshire Swash",
+   "vibe": "season",
+   "file": "mods/fonts/berkshire.ttf"
+  }
+ ],
+ "sounds": [
+  {
+   "id": "mew",
+   "name": "Mew",
+   "vibe": "cute",
+   "uses": [
+    "death",
+    "jump"
+   ],
+   "src": "mods/sounds/mew.mp3"
+  },
+  {
+   "id": "pop",
+   "name": "Pop",
+   "vibe": "cute",
+   "uses": [
+    "death",
+    "jump"
+   ],
+   "src": "mods/sounds/pop.mp3"
+  },
+  {
+   "id": "bubble",
+   "name": "Bubble",
+   "vibe": "cute",
+   "uses": [
+    "death",
+    "jump"
+   ],
+   "src": "mods/sounds/bubble.mp3"
+  },
+  {
+   "id": "chime",
+   "name": "Chime",
+   "vibe": "cute",
+   "uses": [
+    "death"
+   ],
+   "src": "mods/sounds/chime.mp3"
+  },
+  {
+   "id": "sparkle",
+   "name": "Sparkle",
+   "vibe": "cute",
+   "uses": [
+    "death",
+    "jump"
+   ],
+   "src": "mods/sounds/sparkle.mp3"
+  },
+  {
+   "id": "boing",
+   "name": "Boing",
+   "vibe": "cute",
+   "uses": [
+    "death",
+    "jump"
+   ],
+   "src": "mods/sounds/boing.mp3"
+  },
+  {
+   "id": "blip",
+   "name": "Game over",
+   "vibe": "clean",
+   "uses": [
+    "death"
+   ],
+   "src": "mods/sounds/blip.mp3"
+  },
+  {
+   "id": "blip_up",
+   "name": "Blip",
+   "vibe": "clean",
+   "uses": [
+    "jump"
+   ],
+   "src": "mods/sounds/blip_up.mp3"
+  },
+  {
+   "id": "soft",
+   "name": "Soft thud",
+   "vibe": "clean",
+   "uses": [
+    "death",
+    "jump"
+   ],
+   "src": "mods/sounds/soft.mp3"
+  },
+  {
+   "id": "glitch",
+   "name": "Glitch",
+   "vibe": "clean",
+   "uses": [
+    "death"
+   ],
+   "src": "mods/sounds/glitch.mp3"
+  },
+  {
+   "id": "boo",
+   "name": "Boo",
+   "vibe": "season",
+   "uses": [
+    "death"
+   ],
+   "src": "mods/sounds/boo.mp3"
+  },
+  {
+   "id": "jingle",
+   "name": "Jingle",
+   "vibe": "season",
+   "uses": [
+    "death",
+    "jump"
+   ],
+   "src": "mods/sounds/jingle.mp3"
+  },
+  {
+   "id": "hop",
+   "name": "Hop",
+   "vibe": "season",
+   "uses": [
+    "jump"
+   ],
+   "src": "mods/sounds/hop.mp3"
+  },
+  {
+   "id": "lofi_chord",
+   "name": "Lo-fi chord",
+   "vibe": "lofi",
+   "uses": [
+    "death"
+   ],
+   "src": "mods/sounds/lofi_chord.mp3"
+  },
+  {
+   "id": "lofi_drop",
+   "name": "Lo-fi drop",
+   "vibe": "lofi",
+   "uses": [
+    "death"
+   ],
+   "src": "mods/sounds/lofi_drop.mp3"
+  },
+  {
+   "id": "lofi_tap",
+   "name": "Lo-fi tap",
+   "vibe": "lofi",
+   "uses": [
+    "jump"
+   ],
+   "src": "mods/sounds/lofi_tap.mp3"
+  },
+  {
+   "id": "vinyl_pop",
+   "name": "Vinyl pop",
+   "vibe": "lofi",
+   "uses": [
+    "death",
+    "jump"
+   ],
+   "src": "mods/sounds/vinyl_pop.mp3"
+  },
+  {
+   "id": "coin",
+   "name": "Coin",
+   "vibe": "retro",
+   "uses": [
+    "jump"
+   ],
+   "src": "mods/sounds/coin.mp3"
+  },
+  {
+   "id": "8bit_jump",
+   "name": "8-bit jump",
+   "vibe": "retro",
+   "uses": [
+    "jump"
+   ],
+   "src": "mods/sounds/8bit_jump.mp3"
+  },
+  {
+   "id": "8bit_fall",
+   "name": "8-bit fall",
+   "vibe": "retro",
+   "uses": [
+    "death"
+   ],
+   "src": "mods/sounds/8bit_fall.mp3"
+  },
+  {
+   "id": "power_down",
+   "name": "Power down",
+   "vibe": "retro",
+   "uses": [
+    "death"
+   ],
+   "src": "mods/sounds/power_down.mp3"
+  },
+  {
+   "id": "laser",
+   "name": "Laser",
+   "vibe": "retro",
+   "uses": [
+    "death",
+    "jump"
+   ],
+   "src": "mods/sounds/laser.mp3"
+  },
+  {
+   "id": "silent",
+   "name": "Silent",
+   "vibe": "clean",
+   "uses": [
+    "death",
+    "jump"
+   ],
+   "src": "mods/sounds/silent.mp3"
+  }
+ ],
+ "looks": [
+  {
+   "id": "cutecore",
+   "name": "Cutecore",
+   "vibe": "cute",
+   "sky": "cotton_candy",
+   "cursor": "paw-pink",
+   "shiftlock": "sl-heart-pink",
+   "font": "fredoka",
+   "death": "mew",
+   "jump": "bubble",
+   "visuals": {
+    "quality": "pretty",
+    "graySky": false,
+    "grass": "default",
+    "fullscreen": false,
+    "api": "auto"
+   }
+  },
+  {
+   "id": "kittynight",
+   "name": "Kitty Night",
+   "vibe": "cute",
+   "sky": "kitty_night",
+   "cursor": "kitty-lavender",
+   "shiftlock": "sl-kitty-lavender",
+   "font": "comfortaa",
+   "death": "chime",
+   "jump": "pop",
+   "visuals": {
+    "quality": "pretty",
+    "graySky": false,
+    "grass": "default",
+    "fullscreen": false,
+    "api": "auto"
+   }
+  },
+  {
+   "id": "strawberry",
+   "name": "Strawberry Milk",
+   "vibe": "cute",
+   "sky": "strawberry_milk",
+   "cursor": "heart-rose",
+   "shiftlock": "sl-dot-pink",
+   "font": "quicksand",
+   "death": "sparkle",
+   "jump": "boing",
+   "visuals": {
+    "quality": "pretty",
+    "graySky": false,
+    "grass": "default",
+    "fullscreen": false,
+    "api": "auto"
+   }
+  },
+  {
+   "id": "meow",
+   "name": "=^.^=",
+   "vibe": "cute",
+   "sky": "lavender_dream",
+   "cursor": "meow-pink",
+   "shiftlock": "sl-meow-pink",
+   "font": "nunito",
+   "death": "mew",
+   "jump": "pop",
+   "visuals": {
+    "quality": "pretty",
+    "graySky": false,
+    "grass": "default",
+    "fullscreen": false,
+    "api": "auto"
+   }
+  },
+  {
+   "id": "midnight",
+   "name": "Midnight",
+   "vibe": "clean",
+   "sky": "midnight",
+   "cursor": "pointer-sky",
+   "shiftlock": "sl-gap-sky",
+   "font": "inter",
+   "death": "blip",
+   "jump": "",
+   "visuals": {
+    "quality": "pretty",
+    "graySky": false,
+    "grass": "default",
+    "fullscreen": true,
+    "api": "auto"
+   }
+  },
+  {
+   "id": "frost",
+   "name": "Frost",
+   "vibe": "clean",
+   "sky": "frost",
+   "cursor": "arrow-white",
+   "shiftlock": "sl-plus-white",
+   "font": "spacegrotesk",
+   "death": "soft",
+   "jump": "",
+   "visuals": {
+    "quality": "ultra",
+    "graySky": false,
+    "grass": "default",
+    "fullscreen": false,
+    "api": "auto"
+   }
+  },
+  {
+   "id": "void",
+   "name": "Void",
+   "vibe": "clean",
+   "sky": "void",
+   "cursor": "ring-white",
+   "shiftlock": "sl-dot-white",
+   "font": "orbitron",
+   "death": "glitch",
+   "jump": "blip_up",
+   "visuals": {
+    "quality": "default",
+    "graySky": false,
+    "grass": "default",
+    "fullscreen": true,
+    "api": "auto"
+   }
+  },
+  {
+   "id": "halloween",
+   "name": "Spooky",
+   "vibe": "season",
+   "sky": "halloween",
+   "cursor": "pumpkin-classic",
+   "shiftlock": "sl-ghost-classic",
+   "font": "creepster",
+   "death": "boo",
+   "jump": "pop",
+   "visuals": {
+    "quality": "pretty",
+    "graySky": false,
+    "grass": "default",
+    "fullscreen": false,
+    "api": "auto"
+   }
+  },
+  {
+   "id": "easter",
+   "name": "Springtime",
+   "vibe": "season",
+   "sky": "easter",
+   "cursor": "bunny-classic",
+   "shiftlock": "sl-bunny-pastel",
+   "font": "hennypenny",
+   "death": "chime",
+   "jump": "hop",
+   "visuals": {
+    "quality": "pretty",
+    "graySky": false,
+    "grass": "default",
+    "fullscreen": false,
+    "api": "auto"
+   }
+  },
+  {
+   "id": "christmas",
+   "name": "Cozy Christmas",
+   "vibe": "season",
+   "sky": "christmas",
+   "cursor": "candycane-classic",
+   "shiftlock": "sl-snowflake-classic",
+   "font": "berkshire",
+   "death": "jingle",
+   "jump": "jingle",
+   "visuals": {
+    "quality": "pretty",
+    "graySky": false,
+    "grass": "default",
+    "fullscreen": false,
+    "api": "auto"
+   }
+  }
+ ],
+ "cursorColors": [
+  {
+   "id": "pink",
+   "name": "Pink",
+   "hex": "#ff7eb6"
+  },
+  {
+   "id": "rose",
+   "name": "Rose",
+   "hex": "#ff5c8a"
+  },
+  {
+   "id": "peach",
+   "name": "Peach",
+   "hex": "#ffab7a"
+  },
+  {
+   "id": "butter",
+   "name": "Butter",
+   "hex": "#ffd66a"
+  },
+  {
+   "id": "mint",
+   "name": "Mint",
+   "hex": "#5fe0b0"
+  },
+  {
+   "id": "sky",
+   "name": "Sky",
+   "hex": "#6ec3ff"
+  },
+  {
+   "id": "blue",
+   "name": "Blue",
+   "hex": "#3b82f6"
+  },
+  {
+   "id": "lavender",
+   "name": "Lavender",
+   "hex": "#b79cff"
+  },
+  {
+   "id": "purple",
+   "name": "Purple",
+   "hex": "#9351eb"
+  },
+  {
+   "id": "white",
+   "name": "White",
+   "hex": "#ffffff"
+  },
+  {
+   "id": "gray",
+   "name": "Gray",
+   "hex": "#9aa3b5"
+  },
+  {
+   "id": "black",
+   "name": "Black",
+   "hex": "#1b1820"
+  }
+ ],
+ "cursorShapes": [
+  {
+   "id": "kitty",
+   "name": "Kitty",
+   "group": "Cat faces"
+  },
+  {
+   "id": "meow",
+   "name": "=^.^=",
+   "group": "Cat faces"
+  },
+  {
+   "id": "sleepy",
+   "name": "Sleepy",
+   "group": "Cat faces"
+  },
+  {
+   "id": "wink",
+   "name": "Wink",
+   "group": "Cat faces"
+  },
+  {
+   "id": "catshape",
+   "name": "Cat head",
+   "group": "Cat faces"
+  },
+  {
+   "id": "paw",
+   "name": "Paw",
+   "group": "Treats & toys"
+  },
+  {
+   "id": "fish",
+   "name": "Fish",
+   "group": "Treats & toys"
+  },
+  {
+   "id": "bone",
+   "name": "Fish bone",
+   "group": "Treats & toys"
+  },
+  {
+   "id": "treat",
+   "name": "Cookie",
+   "group": "Treats & toys"
+  },
+  {
+   "id": "yarn",
+   "name": "Yarn",
+   "group": "Treats & toys"
+  },
+  {
+   "id": "heart",
+   "name": "Heart",
+   "group": "Treats & toys"
+  },
+  {
+   "id": "star",
+   "name": "Star",
+   "group": "Treats & toys"
+  },
+  {
+   "id": "sparkle",
+   "name": "Sparkle",
+   "group": "Treats & toys"
+  },
+  {
+   "id": "arrow",
+   "name": "Arrow",
+   "group": "Classic"
+  },
+  {
+   "id": "pointer",
+   "name": "Pointer",
+   "group": "Classic"
+  },
+  {
+   "id": "dot",
+   "name": "Dot",
+   "group": "Crosshairs"
+  },
+  {
+   "id": "ring",
+   "name": "Ring",
+   "group": "Crosshairs"
+  },
+  {
+   "id": "plus",
+   "name": "Cross",
+   "group": "Crosshairs"
+  },
+  {
+   "id": "gap",
+   "name": "Gap",
+   "group": "Crosshairs"
+  },
+  {
+   "id": "diamond",
+   "name": "Diamond",
+   "group": "Crosshairs"
+  },
+  {
+   "id": "pumpkin",
+   "name": "Pumpkin",
+   "group": "Halloween",
+   "seasonal": true
+  },
+  {
+   "id": "ghost",
+   "name": "Ghost",
+   "group": "Halloween",
+   "seasonal": true
+  },
+  {
+   "id": "bat",
+   "name": "Bat",
+   "group": "Halloween",
+   "seasonal": true
+  },
+  {
+   "id": "candycorn",
+   "name": "Candy corn",
+   "group": "Halloween",
+   "seasonal": true
+  },
+  {
+   "id": "witchhat",
+   "name": "Witch hat",
+   "group": "Halloween",
+   "seasonal": true
+  },
+  {
+   "id": "egg",
+   "name": "Egg",
+   "group": "Easter",
+   "seasonal": true
+  },
+  {
+   "id": "bunny",
+   "name": "Bunny",
+   "group": "Easter",
+   "seasonal": true
+  },
+  {
+   "id": "chick",
+   "name": "Chick",
+   "group": "Easter",
+   "seasonal": true
+  },
+  {
+   "id": "carrot",
+   "name": "Carrot",
+   "group": "Easter",
+   "seasonal": true
+  },
+  {
+   "id": "tree",
+   "name": "Tree",
+   "group": "Christmas",
+   "seasonal": true
+  },
+  {
+   "id": "candycane",
+   "name": "Candy cane",
+   "group": "Christmas",
+   "seasonal": true
+  },
+  {
+   "id": "snowflake",
+   "name": "Snowflake",
+   "group": "Christmas",
+   "seasonal": true
+  },
+  {
+   "id": "gift",
+   "name": "Gift",
+   "group": "Christmas",
+   "seasonal": true
+  },
+  {
+   "id": "ornament",
+   "name": "Ornament",
+   "group": "Christmas",
+   "seasonal": true
+  },
+  {
+   "id": "santahat",
+   "name": "Santa hat",
+   "group": "Christmas",
+   "seasonal": true
+  }
+ ],
+ "shiftShapes": [
+  {
+   "id": "pumpkin",
+   "name": "Pumpkin",
+   "group": "Halloween",
+   "seasonal": true
+  },
+  {
+   "id": "ghost",
+   "name": "Ghost",
+   "group": "Halloween",
+   "seasonal": true
+  },
+  {
+   "id": "candycorn",
+   "name": "Candy corn",
+   "group": "Halloween",
+   "seasonal": true
+  },
+  {
+   "id": "bunny",
+   "name": "Bunny",
+   "group": "Easter",
+   "seasonal": true
+  },
+  {
+   "id": "snowflake",
+   "name": "Snowflake",
+   "group": "Christmas",
+   "seasonal": true
+  },
+  {
+   "id": "ornament",
+   "name": "Ornament",
+   "group": "Christmas",
+   "seasonal": true
+  },
+  {
+   "id": "dot",
+   "name": "Dot",
+   "group": "Crosshairs"
+  },
+  {
+   "id": "ring",
+   "name": "Ring",
+   "group": "Crosshairs"
+  },
+  {
+   "id": "plus",
+   "name": "Cross",
+   "group": "Crosshairs"
+  },
+  {
+   "id": "gap",
+   "name": "Gap",
+   "group": "Crosshairs"
+  },
+  {
+   "id": "diamond",
+   "name": "Diamond",
+   "group": "Crosshairs"
+  },
+  {
+   "id": "kitty",
+   "name": "Kitty",
+   "group": "Cat faces"
+  },
+  {
+   "id": "meow",
+   "name": "=^.^=",
+   "group": "Cat faces"
+  },
+  {
+   "id": "paw",
+   "name": "Paw",
+   "group": "Treats & toys"
+  },
+  {
+   "id": "heart",
+   "name": "Heart",
+   "group": "Treats & toys"
+  },
+  {
+   "id": "star",
+   "name": "Star",
+   "group": "Treats & toys"
+  },
+  {
+   "id": "sparkle",
+   "name": "Sparkle",
+   "group": "Treats & toys"
+  },
+  {
+   "id": "fish",
+   "name": "Fish",
+   "group": "Treats & toys"
+  }
+ ],
+ "seasonVariants": [
+  {
+   "id": "classic",
+   "name": "Classic"
+  },
+  {
+   "id": "pastel",
+   "name": "Pastel"
+  }
+ ]
+}

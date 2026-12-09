@@ -1,0 +1,12 @@
+# build output
+dist/
+build/work/
+build/*.spec
+*.pyc
+__pycache__/
+.deps-ok
+
+# never commit personal data
+*.dpapi
+data.json
+.env

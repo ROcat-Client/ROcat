@@ -1,0 +1,6 @@
+These fonts are licensed under the SIL Open Font License 1.1 (https://openfontlicense.org).
+Fredoka, Comfortaa, Quicksand, Baloo 2, Nunito, Sniglet, Delius, Pacifico, Inter, Poppins,
+Space Grotesk, JetBrains Mono, Orbitron, Press Start 2P, Creepster, Henny Penny and
+Berkshire Swash are by their respective authors and were
+obtained from the Google Fonts repository (github.com/google/fonts). Variable fonts were instanced
+to a single static weight; no other changes were made.
