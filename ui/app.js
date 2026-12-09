@@ -457,7 +457,7 @@ function renderPresets(animate) {
         <div><span class="label">Delay between launches</span><div class="row" style="margin-top:7px;height:38px">${rangeHTML('pDelay', p.delay, 0, 60)}<b class="mono" id="pDelayV" style="width:40px;text-align:right">${p.delay}s</b></div></div>
       </div>
       <div class="field"><span class="label">Look</span><div style="margin-top:7px"><select class="select" id="pLook">${lookOptions(p.look || '__account__', [['__account__', "Account's own"], ['__vanilla__', 'Vanilla Roblox']])}</select></div></div>
-      <div class="opt" style="padding:4px 0 16px"><div class="t"><b>Auto-rejoin</b><small>Relaunch on crash or disconnect</small></div>${switchHTML('pRejoin', p.autoRejoin)}</div>
+      <div class="opt" style="padding:4px 0 16px"><div class="t"><b>Auto-rejoin</b><small>${S.st.settings.autoRejoin ? 'Already on for every account in Settings' : 'Relaunch on crash or disconnect'}</small></div>${switchHTML('pRejoin', p.autoRejoin || !!S.st.settings.autoRejoin)}</div>
       ${scheduleHTML(p)}
       <div class="field"><div class="row" style="margin-bottom:8px"><span class="label">Accounts</span><span class="chip" id="pCount">${p.accounts.length}</span><div class="grow"></div>
         <button class="btn sm" id="pAll">All</button><button class="btn sm" id="pNone">None</button></div>
@@ -479,6 +479,7 @@ function renderPresets(animate) {
   $('#pLook').onchange = e => { p.look = e.target.value; save(); };
   const d = $('#pDelay'); fillRange(d); d.oninput = () => { fillRange(d); p.delay = +d.value; $('#pDelayV').textContent = d.value + 's'; save(); };
   $('#pRejoin').onchange = e => { p.autoRejoin = e.target.checked; save(); };
+  if (S.st.settings.autoRejoin) { $('#pRejoin').disabled = true; $('#pRejoin').closest('.switch')?.classList.add('locked'); }
   const syncPicks = () => { $$('.pick', ed).forEach(el => el.classList.toggle('on', p.accounts.includes(+el.dataset.id))); $('#pCount').textContent = p.accounts.length; };
   $$('.pick', ed).forEach(el => el.onclick = () => {
     const id = +el.dataset.id; p.accounts = p.accounts.includes(id) ? p.accounts.filter(x => x !== id) : [...p.accounts, id]; syncPicks(); save();

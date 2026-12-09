@@ -28,7 +28,7 @@ SETTING_RULES = {
     "theme": lambda v: v if v in THEMES else None,
     "themeClient": lambda v: v if v in THEMES else None,
     "logo": lambda v: v if v in ("auto", "angels", "kitten") else None,
-    "animations": bool, "multiInstance": bool, "closeExisting": bool,
+    "animations": bool, "multiInstance": bool, "closeExisting": bool, "autoRejoin": bool,
     "launchMethod": lambda v: v if v in ("direct", "protocol") else None,
     "delay": lambda v: num(v, 0, 120, 8), "pollSec": lambda v: num(v, 1, 10, 3), "rejoinMax": lambda v: num(v, 1, 20, 5),
     "robloxPath": lambda v: s(v, 400), "quickGame": lambda v: s(v, 400), "quickProfile": ident,
@@ -59,7 +59,7 @@ def saved_games(v):
     return out
 
 # settings that make sense to move to another PC in a backup
-PORTABLE_SETTINGS = {"theme", "themeClient", "logo", "animations", "multiInstance", "closeExisting", "launchMethod",
+PORTABLE_SETTINGS = {"theme", "themeClient", "logo", "animations", "multiInstance", "closeExisting", "autoRejoin", "launchMethod",
                      "delay", "pollSec", "rejoinMax", "quickGame", "quickProfile", "globalLook", "clientLook",
                      "autoSeasons", "savedGames", "closeToTray", "notify", "discord", "discordAppId", "autoUpdate", "updateRepo", "miniOnTop"}
 

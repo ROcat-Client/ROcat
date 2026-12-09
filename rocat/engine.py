@@ -29,6 +29,7 @@ DEFAULT_SETTINGS = {
     "delay": 8,
     "pollSec": 3,
     "rejoinMax": 5,
+    "autoRejoin": False,       # rejoin every account on disconnect/crash, not only presets
     "closeExisting": True,
     "robloxPath": "",
     "quickGame": "",
@@ -847,7 +848,8 @@ class Engine:
                     continue
                 alive, rc = self._alive(s)
                 if not alive:
-                    status = "Offline" if s.user_closed else ("Crashed" if rc not in (None, 0) else "Closed")
+                    # 0 = normal exit (X or Leave), 1 = ended from Task Manager: both are the user closing it
+                    status = "Offline" if s.user_closed else ("Crashed" if rc not in (None, 0, 1) else "Closed")
                     winsys.close_handle(s.job)
                     self.sessions.pop(aid, None)
                     self._record_history(acc, s, status)
@@ -886,7 +888,7 @@ class Engine:
                         if status == "Disconnected":
                             self.log(f"{self._name(aid)} disconnected", "warn")
                             self.alert(f"{self._name(aid)} disconnected")
-                            if s.spec.get("autoRejoin") and s.retries < int(self.store.settings["rejoinMax"]):
+                            if self._rejoin_on(s) and s.retries < int(self.store.settings["rejoinMax"]):
                                 s.user_closed = True
                                 winsys.kill_pid(s.pid)
                                 self._maybe_rejoin(s, force=True)
@@ -900,8 +902,11 @@ class Engine:
             return rc is None, rc
         return winsys.pid_alive(s.pid), None
 
+    def _rejoin_on(self, s):
+        return bool(s.spec.get("autoRejoin") or self.store.settings.get("autoRejoin"))
+
     def _maybe_rejoin(self, s, force=False):
-        if not (force or s.spec.get("autoRejoin")):
+        if not (force or self._rejoin_on(s)):
             return
         if s.retries >= int(self.store.settings["rejoinMax"]):
             self.log(f"{self._name(s.aid)}: gave up rejoining", "warn")

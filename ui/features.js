@@ -403,6 +403,7 @@ function settingsExtraHTML() {
     </div>` : ''}
     <div class="section-title" style="--i:6"><span class="label">App</span><span class="line"></span></div>
     <div class="card setting-list" style="--i:6">
+      ${optRow(`${ic('refresh')} Auto-rejoin on disconnect`, 'Relaunches any account that disconnects or crashes. Never when you close it yourself', switchHTML('xRejoin', !!st.autoRejoin))}
       ${optRow(`${ic('bell')} Notifications`, 'Crashes, disconnects and rejoins', switchHTML('xNotify', st.notify !== false))}
       ${optRow('Keep running in the tray', 'Closing the window keeps schedules, rejoin and notifications going', switchHTML('xTray', st.closeToTray !== false))}
       ${optRow('Mini mode stays on top', 'Keeps the mini window above other windows', switchHTML('xOnTop', st.miniOnTop !== false))}
@@ -419,6 +420,7 @@ function bindSettingsExtra(pg, save) {
   const on = (id, key, after) => { const el = $('#' + id, pg); if (el) el.onchange = e => { save({ [key]: e.target.checked }); after && after(e.target.checked); }; };
   on('xSeason', 'autoSeasons', async v => { if (v) { const r = await api('auto_season'); if (r.message) { toast(r.message, 'ok'); await refresh(false); } } });
   on('xDiscord', 'discord', v => $('.discord-id', pg)?.classList.toggle('hide', !v));
+  on('xRejoin', 'autoRejoin', v => toast(v ? 'Accounts now rejoin when they disconnect or crash' : 'Auto-rejoin is off (presets with their own Auto-rejoin still rejoin)', 'info'));
   on('xNotify', 'notify'); on('xTray', 'closeToTray', () => syncCloseTitle()); on('xOnTop', 'miniOnTop'); on('xUpd', 'autoUpdate');
   const did = $('#xDiscordId', pg); if (did) did.oninput = debounce(() => save({ discordAppId: did.value.trim() }), 400);
   const dt = $('#xDiscordTest', pg); if (dt) dt.onclick = async () => { const r = await api('discord_test'); toast(r.ok ? 'Check your Discord profile for 15 seconds' : r.error, r.ok ? 'ok' : 'error'); };
