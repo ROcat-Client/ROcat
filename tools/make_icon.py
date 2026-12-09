@@ -1,4 +1,4 @@
-"""ROcat app icon: a cute cat face (ears, shiny eyes, nose, whiskers) on blue-black.
+"""ROcat app icon: a minimal cat face (happy ^ ^ eyes, heart nose, whiskers) on blue-black.
 Writes assets/ROcat.ico (16-256 px) and assets/ROcat-512.png. Also writes two
 alternate icons made from the logo pictures (assets/alt-*.ico)."""
 import math
@@ -34,78 +34,52 @@ def cat_head(d, cx, cy, r, fill):
     d.ellipse([cx - r, cy - r * .92, cx + r, cy + r * .92], fill=fill)
 
 
-def cat_face(simple=False):
-    """Blue-black rounded square with a cute cat face: ears, shiny eyes, nose, whiskers.
-    simple=True is the bolder version used for 16-32 px."""
+def cat_face(simple=False, bare=False):
+    """Flat, minimal cat face on blue-black: two eyes, a nose, whiskers.
+    simple=True draws thicker lines for 16-32 px."""
     W = 1024
     img = Image.new("RGBA", (W, W), (0, 0, 0, 0))
-    # background: deep navy gradient with a soft blue glow in the middle
     bg = Image.new("RGB", (W, W))
     px = bg.load()
-    top, bot = (21, 34, 78), (6, 9, 24)
+    top, bot = (22, 36, 80), (8, 12, 28)
     for y in range(W):
         t = y / W
         row = tuple(int(top[i] + (bot[i] - top[i]) * t) for i in range(3))
         for x in range(W):
             px[x, y] = row
-    glow = Image.new("L", (W, W), 0)
-    ImageDraw.Draw(glow).ellipse([W * .14, W * .2, W * .86, W * .92], fill=120)
-    glow = glow.filter(ImageFilter.GaussianBlur(W * .12))
-    bg = Image.composite(Image.new("RGB", (W, W), (45, 110, 235)), bg, glow)
     img.paste(bg, (0, 0), rounded_mask(W, int(W * .23)))
     d = ImageDraw.Draw(img)
-    # subtle rim
-    d.rounded_rectangle([6, 6, W - 7, W - 7], radius=int(W * .225), outline=(120, 170, 255, 70), width=10)
+    c = (196, 220, 255, 255)
+    k = 1.35 if simple else 1.0
+    if bare:
+        return _whiskers(img, d, c, k)
+    # happy closed eyes ( ^ ^ ), drawn as round-capped arcs
+    ey, er, ew = W * .5, W * .07 * k, W * .03 * k
+    for sx in (-1, 1):
+        cx = W / 2 + sx * W * .17
+        for i in range(91):
+            a = math.radians(200 + 140 * i / 90)
+            x, y = cx + er * math.cos(a), ey + er * math.sin(a)
+            d.ellipse([x - ew / 2, y - ew / 2, x + ew / 2, y + ew / 2], fill=c)
+    # small heart nose
+    hx, hy, hs = W / 2, W * .595, W * .034 * k
+    d.ellipse([hx - hs, hy - hs * .8, hx, hy + hs * .2], fill=c)
+    d.ellipse([hx, hy - hs * .8, hx + hs, hy + hs * .2], fill=c)
+    d.polygon([(hx - hs * .95, hy - hs * .15), (hx + hs * .95, hy - hs * .15), (hx, hy + hs * .95)], fill=c)
+    return _whiskers(img, d, c, k)
 
-    # ears: soft rounded triangles in the top corners
-    ear, inner = (34, 58, 132, 255), (88, 140, 250, 255)
-    def soft_tri(pts, fill, r):
-        d.polygon(pts, fill=fill)
-        d.line(pts + [pts[0]], fill=fill, width=int(r * 2), joint="curve")
-        for x, y in pts:
-            d.ellipse([x - r, y - r, x + r, y + r], fill=fill)
-    for sx in (1, -1):
-        bx = W / 2 + sx * W * .31
-        soft_tri([(bx - sx * W * .17, W * .33), (bx + sx * W * .06, W * .11), (bx + sx * W * .13, W * .37)], ear, W * .03)
-        if not simple:
-            soft_tri([(bx - sx * W * .08, W * .30), (bx + sx * W * .05, W * .18), (bx + sx * W * .09, W * .32)], inner, W * .015)
 
-    ink = (205, 225, 255, 255)
-    ey = W * .55
-    # blush
-    if not simple:
-        blush = Image.new("RGBA", (W, W), (0, 0, 0, 0))
-        bd = ImageDraw.Draw(blush)
-        for sx in (1, -1):
-            cx = W / 2 + sx * W * .27
-            bd.ellipse([cx - W * .085, ey + W * .09, cx + W * .085, ey + W * .15], fill=(120, 170, 255, 110))
-        img.alpha_composite(blush.filter(ImageFilter.GaussianBlur(W * .018)))
-        d = ImageDraw.Draw(img)
-    # eyes: big shiny ovals with sparkles
-    ew, eh = (W * .095, W * .125) if not simple else (W * .12, W * .15)
-    for sx in (1, -1):
-        cx = W / 2 + sx * W * .19
-        d.ellipse([cx - ew, ey - eh, cx + ew, ey + eh], fill=ink)
-        d.ellipse([cx - ew * .62, ey - eh * .74, cx + ew * .62, ey + eh * .7], fill=(18, 30, 70, 255))
-        d.ellipse([cx - ew * .5, ey - eh * .62, cx + ew * .02, ey - eh * .14], fill=(255, 255, 255, 255))
-        if not simple:
-            d.ellipse([cx + ew * .12, ey + eh * .12, cx + ew * .38, ey + eh * .38], fill=(255, 255, 255, 230))
-    # nose: small soft heart-ish triangle
-    ny, nw = ey + W * .15, W * (.045 if not simple else .07)
-    d.polygon([(W / 2 - nw, ny - nw * .5), (W / 2 + nw, ny - nw * .5), (W / 2, ny + nw * .62)], fill=(150, 190, 255, 255))
-    d.ellipse([W / 2 - nw, ny - nw * .85, W / 2 - nw * .05, ny + nw * .05], fill=(150, 190, 255, 255))
-    d.ellipse([W / 2 + nw * .05, ny - nw * .85, W / 2 + nw, ny + nw * .05], fill=(150, 190, 255, 255))
-    # whiskers
-    wc = (190, 215, 255, 235)
-    lw = int(W * (.016 if not simple else .03))
-    rows = [(0.0, -0.05), (0.04, 0.0), (0.08, 0.05)] if not simple else [(0.01, -0.03), (0.07, 0.04)]
-    for sx in (1, -1):
-        for oy, tilt in rows:
-            x0, y0 = W / 2 + sx * W * (.30 if not simple else .27), ny + W * oy
-            x1, y1 = W / 2 + sx * W * .46, ny + W * oy + W * tilt
-            d.line([(x0, y0), (x1, y1)], fill=wc, width=lw)
-            for (x, y) in ((x0, y0), (x1, y1)):
-                d.ellipse([x - lw / 2, y - lw / 2, x + lw / 2, y + lw / 2], fill=wc)
+def _whiskers(img, d, c, k):
+    W = img.width
+    ny = W * .6
+    lw = int(W * .018 * k)
+    for sx in (-1, 1):
+        for oy, tilt in ((-.015, -.035), (.045, .025)):
+            x0, y0 = W / 2 + sx * W * .2, ny + W * oy
+            x1, y1 = W / 2 + sx * W * .38, ny + W * oy + W * tilt
+            d.line([(x0, y0), (x1, y1)], fill=c, width=lw)
+            for x, y in ((x0, y0), (x1, y1)):
+                d.ellipse([x - lw / 2, y - lw / 2, x + lw / 2, y + lw / 2], fill=c)
     return img
 
 
