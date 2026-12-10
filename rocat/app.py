@@ -872,7 +872,7 @@ class Api:
             return _err("No update to install")
         try:
             updater.download_and_install(self._update)
-            threading.Timer(1.5, self.quit_app).start()
+            threading.Timer(1.0, self.quit_app).start()
             return _ok()
         except Exception as e:
             return _err(e)
@@ -1000,11 +1000,14 @@ class Api:
         self.quit_app()
 
     def quit_app(self):
-        self._engine.shutdown()
-        self._discord.clear()
-        if self._tray:
-            self._tray.stop()
-        self._window.destroy()
+        """Quit for real: nothing may stay behind in the tray (an update needs ROcat fully closed)."""
+        threading.Timer(3, lambda: os._exit(0)).start()   # last resort if the window won't close
+        for step in (self._engine.shutdown, self._discord.clear,
+                     lambda: self._tray and self._tray.stop(), self._window.destroy):
+            try:
+                step()
+            except Exception:
+                pass
 
     def win_show(self):
         self._window.show()
@@ -1139,3 +1142,4 @@ def main():
     except Exception:
         api._tray = None
     webview.start(engine.start, private_mode=False, storage_path=str(DATA_DIR / "webview"))
+    os._exit(0)          # the window is gone: make sure no tray icon or thread keeps ROcat alive

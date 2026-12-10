@@ -414,7 +414,7 @@ async function checkUpdate(manual) {
     const b = $('#upGo'); b.disabled = true; b.innerHTML = '<span class="spin"></span> Downloading…';
     const x = await api('install_update');
     if (!x.ok) { b.disabled = false; b.textContent = 'Update now'; toast(x.error, 'error'); }
-    else toast('Installing the update, ROcat restarts in a moment', 'ok');
+    else { b.innerHTML = '<span class="spin"></span> Installing…'; toast('Installing the update. ROcat closes and opens again by itself in a few seconds', 'ok'); }
   };
 }
 

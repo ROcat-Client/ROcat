@@ -82,6 +82,32 @@ def download_and_install(info):
     path = os.path.join(tempfile.mkdtemp(prefix="rocat-update-"), "ROcat-Setup.exe")
     with open(path, "wb") as f:
         f.write(data)
-    flags = 0x00000008 | 0x00000200 if os.name == "nt" else 0   # DETACHED_PROCESS | NEW_PROCESS_GROUP
-    subprocess.Popen([path, "/SILENT", "/SUPPRESSMSGBOXES", "/NORESTART"], creationflags=flags, close_fds=True)
+    run_installer_after_exit(path)
     return path
+
+
+SETUP_ARGS = ["/VERYSILENT", "/SUPPRESSMSGBOXES", "/NORESTART", "/CLOSEAPPLICATIONS", "/FORCECLOSEAPPLICATIONS"]
+
+
+def _ps_quote(s):
+    return "'" + str(s).replace("'", "''") + "'"
+
+
+def run_installer_after_exit(path):
+    """Start the installer only once this ROcat process has fully exited.
+
+    Running it while ROcat is still alive (for example still sitting in the tray)
+    makes Windows lock ROcat.exe, so Setup rolls the update back. A small hidden
+    PowerShell waits for our process to end, then runs Setup, which reopens ROcat.
+    """
+    log = os.path.join(os.path.dirname(path), "setup.log")
+    args = SETUP_ARGS + ['/LOG="' + log + '"']   # quoted: Start-Process does not quote paths with spaces
+    flags = 0x00000008 | 0x00000200 | 0x08000000 if os.name == "nt" else 0  # DETACHED | NEW_GROUP | NO_WINDOW
+    script = ("Wait-Process -Id %d -Timeout 60 -ErrorAction SilentlyContinue; Start-Sleep -Milliseconds 500; "
+              "Start-Process -FilePath %s -ArgumentList %s"
+              % (os.getpid(), _ps_quote(path), ",".join(_ps_quote(a) for a in args)))
+    try:
+        subprocess.Popen(["powershell", "-NoProfile", "-NonInteractive", "-WindowStyle", "Hidden", "-Command", script],
+                         creationflags=flags, close_fds=True)
+    except OSError:
+        subprocess.Popen([path] + args, creationflags=flags, close_fds=True)

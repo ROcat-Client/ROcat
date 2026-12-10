@@ -37,6 +37,8 @@ Name: "{userdesktop}\{#AppName}"; Filename: "{app}\ROcat.exe"; Tasks: desktopico
 
 [Run]
 Filename: "{app}\ROcat.exe"; Description: "Open ROcat"; Flags: nowait postinstall skipifsilent
+; updates from inside ROcat run silently: reopen ROcat when they finish
+Filename: "{app}\ROcat.exe"; Flags: nowait; Check: WizardSilent
 
 ; Your accounts, looks and settings live in %APPDATA%\ROcat and are kept when
 ; you uninstall or update, so reinstalling picks up where you left off.
