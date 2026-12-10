@@ -7,7 +7,7 @@
 **A cozy Roblox launcher for Windows.**
 Run several accounts at once, or play on one with your own sky, cursor, font and sounds.
 
-[![Download for Windows](https://img.shields.io/badge/Download-ROcat%20for%20Windows-ff6fb5?style=for-the-badge&logo=windows&logoColor=white)](https://github.com/ROcat-Client/ROcat/releases/latest/download/ROcat-Setup.exe)
+[![Download for Windows](https://img.shields.io/badge/Download-ROcat%20for%20Windows-ff6fb5?style=for-the-badge&logo=windows&logoColor=white)](https://github.com/ROcat-Client/ROcat/releases/latest/download/ROcat-Setup.exe) [![Join the Discord](https://img.shields.io/badge/Join-the%20Discord-5865F2?style=for-the-badge&logo=discord&logoColor=white)](https://discord.gg/k4GQG5kcjP)
 
 [![Latest release](https://img.shields.io/github/v/release/ROcat-Client/ROcat?style=flat-square&color=7c5cff&label=version)](https://github.com/ROcat-Client/ROcat/releases/latest)
 [![Downloads](https://img.shields.io/github/downloads/ROcat-Client/ROcat/total?style=flat-square&color=38bdf8)](https://github.com/ROcat-Client/ROcat/releases)
@@ -63,6 +63,15 @@ Four themes (Midnight, Void, Sakura, Blossom), **mini mode** that can stay on to
 <img src="docs/screenshots/void-presets.png" width="49%"> <img src="docs/screenshots/sakura-cursors.png" width="49%">
 <img src="docs/screenshots/void-servers.png" width="49%"> <img src="docs/screenshots/blossom-stats.png" width="49%">
 </div>
+
+## Help & community
+
+Questions, bugs or ideas? Join the **[ROcat Discord](https://discord.gg/k4GQG5kcjP)**:
+- **Open a ticket** for private help or bug reports.
+- **Suggestions** forum for new ideas.
+- **Updates** channel for every new version.
+
+Staff will never ask for your password or Roblox cookie.
 
 ## Safety & privacy
 
