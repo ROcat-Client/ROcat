@@ -295,33 +295,6 @@ async function openShot(i) {
 }
 
 /* ============================================================ STATS (playtime) */
-async function renderStats(animate) {
-  const a = S.st.accounts.find(x => x.id === S.st.settings.clientAccount) || S.st.accounts[0];
-  const pg = $('#page-stats');
-  pg.innerHTML = `<div class="card empty"><span class="spin"></span></div>`;
-  const pt = await api('playtime', a ? a.id : null, 7);
-  const hist = a ? await api('account_history', a.id) : [];
-  if (!$('#page-stats')) return;
-  const max = Math.max(1, ...pt.days.map(d => d.seconds));
-  const dayName = iso => new Date(iso + 'T12:00').toLocaleDateString(undefined, { weekday: 'short' });
-  pg.innerHTML = `<div class="${stag(animate)}">
-    <div class="stats" style="margin-top:0;--i:0">
-      <div class="card stat"><div class="label">This week</div><div class="n">${fmtDur(pt.total)}</div><div class="ic-wrap">${ic('clock')}</div></div>
-      <div class="card stat"><div class="label">Daily average</div><div class="n">${fmtDur(pt.total / 7)}</div><div class="ic-wrap">${ic('activity')}</div></div>
-      <div class="card stat"><div class="label">Games played</div><div class="n">${pt.games.length}</div><div class="ic-wrap">${ic('gamepad')}</div></div>
-      <div class="card stat"><div class="label">Playing as</div><div class="n" style="font-size:18px;margin-top:10px">${a ? esc(accName(a)) : '—'}</div><div class="ic-wrap">${ic('user')}</div></div>
-    </div>
-    <div class="home-grid" style="--i:1">
-      <div class="card pad"><div class="section-title"><span class="label">Last 7 days</span><span class="line"></span></div>
-        <div class="chart">${pt.days.map(d => `<div class="bar-col" title="${fmtDur(d.seconds)}"><div class="bar" style="--h:${Math.round(d.seconds / max * 100)}%"><span>${d.seconds ? fmtDur(d.seconds) : ''}</span></div><small>${dayName(d.day)}</small></div>`).join('')}</div></div>
-      <div class="card pad"><div class="section-title"><span class="label">Top games</span><span class="line"></span></div>
-        ${pt.games.length ? pt.games.map(g => `<div class="tg"><span class="grow">${esc(g.name || 'Place ' + g.place)}</span><b>${fmtDur(g.seconds)}</b><div class="tg-bar"><i style="width:${Math.round(g.seconds / Math.max(1, pt.games[0].seconds) * 100)}%"></i></div></div>`).join('')
-          : '<div class="muted">Play something and it shows up here.</div>'}</div>
-    </div>
-    <div class="card pad" style="margin-top:14px;--i:2"><div class="section-title"><span class="label">Recent sessions</span><span class="line"></span></div>
-      <div class="hist">${(Array.isArray(hist) && hist.length) ? hist.slice(0, 15).map(e => `<div class="hist-row"><span class="pill" data-s="${esc(e.status === 'Crashed' ? 'Crashed' : 'Offline')}">${esc(e.status)}</span><span class="grow">${esc(e.game || (e.place ? 'Place ' + e.place : 'Unknown'))}</span><small>${fmtDur(e.end - e.start)} · ${ago(e.end)}</small></div>`).join('') : '<div class="muted">No sessions yet.</div>'}</div></div>
-  </div>`;
-}
 
 /* ============================================================ look builder & sharing */
 async function randomLook() {
@@ -525,7 +498,7 @@ document.addEventListener('keydown', e => {
 });
 
 /* ============================================================ hooks into the rest of the app */
-Object.assign(RENDER, { servers: renderServers, friends: renderFriends, gallery: renderGallery, stats: renderStats });
+Object.assign(RENDER, { servers: renderServers, friends: renderFriends, gallery: renderGallery });
 (function wrapPush() {
   const orig = window.rocat.push;
   window.rocat.push = msg => { orig(msg); if (F.mini) renderMini(); };

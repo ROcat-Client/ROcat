@@ -541,6 +541,13 @@ class Api:
     def account_history(self, aid):
         return self._engine.history(_int(aid, 0, 2 ** 63, 0), 30)
 
+    def stats(self, aid=None, rng="7d"):
+        try:
+            return _ok(**self._engine.stats(_int(aid, 0, 2 ** 63, 0) if aid else None,
+                                            rng if rng in ("24h", "7d", "30d", "6m", "1y", "all") else "7d"))
+        except Exception as e:
+            return _err(e)
+
     def playtime(self, aid=None, days=7):
         return self._engine.playtime(_int(aid, 0, 2 ** 63, 0) if aid else None, _int(days, 1, 31, 7))
 

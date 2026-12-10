@@ -13,7 +13,7 @@ from pathlib import Path
 import sys
 import datetime as _dt
 
-from . import mods, optimize, roblox, winsys
+from . import mods, optimize, roblox, stats, winsys
 from .roblox import RobloxError
 
 DATA_DIR = Path(os.environ.get("APPDATA", str(Path.home()))) / "ROcat"
@@ -74,7 +74,8 @@ class Store:
         self.lock = threading.RLock()
         self.path = Path(path) if path else DATA_DIR / "data.json"
         self.d = {"accounts": [], "presets": [], "profiles": [], "settings": dict(DEFAULT_SETTINGS),
-                  "activity": [], "looks": [], "customMods": {}, "lock": {}, "history": []}
+                  "activity": [], "looks": [], "customMods": {}, "lock": {}, "history": [],
+                  "stats": {}, "events": []}
         self.load()
 
     # ---- persistence
@@ -215,6 +216,8 @@ class Store:
             a.pop("cookie", None)
             a.pop("cv", None)
         d.pop("lock", None)          # password hash, salts and remember token stay in Python
+        d.pop("stats", None)         # can be large; the Stats page asks for exactly what it shows
+        d.pop("events", None)
         return d
 
 
@@ -240,6 +243,8 @@ class Session:
 class Engine:
     def __init__(self, store=None):
         self.store = store or Store()
+        with self.store.lock:
+            stats.ensure(self.store)        # first run on this version: builds stats from past sessions
         self.multi = winsys.MultiInstance()
         self.sessions = {}
         self.q = queue.Queue()
@@ -322,11 +327,13 @@ class Engine:
         with self.store.lock:
             h = self.store.d.setdefault("history", [])
             h.insert(0, entry)
-            del h[1500:]
+            del h[5000:]
+        stats.record_session(self.store, entry)
         if s.place and not s.game_name:
             def fill(e=entry):
                 try:
                     e["game"] = roblox.place_name(e["place"]) or ""
+                    stats.name_game(self.store, e["place"], e["game"])
                     self.store.save()
                 except Exception:
                     pass
@@ -335,6 +342,12 @@ class Engine:
     def history(self, aid=None, limit=40):
         h = self.store.d.get("history", [])
         return [e for e in h if aid is None or e["aid"] == aid][:limit]
+
+    def stats(self, aid=None, rng="7d"):
+        now = time.time()
+        live = [{"aid": a, "place": s.place, "game": s.game_name, "start": s.started}
+                for a, s in list(self.sessions.items()) if self._alive(s)[0]]
+        return stats.compute(self.store, live, aid, rng, now)
 
     def playtime(self, aid=None, days=7):
         """Seconds played per game and per day over the last `days` days (live sessions included)."""
@@ -502,11 +515,13 @@ class Engine:
                 acc = self.store.account(aid)
                 if acc:
                     self.set_status(acc, "Login expired" if "expired" in str(e).lower() else "Failed")
+                    stats.bump(self.store, aid, "f")
                 self.log(f"{self._name(aid)}: {e}", "error")
             except Exception as e:
                 acc = self.store.account(aid)
                 if acc:
                     self.set_status(acc, "Failed")
+                    stats.bump(self.store, aid, "f")
                 self.log(f"{self._name(aid)}: {e}", "error")
             self.store.save()
             self.notify("status")
@@ -630,6 +645,7 @@ class Engine:
             os.startfile(uri)  # noqa  (Windows only)
             sess.pid = self._wait_new_pid(before, 40)
         self.sessions[aid] = sess
+        stats.bump(self.store, aid, "l")
         self._last_launch = (aid, look_id)
         acc["lastLaunched"] = time.time()
         acc["lastGame"] = place
@@ -858,6 +874,7 @@ class Engine:
                     self._record_history(acc, s, status)
                     changed |= self.set_status(acc, status)
                     if status == "Crashed":
+                        stats.bump(self.store, aid, "c")
                         self.log(f"{self._name(aid)} crashed", "error")
                         self.alert(f"{self._name(aid)} crashed")
                         self._maybe_rejoin(s)
@@ -875,6 +892,10 @@ class Engine:
                     except Exception:
                         continue
                     if pres.get("userPresenceType") == 2:
+                        if not s.in_game:
+                            stats.bump(self.store, aid, "j", join_sec=now - s.started)
+                            if s.retries:
+                                stats.bump(self.store, aid, "ro")
                         s.in_game, s.miss = True, 0
                         if pres.get("placeId"):
                             s.place = str(pres.get("rootPlaceId") or pres.get("placeId"))
@@ -889,12 +910,14 @@ class Engine:
                     if self.set_status(acc, status):
                         changed = True
                         if status == "Disconnected":
+                            stats.bump(self.store, aid, "dc")
                             self.log(f"{self._name(aid)} disconnected", "warn")
                             self.alert(f"{self._name(aid)} disconnected")
                             if self._rejoin_on(s) and s.retries < int(self.store.settings["rejoinMax"]):
                                 s.user_closed = True
                                 winsys.kill_pid(s.pid)
                                 self._maybe_rejoin(s, force=True)
+            stats.peak(self.store, len(self.sessions))
             if changed:
                 self.store.save()
             self.notify("status")
@@ -912,8 +935,10 @@ class Engine:
         if not (force or self._rejoin_on(s)):
             return
         if s.retries >= int(self.store.settings["rejoinMax"]):
+            stats.bump(self.store, s.aid, "gu")
             self.log(f"{self._name(s.aid)}: gave up rejoining", "warn")
             return
+        stats.bump(self.store, s.aid, "r")
         spec = dict(s.spec, _retries=s.retries + 1)
         self.log(f"Rejoining {self._name(s.aid)} ({spec['_retries']})", "info")
         self.alert(f"Rejoining {self._name(s.aid)}")

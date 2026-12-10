@@ -21,7 +21,7 @@ const TOURS = {
     { page: 'play', sel: '#launchBig', title: 'Launch', text: 'One big button. It shows Starting, Joining and Playing, and becomes Close while you play.' },
     { page: 'looks', sel: '#page-looks .lk-grid', title: 'Edit and share looks', text: 'Hover a look and press ✎ to change it. Roll a <b>Random look</b>, or share and import looks as files.' },
     { page: 'cursors', sel: '.cur-head', title: 'Cursors', text: 'Pick a colour and every cursor follows. Seasons come in Classic and Pastel. Upload your own: it\'s checked and rebuilt so it can only be a picture.' },
-    { page: 'stats', sel: '#page-stats .stats', title: 'Playtime', text: 'See how long you played this week and which games you play most.' },
+    { page: 'stats', sel: '#page-stats .stats', title: 'Stats', text: 'Playtime, launches, crashes and rejoins for one account or all of them, from the past 24 hours to all time.' },
     { sel: '.tb-tools', title: 'That\'s it!', text: 'Press the lightbulb (or F1) to see this again. Settings has seasonal looks, Discord status, backups and shortcuts.' },
   ],
 };
