@@ -1,0 +1,18 @@
+# ROcat Cloud (Cloudflare Worker). Deployed by Cloudflare Workers Builds from this folder.
+# Secrets (DISCORD_CLIENT_SECRET, DISCORD_BOT_TOKEN) are set in the Cloudflare dashboard, never here.
+name = "rocat-cloud"
+main = "worker.js"
+compatibility_date = "2026-12-01"
+workers_dev = true
+
+[observability]
+enabled = false    # no request logs: keeps sign-in links and data out of logs
+
+[[kv_namespaces]]
+binding = "ROCAT"
+id = "cd68052c43c44a028050665c62fba445"
+
+[vars]
+GUILD_ID = "1580324902274203712"
+DISCORD_CLIENT_ID = ""
+ROLE_MAP = "{}"

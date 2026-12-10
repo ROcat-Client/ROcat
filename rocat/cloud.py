@@ -18,7 +18,7 @@ from urllib.parse import parse_qs, urlparse
 
 from . import sanitize, stats, winsys
 
-CLOUD_URL = "https://rocat-cloud.rocat-client.workers.dev"
+CLOUD_URL = "https://rocat-cloud.zodienr7.workers.dev"
 KOFI_URL = "https://ko-fi.com/rocatclient"
 SYNC_EVERY = 600          # seconds between uploads (only when something changed)
 CHECK_EVERY = 3 * 3600    # seconds between role checks
