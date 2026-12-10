@@ -668,7 +668,6 @@ async function renderSettings(animate) {
     <div class="card setting-list" style="--i:8">
       ${optRow('Password', 'Asked every time ROcat opens', `<button class="btn sm" onclick="changePasswordBox()">${ic('key')}Change</button><button class="btn sm" onclick="lockNow()">${ic('lock')}Lock now</button>`)}
       ${optRow('Saved data', 'Logins are encrypted for your Windows user', `<button class="btn sm" onclick="api('open_path','data')">${ic('folder')}Open</button>`)}
-      ${optRow('Version', '', `<span class="chip">${S.st.version}</span>`)}
     </div>
   </div>`;
   const pg = $('#page-settings');

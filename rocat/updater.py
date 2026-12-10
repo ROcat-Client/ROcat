@@ -1,4 +1,4 @@
-"""Optional auto-update from your own GitHub releases.
+"""Updates from the official ROcat GitHub releases.
 
 A release must contain ROcat-Setup.exe and ROcat-Setup.exe.sha256 (Build ROcat.bat
 makes both). The installer is only run if its SHA-256 matches. Downloads are
@@ -60,7 +60,7 @@ def _ver(tag):
 def check(repo, current):
     """-> None (up to date) or {version, notes, exe_url, sha_url}"""
     if not re.fullmatch(r"[\w.\-]{1,39}/[\w.\-]{1,100}", repo or ""):
-        raise UpdateError("Set the update source as owner/repo in Settings")
+        raise UpdateError("Update source is invalid")
     rel = json.loads(_get(f"https://api.github.com/repos/{repo}/releases/latest"))
     tag = rel.get("tag_name", "")
     if _ver(tag) <= _ver(current):

@@ -51,8 +51,6 @@ DEFAULT_SETTINGS = {
     "notify": True,
     "discord": False,
     "discordAppId": "",
-    "autoUpdate": False,
-    "updateRepo": "ROcat-Client/ROcat",
     "layouts": [],
     "tourDone": False,
     "miniOnTop": True,

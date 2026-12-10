@@ -88,11 +88,10 @@ Shows **"ROcat - playing [game]"** on your Discord profile while you play from P
 
 Discord has to be open on the same PC.
 
-## Auto-update (optional)
+## Updates
 
-1. Put ROcat on GitHub and make a release (for example tag `v1.0.1`).
-2. Bump the version in `rocat/app.py` (`VERSION`) and `build/installer.iss`, then run `Build ROcat.bat`.
-3. Upload **both** `dist\ROcat-Setup.exe` and `dist\ROcat-Setup.exe.sha256` to the release.
-4. In ROcat Settings, turn on **Auto-update**. The update source is already set to `ROcat-Client/ROcat`; change it only if you publish from your own fork.
+ROcat checks the official releases at `ROcat-Client/ROcat` every time it opens. When a new version is out it asks first, then downloads and installs it in one click. You can also press **Check for updates** in Settings.
 
-ROcat checks for updates when it starts and asks first. It refuses a download whose checksum doesn't match.
+To publish a release, run the **Build & release** workflow on GitHub with the new version number. It uploads both `ROcat-Setup.exe` and `ROcat-Setup.exe.sha256`.
+
+It refuses a download whose checksum doesn't match.

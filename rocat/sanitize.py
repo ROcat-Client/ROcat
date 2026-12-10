@@ -37,7 +37,7 @@ SETTING_RULES = {
     "clientGame": lambda v: s(v, 400), "clientServer": lambda v: s(v, 400),
     "autoSeasons": bool, "closeToTray": bool, "notify": bool, "discord": bool,
     "discordAppId": lambda v: re.sub(r"\D", "", s(v, 24)),
-    "autoUpdate": bool, "updateRepo": lambda v: v if re.fullmatch(r"[\w.\-]{1,39}/[\w.\-]{1,100}", s(v, 140)) or v == "" else None,
+   
     "tourDone": bool, "miniOnTop": bool, "themeV": lambda v: num(v, 1, 9, 2),
     "savedGames": lambda v: saved_games(v),
     "badgeShowcase": lambda v: [x for x in (v if isinstance(v, list) else []) if isinstance(x, str) and re.fullmatch(r"[a-z]+-\d{1,6}", x)][:3],
@@ -64,7 +64,7 @@ def saved_games(v):
 # settings that make sense to move to another PC in a backup
 PORTABLE_SETTINGS = {"theme", "themeClient", "logo", "animations", "multiInstance", "closeExisting", "autoRejoin", "launchMethod",
                      "delay", "pollSec", "rejoinMax", "quickGame", "quickProfile", "globalLook", "clientLook",
-                     "autoSeasons", "savedGames", "closeToTray", "notify", "discord", "discordAppId", "autoUpdate", "updateRepo", "miniOnTop"}
+                     "autoSeasons", "savedGames", "closeToTray", "notify", "discord", "discordAppId", "miniOnTop"}
 
 
 def settings(patch, keys=None):

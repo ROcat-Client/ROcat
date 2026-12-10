@@ -28,7 +28,7 @@ That's it, no Python or anything else needed.
 
 > **"Windows protected your PC"?** ROcat isn't signed with a paid certificate, so Windows SmartScreen may warn you the first time. Click **More info → Run anyway**. Every release is built automatically by GitHub from the code in this repo ([see how](.github/workflows/release.yml)), and you can check the file against its `.sha256` on the [releases page](https://github.com/ROcat-Client/ROcat/releases).
 
-**Updating:** turn on *Auto-update* in ROcat's Settings. ROcat then tells you when a new version is out and installs it in one click. Your accounts and settings stay.
+**Updating:** ROcat checks for a new version every time it opens and asks before updating. You can also press *Check for updates* in Settings. Your accounts and settings stay.
 
 ## Two apps in one
 

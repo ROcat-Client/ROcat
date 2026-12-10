@@ -380,9 +380,7 @@ function settingsExtraHTML() {
       ${optRow(`${ic('bell')} Notifications`, 'Crashes, disconnects and rejoins', switchHTML('xNotify', st.notify !== false))}
       ${optRow('Keep running in the tray', 'Closing the window keeps schedules, rejoin and notifications going', switchHTML('xTray', st.closeToTray !== false))}
       ${optRow('Mini mode stays on top', 'Keeps the mini window above other windows', switchHTML('xOnTop', st.miniOnTop !== false))}
-      ${optRow(`${ic('download')} Auto-update`, 'Checks your GitHub releases when ROcat starts', switchHTML('xUpd', !!st.autoUpdate))}
-      <div class="opt"><div class="t"><b>Update source</b><small>GitHub owner/repo where you publish ROcat-Setup.exe</small></div>
-        <div class="ctl"><input class="input" id="xRepo" style="height:32px" placeholder="yourname/rocat" value="${esc(st.updateRepo || '')}"><button class="btn sm" id="xCheck">Check</button></div></div>
+      ${optRow(`${ic('download')} Updates`, `You're on ROcat ${esc(S.st.version)}. ROcat checks for a new version every time it opens`, `<button class="btn sm" id="xCheck">${ic('refresh')}Check for updates</button>`)}
       ${optRow('Backup', 'Presets, looks, settings and your account list. Never logins or your password', `<button class="btn sm" onclick="exportItem('backup')">${ic('download')}Export</button><button class="btn sm" onclick="importItem('backup')">${ic('upload')}Restore</button>`)}
       ${optRow(`${ic('bulb')} Tutorial`, 'A quick tour of this side', `<button class="btn sm" onclick="startTour()">Show me around</button>`)}
     </div>
@@ -394,15 +392,19 @@ function bindSettingsExtra(pg, save) {
   on('xSeason', 'autoSeasons', async v => { if (v) { const r = await api('auto_season'); if (r.message) { toast(r.message, 'ok'); await refresh(false); } } });
   on('xDiscord', 'discord', v => $('.discord-id', pg)?.classList.toggle('hide', !v));
   on('xRejoin', 'autoRejoin', v => toast(v ? 'Accounts now rejoin when they disconnect or crash' : 'Auto-rejoin is off (presets with their own Auto-rejoin still rejoin)', 'info'));
-  on('xNotify', 'notify'); on('xTray', 'closeToTray', () => syncCloseTitle()); on('xOnTop', 'miniOnTop'); on('xUpd', 'autoUpdate');
+  on('xNotify', 'notify'); on('xTray', 'closeToTray', () => syncCloseTitle()); on('xOnTop', 'miniOnTop');
   const did = $('#xDiscordId', pg); if (did) did.oninput = debounce(() => save({ discordAppId: did.value.trim() }), 400);
   const dt = $('#xDiscordTest', pg); if (dt) dt.onclick = async () => { const r = await api('discord_test'); toast(r.ok ? 'Check your Discord profile for 15 seconds' : r.error, r.ok ? 'ok' : 'error'); };
-  const repo = $('#xRepo', pg); repo.oninput = debounce(() => save({ updateRepo: repo.value.trim() }), 500);
-  $('#xCheck', pg).onclick = () => checkUpdate(true);
+  const chk = $('#xCheck', pg);
+  chk.onclick = async () => {
+    if (chk.disabled) return;
+    chk.disabled = true; chk.innerHTML = '<span class="spin"></span> Checking…';
+    try { await checkUpdate(true); } finally { chk.disabled = false; chk.innerHTML = `${ic('refresh')}Check for updates`; }
+  };
 }
 async function checkUpdate(manual) {
   const r = await api('check_update');
-  if (!r.ok) { if (manual) toast(r.error, 'error'); return; }
+  if (!r.ok) { if (manual) toast(`Couldn't check for updates: ${r.error}`, 'error'); return; }
   if (!r.update) { if (manual) toast(`You're on the latest version (${r.current})`, 'ok'); return; }
   modal(`<div class="fx-icon" style="color:var(--a1);background:color-mix(in srgb,var(--a1) 15%,transparent)">${ic('download')}</div><h3>ROcat ${esc(r.update.version)} is out</h3>
     <p>You have ${esc(r.current)}. The download is checked against its checksum before it installs.</p>
@@ -512,6 +514,6 @@ window.afterBoot = async function () {
   if (r && r.message) { toast(r.message, 'ok'); await refresh(false); if (S.page === 'play') renderPlay(); }
   api('health_check');
   if ((S.st.settings.savedGames || []).length) api('refresh_saved_games');
-  if (S.st.settings.autoUpdate && S.st.settings.updateRepo) setTimeout(() => checkUpdate(false), 4000);
+  setTimeout(() => checkUpdate(false), 4000);
   if (!S.st.settings.tourDone) setTimeout(() => offerTour(), 900);
 };

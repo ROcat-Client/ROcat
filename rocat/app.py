@@ -18,6 +18,7 @@ from .engine import DATA_DIR, Engine, new_preset
 from .roblox import RobloxError
 
 VERSION = "1.0.0"
+UPDATE_REPO = "ROcat-Client/ROcat"   # official releases only, not changeable in the app
 DISCORD_CODE = "k4GQG5kcjP"
 DISCORD_INVITE = f"https://discord.gg/{DISCORD_CODE}"
 
@@ -856,7 +857,7 @@ class Api:
     # ---------------------------------------------------------- updates
     def check_update(self):
         try:
-            self._update = updater.check(self._store.settings.get("updateRepo", ""), VERSION)
+            self._update = updater.check(UPDATE_REPO, VERSION)
             return _ok(update=self._update, current=VERSION)
         except Exception as e:
             return _err(e)
