@@ -56,6 +56,9 @@ DEFAULT_SETTINGS = {
     "layouts": [],
     "tourDone": False,
     "miniOnTop": True,
+    "community": 0,            # 0 = not yet, 1 = hid the home card, 2 = opened the invite
+    "communityAsked": False,   # the one-time friendly invite was shown
+    "opens": 0,
 }
 
 ALIVE = {"Launching", "Joining", "In game", "In menu", "Disconnected"}

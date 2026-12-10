@@ -17,6 +17,8 @@ from .engine import DATA_DIR, Engine, new_preset
 from .roblox import RobloxError
 
 VERSION = "1.0.0"
+DISCORD_CODE = "k4GQG5kcjP"
+DISCORD_INVITE = f"https://discord.gg/{DISCORD_CODE}"
 
 
 def resource(*parts):
@@ -477,6 +479,43 @@ class Api:
         if target and winsys.IS_WIN:
             os.startfile(str(target))  # noqa
         return _ok()
+
+    # ---------------------------------------------------------- community
+    def open_discord(self):
+        """Open the official ROcat Discord invite (fixed URL, never taken from the UI)."""
+        try:
+            if winsys.IS_WIN:
+                os.startfile(DISCORD_INVITE)  # noqa  (Discord app or default browser)
+            else:
+                import webbrowser
+                webbrowser.open(DISCORD_INVITE)
+        except Exception as e:
+            return _err(e)
+        st = self._store.settings
+        st["community"] = 2
+        self._store.save()
+        return _ok(url=DISCORD_INVITE)
+
+    def discord_invite_info(self):
+        """Live member / online counts for the invite card. Best effort, never blocks for long."""
+        now = time.time()
+        cached = getattr(self, "_invite_cache", None)
+        if cached and now - cached[0] < 300:
+            return _ok(**cached[1])
+        import urllib.request
+        try:
+            req = urllib.request.Request(
+                f"https://discord.com/api/v10/invites/{DISCORD_CODE}?with_counts=true",
+                headers={"User-Agent": "ROcat (+https://github.com/ROcat-Client/ROcat)"})
+            with urllib.request.urlopen(req, timeout=4) as r:
+                d = json.loads(r.read(200_000))
+            info = {"members": _int(d.get("approximate_member_count"), 0, 10 ** 8, 0),
+                    "online": _int(d.get("approximate_presence_count"), 0, 10 ** 8, 0),
+                    "name": _s((d.get("guild") or {}).get("name"), 60) or "ROcat Client"}
+        except Exception:
+            return _ok(members=0, online=0, name="ROcat Client")
+        self._invite_cache = (now, info)
+        return _ok(**info)
 
     # ---------------------------------------------------------- helpers
     def _any_cookie(self, prefer=None):
