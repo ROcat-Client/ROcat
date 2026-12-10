@@ -1016,30 +1016,50 @@ class Api:
         except Exception:
             pass
 
-    def win_on_top(self, on):
+    def _hwnd(self):
         try:
-            self._window.on_top = bool(on)
+            h = int(self._window.native.Handle.ToInt64())
+            if h:
+                return h
         except Exception:
-            winsys.set_on_top("ROcat", bool(on))
-        return _ok(on=bool(on))
+            pass
+        return winsys.own_window("ROcat")
+
+    def win_on_top(self, on):
+        on = bool(on)
+        try:
+            if winsys.place_window(self._hwnd(), topmost=on):
+                return _ok(on=on)
+        except Exception:
+            pass
+        try:
+            self._window.on_top = on
+        except Exception:
+            pass
+        return _ok(on=on)
 
     def win_mini(self, on, on_top=True):
-        w = self._window
-        if on:
-            if not self._mini_prev:
-                self._mini_prev = (getattr(w, "width", 1200), getattr(w, "height", 760))
-            try:
-                w.restore()
-            except Exception:
-                pass
-            w.resize(360, 560)
-            self.win_on_top(bool(on_top))
-        else:
-            self.win_on_top(False)
-            pw, ph = self._mini_prev or (1200, 760)
-            w.resize(max(1000, pw), max(640, ph))
-            self._mini_prev = None
-        return _ok()
+        """Mini mode: a small window that can stay on top. Uses plain Win32 calls,
+        because resizing through the webview from this thread could crash ROcat,
+        most often when the window was maximized or fullscreen."""
+        hwnd = self._hwnd()
+        try:
+            if on:
+                if not self._mini_prev:
+                    self._mini_prev = winsys.window_rect(hwnd) or (None, None, 1200, 760)
+                self._maxed = False
+                if not winsys.place_window(hwnd, 360, 560, topmost=bool(on_top), restore=True):
+                    self._window.resize(360, 560)
+                    self.win_on_top(bool(on_top))
+            else:
+                x, y, pw, ph = self._mini_prev or (None, None, 1200, 760)
+                self._mini_prev = None
+                if not winsys.place_window(hwnd, max(1000, pw), max(640, ph), x=x, y=y, topmost=False, scale=False):
+                    self.win_on_top(False)
+                    self._window.resize(max(1000, pw), max(640, ph))
+            return _ok()
+        except Exception as e:
+            return _err(e)
 
 
 # Every API call except these is refused while ROcat is locked.

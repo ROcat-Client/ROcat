@@ -4,97 +4,113 @@
    "id": "cotton_candy",
    "name": "Cotton Candy",
    "vibe": "cute",
-   "img": "mods/skies/cotton_candy/preview.jpg"
+   "img": "mods/skies/cotton_candy/preview.jpg",
+   "hd": "mods/skies/cotton_candy/hd.jpg"
   },
   {
    "id": "strawberry_milk",
    "name": "Strawberry Milk",
    "vibe": "cute",
-   "img": "mods/skies/strawberry_milk/preview.jpg"
+   "img": "mods/skies/strawberry_milk/preview.jpg",
+   "hd": "mods/skies/strawberry_milk/hd.jpg"
   },
   {
    "id": "kitty_night",
    "name": "Kitty Night",
    "vibe": "cute",
-   "img": "mods/skies/kitty_night/preview.jpg"
+   "img": "mods/skies/kitty_night/preview.jpg",
+   "hd": "mods/skies/kitty_night/hd.jpg"
   },
   {
    "id": "sakura_dusk",
    "name": "Sakura Dusk",
    "vibe": "cute",
-   "img": "mods/skies/sakura_dusk/preview.jpg"
+   "img": "mods/skies/sakura_dusk/preview.jpg",
+   "hd": "mods/skies/sakura_dusk/hd.jpg"
   },
   {
    "id": "lavender_dream",
    "name": "Lavender Dream",
    "vibe": "cute",
-   "img": "mods/skies/lavender_dream/preview.jpg"
+   "img": "mods/skies/lavender_dream/preview.jpg",
+   "hd": "mods/skies/lavender_dream/hd.jpg"
   },
   {
    "id": "bubblegum",
    "name": "Bubblegum",
    "vibe": "cute",
-   "img": "mods/skies/bubblegum/preview.jpg"
+   "img": "mods/skies/bubblegum/preview.jpg",
+   "hd": "mods/skies/bubblegum/hd.jpg"
   },
   {
    "id": "midnight",
    "name": "Midnight",
    "vibe": "clean",
-   "img": "mods/skies/midnight/preview.jpg"
+   "img": "mods/skies/midnight/preview.jpg",
+   "hd": "mods/skies/midnight/hd.jpg"
   },
   {
    "id": "void",
    "name": "Void",
    "vibe": "clean",
-   "img": "mods/skies/void/preview.jpg"
+   "img": "mods/skies/void/preview.jpg",
+   "hd": "mods/skies/void/hd.jpg"
   },
   {
    "id": "aurora",
    "name": "Aurora",
    "vibe": "clean",
-   "img": "mods/skies/aurora/preview.jpg"
+   "img": "mods/skies/aurora/preview.jpg",
+   "hd": "mods/skies/aurora/hd.jpg"
   },
   {
    "id": "frost",
    "name": "Frost",
    "vibe": "clean",
-   "img": "mods/skies/frost/preview.jpg"
+   "img": "mods/skies/frost/preview.jpg",
+   "hd": "mods/skies/frost/hd.jpg"
   },
   {
    "id": "blue_hour",
    "name": "Blue Hour",
    "vibe": "clean",
-   "img": "mods/skies/blue_hour/preview.jpg"
+   "img": "mods/skies/blue_hour/preview.jpg",
+   "hd": "mods/skies/blue_hour/hd.jpg"
   },
   {
    "id": "deep_ocean",
    "name": "Deep Blue",
    "vibe": "clean",
-   "img": "mods/skies/deep_ocean/preview.jpg"
+   "img": "mods/skies/deep_ocean/preview.jpg",
+   "hd": "mods/skies/deep_ocean/hd.jpg"
   },
   {
    "id": "mono",
    "name": "Monochrome",
    "vibe": "clean",
-   "img": "mods/skies/mono/preview.jpg"
+   "img": "mods/skies/mono/preview.jpg",
+   "hd": "mods/skies/mono/hd.jpg"
   },
   {
    "id": "halloween",
    "name": "Spooky Night",
    "vibe": "season",
-   "img": "mods/skies/halloween/preview.jpg"
+   "img": "mods/skies/halloween/preview.jpg",
+   "hd": "mods/skies/halloween/hd.jpg"
   },
   {
    "id": "easter",
    "name": "Spring Morning",
    "vibe": "season",
-   "img": "mods/skies/easter/preview.jpg"
+   "img": "mods/skies/easter/preview.jpg",
+   "hd": "mods/skies/easter/hd.jpg"
   },
   {
    "id": "christmas",
    "name": "Snowy Night",
    "vibe": "season",
-   "img": "mods/skies/christmas/preview.jpg"
+   "img": "mods/skies/christmas/preview.jpg",
+   "hd": "mods/skies/christmas/hd.jpg"
   }
  ],
  "cursors": [

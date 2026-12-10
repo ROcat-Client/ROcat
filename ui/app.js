@@ -352,7 +352,11 @@ async function launchIds(ids) {
   if (!r.ok) return toast(r.error, 'error');
   toast(`Launching ${ids.length} account${ids.length > 1 ? 's' : ''}`, 'info');
 }
-async function closeAcc(id) { await api('close_accounts', [id]); }
+async function closeAcc(id) {
+  const a = S.st.accounts.find(x => x.id === id);
+  if (!await confirmBox(`Close ${a ? accName(a) : 'this account'}?`, 'Its Roblox window closes and you leave the game.', 'Close')) return;
+  await api('close_accounts', [id]);
+}
 async function closeAll() { if (await confirmBox('Close all clients?', 'Every running Roblox window will be closed.', 'Close all')) await api('close_all'); }
 async function tileWindows() {
   const r = await api('tile_windows');
@@ -405,7 +409,7 @@ function openDrawer(id) {
     <div class="field"><span class="label">Alias</span><input class="input" id="dAlias" placeholder="Optional" value="${esc(a.alias)}"></div>
     <div class="field"><span class="label">Optimization</span><select class="select" id="dProf">${profileOptions(a.profile, `<option value="" ${!a.profile ? 'selected' : ''}>None</option>`)}</select>
       <div class="hint">Used when launched outside a preset, or by presets set to "Account's own".</div></div>
-    <div class="field"><span class="label">Look</span><select class="select" id="dLook">${lookOptions(a.look || '', [['', 'Global look'], ['__vanilla__', 'Vanilla Roblox']])}</select></div>
+    <div class="field"><span class="label">Look</span><select class="select look-select" id="dLook">${lookOptions(a.look || '', [['', 'Global look'], ['__vanilla__', 'Vanilla Roblox']])}</select></div>
     <div class="field"><span class="label">Note</span><textarea class="input" id="dNote" rows="3" style="font-family:var(--font)">${esc(a.note)}</textarea></div>
     <div class="two field"><div><span class="label">Last launched</span><div style="margin-top:6px">${ago(a.lastLaunched)}</div></div><div><span class="label">User ID</span><div style="margin-top:6px" class="muted">${a.id}</div></div></div>
     <div class="field"><span class="label">Recent sessions</span><div class="hist" id="dHist"><div class="muted" style="font-size:12px">Loading…</div></div></div>
@@ -456,7 +460,7 @@ function renderPresets(animate) {
         <div><span class="label">Optimization</span><div style="margin-top:7px"><select class="select" id="pProf">${profileOptions(p.profile, `<option value="__account__" ${p.profile === '__account__' ? 'selected' : ''}>Account's own</option>`)}</select></div></div>
         <div><span class="label">Delay between launches</span><div class="row" style="margin-top:7px;height:38px">${rangeHTML('pDelay', p.delay, 0, 60)}<b class="mono" id="pDelayV" style="width:40px;text-align:right">${p.delay}s</b></div></div>
       </div>
-      <div class="field"><span class="label">Look</span><div style="margin-top:7px"><select class="select" id="pLook">${lookOptions(p.look || '__account__', [['__account__', "Account's own"], ['__vanilla__', 'Vanilla Roblox']])}</select></div></div>
+      <div class="field"><span class="label">Look</span><div style="margin-top:7px"><select class="select look-select" id="pLook">${lookOptions(p.look || '__account__', [['__account__', "Account's own"], ['__vanilla__', 'Vanilla Roblox']])}</select></div></div>
       <div class="opt" style="padding:4px 0 16px"><div class="t"><b>Auto-rejoin</b><small>${S.st.settings.autoRejoin ? 'Already on for every account in Settings' : 'Relaunch on crash or disconnect'}</small></div>${switchHTML('pRejoin', p.autoRejoin || !!S.st.settings.autoRejoin)}</div>
       ${scheduleHTML(p)}
       <div class="field"><div class="row" style="margin-bottom:8px"><span class="label">Accounts</span><span class="chip" id="pCount">${p.accounts.length}</span><div class="grow"></div>
@@ -648,7 +652,7 @@ async function renderSettings(animate) {
     </div>` : `
     <div class="section-title" style="--i:3"><span class="label">Launching</span><span class="line"></span></div>
     <div class="card setting-list" style="--i:4">
-      ${optRow('Look for alts', 'Used by accounts set to Global look', `<select class="select" id="sAltLook" style="height:32px">${lookOptions(st.globalLook || '', [['', 'None (vanilla)']])}</select>`)}
+      ${optRow('Look for alts', 'Used by accounts set to Global look', `<select class="select look-select" id="sAltLook" style="height:32px">${lookOptions(st.globalLook || '', [['', 'None (vanilla)']])}</select>`)}
       ${optRow('Multi-instance', 'Run several clients at once', switchHTML('sMulti', st.multiInstance))}
       ${optRow('Launcher', 'ROcat applies flags itself', segHTML('method', st.launchMethod, [['direct', 'ROcat'], ['protocol', 'Roblox']]))}
       ${optRow('Default delay', 'Between each account', `${rangeHTML('sDelay', st.delay, 0, 60)}<span class="val" id="sDelayV">${st.delay}s</span>`)}
@@ -810,7 +814,10 @@ function lockScreen(ls) {
     draw();
   });
 }
-async function lockNow() { await api('lock_now'); location.reload(); }
+async function lockNow() {
+  if (!await confirmBox('Lock ROcat?', "You'll need your password to get back in. Running Roblox windows stay open.", 'Lock')) return;
+  await api('lock_now'); location.reload();
+}
 function changePasswordBox() {
   modal(`<h3>Change password</h3><p>You'll use it next time ROcat opens.</p>
     <div style="display:grid;gap:8px"><input class="input" type="password" id="cpOld" placeholder="Current password">

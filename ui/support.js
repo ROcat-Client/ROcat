@@ -62,7 +62,7 @@ async function renderSupport(animate) {
     : !linked
       ? `<div class="sup-empty"><div class="sup-dc">${ic('chat')}</div><b>Link your Discord</b>
           <p class="muted">Unlocks community badges and keeps your stats and badges safe in ROcat Cloud, even if you reinstall.</p>
-          <button class="btn primary" id="supLink">${ic('link')}Link Discord</button>
+          <button class="btn primary" id="supLink">${ic('chat')}Link Discord</button>
           ${c.error ? `<small class="sup-err">${esc(c.error)}</small>` : ''}</div>`
       : `<div class="sup-user">${u.avatar ? `<img src="${esc(u.avatar)}" referrerpolicy="no-referrer">` : `<div class="ph">${esc((u.name || '?')[0])}</div>`}
           <div class="grow"><b>${esc(u.name || 'Discord user')}</b><small class="muted">@${esc(u.username || '')} · checked ${ago2(c.checked)}</small></div>

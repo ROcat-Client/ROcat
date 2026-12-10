@@ -337,6 +337,7 @@ def build(full=True):
     OUT.mkdir(parents=True, exist_ok=True)
     cat = []
     P = pano_dirs()
+    HD = pano_dirs(1600, 600)          # sharp version for big views (fullscreen Play / Skies)
     for sid, name, vibe, fn in SKIES:
         dd = OUT / sid
         dd.mkdir(exist_ok=True)
@@ -344,9 +345,11 @@ def build(full=True):
             for f in ("bk", "dn", "ft", "lf", "rt", "up"):
                 to_img(fn(face_dirs(f))).save(dd / f"{f}.png", optimize=True)
         to_img(ground(fn(P), P)).save(dd / "preview.jpg", quality=88)
-        cat.append({"id": sid, "name": name, "vibe": vibe, "img": f"mods/skies/{sid}/preview.jpg"})
+        to_img(ground(fn(HD), HD)).save(dd / "hd.jpg", quality=86)
+        cat.append({"id": sid, "name": name, "vibe": vibe, "img": f"mods/skies/{sid}/preview.jpg", "hd": f"mods/skies/{sid}/hd.jpg"})
         print("sky", sid)
     to_img(ground(sky_default_preview(P), P)).save(OUT / "_default.jpg", quality=88)
+    to_img(ground(sky_default_preview(HD), HD)).save(OUT / "_default_hd.jpg", quality=86)
     return cat
 
 

@@ -51,6 +51,12 @@ if IS_WIN:
     u32.SetWindowPos.argtypes = [wintypes.HWND, wintypes.HWND, ctypes.c_int, ctypes.c_int,
                                  ctypes.c_int, ctypes.c_int, wintypes.UINT]
     u32.SystemParametersInfoW.argtypes = [wintypes.UINT, wintypes.UINT, ctypes.c_void_p, wintypes.UINT]
+    u32.IsZoomed.argtypes = [wintypes.HWND]
+    u32.GetWindowTextW.argtypes = [wintypes.HWND, wintypes.LPWSTR, ctypes.c_int]
+    try:
+        u32.GetDpiForWindow.argtypes = [wintypes.HWND]
+    except AttributeError:
+        pass
 
 PROCESS_TERMINATE = 0x0001
 PROCESS_SET_QUOTA = 0x0100
@@ -610,3 +616,66 @@ def set_on_top(hwnd_title, on):
     if not hwnd:
         return False
     return bool(u32.SetWindowPos(hwnd, -1 if on else -2, 0, 0, 0, 0, 0x0001 | 0x0002 | 0x0010))
+
+
+# ---------------------------------------------------------------- own window
+def own_window(title="ROcat"):
+    """The HWND of ROcat's own main window (this process, matching title), or 0."""
+    if not IS_WIN:
+        return 0
+    pid, found = os.getpid(), []
+
+    def cb(hwnd, _):
+        p = wintypes.DWORD()
+        u32.GetWindowThreadProcessId(hwnd, ctypes.byref(p))
+        if p.value == pid and u32.IsWindowVisible(hwnd):
+            n = u32.GetWindowTextLengthW(hwnd)
+            buf = ctypes.create_unicode_buffer(n + 1)
+            u32.GetWindowTextW(hwnd, buf, n + 1)
+            if buf.value == title:
+                found.append(hwnd)
+                return False
+        return True
+    try:
+        u32.EnumWindows(WNDENUMPROC(cb), 0)
+    except Exception:
+        return 0
+    return found[0] if found else 0
+
+
+def window_rect(hwnd):
+    r = wintypes.RECT()
+    if hwnd and u32.GetWindowRect(hwnd, ctypes.byref(r)):
+        return (r.left, r.top, r.right - r.left, r.bottom - r.top)
+    return None
+
+
+def _dpi_scale(hwnd):
+    try:
+        return max(1.0, u32.GetDpiForWindow(hwnd) / 96.0)
+    except Exception:
+        return 1.0
+
+
+def place_window(hwnd, width=None, height=None, x=None, y=None, topmost=None, restore=False, scale=True):
+    """Resize/move/pin a window with plain Win32 calls (safe from any thread)."""
+    if not (IS_WIN and hwnd):
+        return False
+    if restore and (u32.IsZoomed(hwnd) or u32.IsIconic(hwnd)):
+        u32.ShowWindow(hwnd, 9)                      # SW_RESTORE
+    flags = 0x0010 | 0x0200                          # NOACTIVATE | NOOWNERZORDER
+    after = 0
+    if topmost is None:
+        flags |= 0x0004                              # NOZORDER
+    else:
+        after = -1 if topmost else -2                # TOPMOST / NOTOPMOST
+    if width is None or height is None:
+        flags |= 0x0001                              # NOSIZE
+        width = height = 0
+    elif scale:
+        s = _dpi_scale(hwnd)
+        width, height = int(width * s), int(height * s)
+    if x is None or y is None:
+        flags |= 0x0002                              # NOMOVE
+        x = y = 0
+    return bool(u32.SetWindowPos(hwnd, after, int(x), int(y), int(width), int(height), flags))

@@ -453,7 +453,7 @@ function renderMini() {
       const r = await api('client_launch', acc.id, S.st.settings.clientGame || '', S.st.settings.clientLook || '__vanilla__', S.st.settings.clientServer || '');
       if (!r.ok) toast(r.error, 'error');
     };
-    $('#mnClose').onclick = async () => { const acc = S.st.accounts.find(x => x.id === S.st.settings.clientAccount); if (acc) await api('close_accounts', [acc.id]); };
+    $('#mnClose').onclick = async () => { const acc = S.st.accounts.find(x => x.id === S.st.settings.clientAccount); if (acc) await closeAcc(acc.id); };
     updateLaunch();
   }
 }

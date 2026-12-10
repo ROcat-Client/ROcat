@@ -1258,8 +1258,8 @@ body.noanim .badge-svg * , body.noanim .badge-svg { animation: none !important; 
 .tc-name { font-size: 22px; font-weight: 800; letter-spacing: -.5px; }
 .tc.has .tc-name { background: linear-gradient(180deg, var(--text), color-mix(in srgb, var(--ma) 70%, var(--text))); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
 .tc.none .tc-name { color: var(--muted); font-size: 18px; }
-.tc-sub { font-size: 12px; color: var(--muted); margin-top: 2px; min-height: 16px; }
-.tc-pips { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px; margin: 14px 0 12px; max-width: 320px; }
+.tc-sub { font-size: 12px; color: var(--muted); margin-top: 2px; margin-bottom: 12px; min-height: 16px; }
+.tc-pips { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px; margin: 2px 0 12px; max-width: 320px; }
 .tc-pips i { width: 10px; height: 10px; border-radius: 3px; background: var(--panel2); border: 1px solid var(--line2); transition: transform .2s; }
 .tc-pips i.on { background: linear-gradient(135deg, var(--ma), var(--mb)); border-color: transparent; }
 .tc-pips i.cur { transform: scale(1.35); box-shadow: 0 0 0 2px var(--bg), 0 0 0 3.5px var(--ma), 0 0 10px var(--ma); }
@@ -1290,7 +1290,7 @@ body.noanim .badge-svg * , body.noanim .badge-svg { animation: none !important; 
 .tc-sec b { font-size: 13px; font-weight: 800; letter-spacing: 1.6px; text-transform: uppercase; }
 .tc-sec .line { flex: 1; height: 1px; background: var(--line); }
 .tc-sec + .tc-grid { margin-top: 12px; }
-.tc-how { align-self: stretch; display: flex; align-items: center; gap: 10px; text-align: left; padding: 10px 12px; margin-top: 12px; border-radius: 14px; background: var(--panel2); border: 1px dashed var(--line2); font-size: 12.5px; color: var(--muted); }
+.tc-how { align-self: stretch; display: flex; align-items: center; gap: 10px; text-align: left; padding: 10px 12px; border-radius: 14px; background: var(--panel2); border: 1px dashed var(--line2); font-size: 12.5px; color: var(--muted); }
 .tc-how span { flex: 1; }
 .tc.former .tc-badge .badge-svg { filter: grayscale(.65) brightness(.75) drop-shadow(0 8px 18px rgba(0,0,0,.35)) !important; animation: none !important; }
 .tc.former::before { opacity: .25; }
@@ -1364,3 +1364,57 @@ body.noanim .badge-svg * , body.noanim .badge-svg { animation: none !important; 
 .sup-privacy { display: flex; align-items: center; gap: 8px; font-size: 12px; margin: 14px 4px 4px; }
 .sup-privacy svg { width: 14px; height: 14px; flex: none; color: var(--ok); }
 .spinning svg { animation: bpSpin 1s linear infinite; }
+
+/* footer boxes sit on the card's bottom edge, so cards side by side line up */
+.tc > .tc-next, .tc > .tc-how, .tc > .tc-max { margin-top: auto; }
+.tc-how { min-height: 50px; }
+.tc-next { min-height: 68px; }
+
+/* look picker (Alt manager Look fields) */
+.dd-btn .dd-thumb { width: 22px; height: 16px; border-radius: 5px; flex: none; margin-right: 8px; background: var(--panel2) center/cover; box-shadow: inset 0 0 0 1px var(--line2); }
+.dd-btn.look-select { display: flex; align-items: center; }
+#modal .box.lp-box { width: min(860px, 92vw); max-height: 86vh; display: flex; flex-direction: column; }
+.lp { overflow: auto; margin: 4px -4px 0; padding: 0 4px 4px; }
+.lp-xs { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 6px; }
+.lp-x { position: relative; display: flex; align-items: center; gap: 10px; padding: 12px 16px; border-radius: 14px; background: var(--panel2); border: 1px solid var(--line); font-size: 13px; transition: border-color .2s, transform .2s; }
+.lp-x:hover { transform: translateY(-2px); border-color: var(--line2); }
+.lp-x.on { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); }
+.lp-x-ic svg { width: 18px; height: 18px; color: var(--muted); }
+.lp-x .lk-check { display: none; }
+.lp-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 12px; margin: 10px 0 6px; }
+.lp-card { height: 112px; text-align: left; }
+.lp-hint { font-size: 12.5px; margin-top: 10px; }
+
+/* ------------------------------------------------------------ big windows / fullscreen
+   Below ~1500px nothing changes. Above it, cards and pictures grow with the window
+   instead of staying small in a sea of empty space. */
+@media (min-width: 1500px) {
+  .lk-grid { grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 18px; }
+  .lk { height: auto; aspect-ratio: 16 / 9; min-height: 150px; }
+  .lk-name { font-size: 22px; }
+  .mini-look { width: 190px; height: 106px; }
+  .ml-name { font-size: 15px; }
+  .acc-grid { grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 16px; }
+  .games-grid { grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 18px; }
+  .sky-grid { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)) !important; }
+  .tc-grid { max-width: 1500px; margin-left: auto; margin-right: auto; }
+}
+@media (min-width: 2200px) {
+  .lk-grid { grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); }
+  .mini-look { width: 230px; height: 128px; }
+  .acc-grid { grid-template-columns: repeat(auto-fill, minmax(330px, 1fr)); }
+}
+
+/* sidebar: the menu never runs under the Discord card. It tightens on short windows
+   and scrolls if it still doesn't fit. */
+.sidebar { min-height: 0; }
+#nav { flex: 1 1 auto; min-height: 0; overflow-y: auto; overflow-x: hidden; scrollbar-width: none; }
+#nav::-webkit-scrollbar { display: none; }
+.side-foot { flex: none; }
+@media (max-height: 860px) {
+  #nav { gap: 2px; }
+  #nav button { height: 34px; }
+  .nav-indicator { height: 34px; }
+  .brand { padding-bottom: 14px; }
+  .cm-pill { margin-top: 6px; }
+}

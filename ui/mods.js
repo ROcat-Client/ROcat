@@ -1,5 +1,8 @@
 /* ROcat Purrfect: client side (play, looks, skies, cursors, fonts, sounds, visuals) */
 'use strict';
+/* big views use the sharp sky render when there is one (imported skies only have the small one) */
+const skyBig = x => x?.hd || x?.img || '';
+const SKY_DEFAULT_HD = 'mods/skies/_default_hd.jpg';
 
 const M = { cat: null, filter: 'all', cmp: 'on', audio: null, color: null, variant: 'classic', acctOpen: false, slFor: 'cursor' };
 const VANILLA = '__vanilla__';
@@ -126,7 +129,7 @@ function renderPlay(animate) {
   const accHTML = acc ? `${avatar(acc)}<div class="ap-txt"><small>Playing as</small><b>${esc(accName(acc))}</b></div>${ic('chevron')}`
     : `<div class="ap-txt"><small>No account</small><b>Add one</b></div>${ic('chevron')}`;
   $('#page-play').innerHTML = `
-  <div class="play-bg" style="${sky ? `background-image:url('${sky.img}')` : ''}"></div>
+  <div class="play-bg" style="${sky ? `background-image:url('${skyBig(sky)}')` : ''}"></div>
   <div class="playpg ${stag(animate)}">
     <div class="play-top" style="--i:0">
       <div><div class="label">ROcat Purrfect</div><h2 class="play-title" style="font-family:${fontFamily(l?.font)}">${esc(l?.name || 'Roblox default')}</h2>
@@ -169,7 +172,7 @@ function renderPlay(animate) {
     $$('.mini-look', pg).forEach(x => x.classList.toggle('on', x === b));
     const nl = curLook(), s = item('skies', nl.sky);
     const bg = $('.play-bg', pg);
-    bg.classList.add('fade'); setTimeout(() => { bg.style.backgroundImage = s ? `url('${s.img}')` : ''; bg.classList.remove('fade'); }, 220);
+    bg.classList.add('fade'); setTimeout(() => { bg.style.backgroundImage = s ? `url('${skyBig(s)}')` : ''; bg.classList.remove('fade'); }, 220);
     const t = $('.play-title', pg); t.textContent = nl.name; t.style.fontFamily = fontFamily(nl.font);
     updateLaunch();
   });
@@ -197,7 +200,7 @@ function renderPlay(animate) {
     if (!r.ok) return toast(r.error, 'error');
     a.status = 'Queued'; updateLaunch();
   };
-  $('#lbClose').onclick = async () => { const a = clientAccount(); if (a) await api('close_accounts', [a.id]); };
+  $('#lbClose').onclick = async () => { const a = clientAccount(); if (a) await closeAcc(a.id); };
   updateLaunch();
   loadFriendStrip();
   loadPlaytimePill();
@@ -263,7 +266,7 @@ function openLookEditor(id) {
   const d = $('#drawer');
   d.innerHTML = `
     <button class="btn icon sm close-x" onclick="closeDrawer()">${ic('x')}</button>
-    <div class="le-head" style="${sky ? `background-image:url('${sky.img}')` : ''}">${cur ? `<img src="${cur.img}">` : ''}</div>
+    <div class="le-head" style="${sky ? `background-image:url('${skyBig(sky)}')` : ''}">${cur ? `<img src="${cur.img}">` : ''}</div>
     <input class="name-in le-name" id="leName" value="${esc(l.name)}" spellcheck="false" style="font-family:${fontFamily(l.font)}">
     <div class="le-list">
       ${row('skies', 'Sky', sky ? `<img src="${sky.img}">` : ic('cloudIc'), sky?.name || 'Roblox default')}
@@ -297,7 +300,7 @@ function renderSkies(animate) {
   const gray = l?.visuals?.graySky;
   $('#page-skies').innerHTML = `${lookBar()}
   <div class="mods-split">
-    ${compare(`<img src="mods/skies/_default.jpg">`, `<img src="${sky ? sky.img : 'mods/skies/_default.jpg'}">`, sky ? esc(sky.name) : 'Roblox default')}
+    ${compare(`<img src="${SKY_DEFAULT_HD}">`, `<img src="${sky ? skyBig(sky) : SKY_DEFAULT_HD}">`, sky ? esc(sky.name) : 'Roblox default')}
     <div>
       <div class="row" style="margin-bottom:10px">${filterBar('skies')}<div class="grow"></div><button class="btn sm primary" onclick="skyMaker()">${ic('wand')}Make a sky</button></div>
       ${gray ? `<div class="hint-card">${ic('cloudIc')}Gray sky is on in Visuals, so skies are hidden.</div>` : ''}
@@ -309,7 +312,7 @@ function renderSkies(animate) {
   bindLookBar(pg, renderSkies); bindFilters(pg, renderSkies); bindCompare(pg);
   bindGallery(pg, 'skies', 'sky', renderSkies, id => {
     const s = item('skies', id);
-    $('.cmp-layer.on', pg).innerHTML = `<img src="${s ? s.img : 'mods/skies/_default.jpg'}">`;
+    $('.cmp-layer.on', pg).innerHTML = `<img src="${s ? skyBig(s) : SKY_DEFAULT_HD}">`;
     $('.cmp-bar .label', pg).textContent = s ? s.name : 'Roblox default';
   });
 }
@@ -317,7 +320,7 @@ function renderSkies(animate) {
 /* ============================================================ CURSORS */
 function cursorScene(img) {
   const sky = item('skies', curLook()?.sky);
-  return `<div class="cur-scene" style="background-image:url('${sky ? sky.img : 'mods/skies/_default.jpg'}')">${img ? `<img class="cur-big" src="${img}">` : ''}</div>`;
+  return `<div class="cur-scene" style="background-image:url('${sky ? skyBig(sky) : SKY_DEFAULT_HD}')">${img ? `<img class="cur-big" src="${img}">` : ''}</div>`;
 }
 function splitId(id) {
   // "kitty-pink" -> ["kitty","pink"], "sl-kitty-pink" -> ["kitty","pink"]
@@ -505,3 +508,35 @@ function renderVisuals(animate) {
   $('#vFull').onchange = e => set('fullscreen', e.target.checked);
   $('#vApi').onchange = e => set('api', e.target.value);
 }
+
+
+/* ============================================================ look picker
+   Used by the Look fields on the Alt manager side: a card grid like the Looks tab. */
+ICONS.vanilla = '<rect x="4" y="4" width="16" height="16" rx="3"/><path d="m9 9 6 6M15 9l-6 6"/>';
+ICONS.globe2 = '<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/>';
+window.lookThumbStyle = v => {
+  const l = (S.st.looks || []).find(x => x.id === v);
+  const sky = l && item('skies', l.sky);
+  return sky ? `background-image:url('${sky.img}')` : '';
+};
+window.openLookPick = (sel, done) => {
+  const looks = S.st.looks || [];
+  const opts = [...sel.options].map((o, i) => ({ i, v: o.value, name: o.textContent, look: looks.find(l => l.id === o.value) }));
+  const extras = opts.filter(o => !o.look), mine = opts.filter(o => o.look && !o.look.builtin), built = opts.filter(o => o.look && o.look.builtin);
+  const tile = o => {
+    if (!o.look) return `<button class="lp-x ${o.i === sel.selectedIndex ? 'on' : ''}" data-i="${o.i}"><span class="lp-x-ic">${ic(o.v === '__account__' ? 'user' : o.v === '' && sel.id === 'dLook' ? 'globe2' : 'vanilla')}</span><b>${esc(o.name)}</b><span class="lk-check">${ic('check')}</span></button>`;
+    const sky = item('skies', o.look.sky), cur = item('cursors', o.look.cursor);
+    return `<button class="lk lp-card ${o.i === sel.selectedIndex ? 'on' : ''}" data-i="${o.i}">
+      <div class="lk-sky" style="${sky ? `background-image:url('${sky.img}')` : ''}"></div><div class="lk-shade"></div>
+      ${cur ? `<img class="lk-cur" src="${cur.img}">` : ''}
+      <div class="lk-info"><div class="lk-name" style="font-family:${fontFamily(o.look.font)}">${esc(o.look.name)}</div></div>
+      <span class="lk-check">${ic('check')}</span></button>`;
+  };
+  const sec = (t, list) => list.length ? `<div class="section-title"><span class="label">${t}</span><span class="line"></span></div><div class="lp-grid">${list.map(tile).join('')}</div>` : '';
+  modal(`<h3>Pick a look</h3>
+    <div class="lp">${extras.length ? `<div class="lp-xs">${extras.map(tile).join('')}</div>` : ''}${sec('Yours', mine)}${sec('ROcat looks', built)}
+      ${mine.length ? '' : `<p class="muted lp-hint">Make your own in the Purrfect side's <b>Looks</b> tab and it shows up here.</p>`}</div>
+    <div class="acts"><button class="btn" onclick="closeModal()">Cancel</button></div>`);
+  $('#modal .box').classList.add('lp-box');
+  $$('#modal [data-i]').forEach(b => b.onclick = () => { closeModal(); done(+b.dataset.i); });
+};

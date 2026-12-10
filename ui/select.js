@@ -11,7 +11,18 @@
   }
   function sync(sel) {
     const b = sel._ddBtn;
-    if (b) { b.querySelector('.dd-val').textContent = label(sel); b.disabled = sel.disabled; }
+    if (b) {
+      b.querySelector('.dd-val').textContent = label(sel); b.disabled = sel.disabled;
+      const th = b.querySelector('.dd-thumb');
+      if (th && window.lookThumbStyle) th.setAttribute('style', window.lookThumbStyle(sel.value));
+    }
+  }
+  // look dropdowns open a card grid (like the Looks tab) instead of a plain list
+  function pick(sel, i) {
+    const changed = sel.selectedIndex !== i;
+    sel.selectedIndex = i;
+    sync(sel);
+    if (changed) { sel.dispatchEvent(new Event('input', { bubbles: true })); sel.dispatchEvent(new Event('change', { bubbles: true })); }
   }
 
   function enhance(sel) {
@@ -21,7 +32,8 @@
     btn.className = sel.className + ' dd-btn';
     btn.setAttribute('style', sel.getAttribute('style') || '');
     if (sel.title) btn.title = sel.title;
-    btn.innerHTML = '<span class="dd-val"></span><svg class="dd-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>';
+    const isLook = sel.classList.contains('look-select');
+    btn.innerHTML = (isLook ? '<span class="dd-thumb"></span>' : '') + '<span class="dd-val"></span><svg class="dd-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>';
     sel.classList.add('dd-native');
     sel.tabIndex = -1;
     sel.setAttribute('aria-hidden', 'true');
@@ -32,9 +44,13 @@
     Object.defineProperty(sel, 'value', { configurable: true, get() { return proto.get.call(this); }, set(v) { proto.set.call(this, v); sync(this); } });
     sel.addEventListener('change', () => sync(sel));
     new MutationObserver(() => sync(sel)).observe(sel, { childList: true, subtree: true, attributes: true });
-    btn.addEventListener('click', e => { e.stopPropagation(); open && open.sel === sel ? close() : show(sel); });
+    btn.addEventListener('click', e => {
+      e.stopPropagation();
+      if (isLook && window.openLookPick) { close(true); return window.openLookPick(sel, i => pick(sel, i)); }
+      open && open.sel === sel ? close() : show(sel);
+    });
     btn.addEventListener('keydown', e => {
-      if (['ArrowDown', 'ArrowUp', 'Enter', ' '].includes(e.key) && !open) { e.preventDefault(); show(sel); }
+      if (['ArrowDown', 'ArrowUp', 'Enter', ' '].includes(e.key) && !open) { e.preventDefault(); btn.click(); }
     });
     sync(sel);
   }

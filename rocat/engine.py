@@ -49,7 +49,7 @@ DEFAULT_SETTINGS = {
     "seasonPrev": "",
     "closeToTray": True,
     "notify": True,
-    "discord": False,
+    "discord": True,
     "discordAppId": "",
     "layouts": [],
     "tourDone": False,
@@ -246,6 +246,10 @@ class Engine:
         self.store = store or Store()
         with self.store.lock:
             stats.ensure(self.store)        # first run on this version: builds stats from past sessions
+        st = self.store.settings
+        if not st.get("discordOnV1"):       # 1.0.10: Discord status became on-by-default; switch it on once
+            st["discord"], st["discordOnV1"] = True, True
+            self.store.save()
         self.multi = winsys.MultiInstance()
         self.sessions = {}
         self._badge_check = 0
