@@ -43,7 +43,8 @@ function bValueText(cat, v) {
   return `${v} game${v === 1 ? '' : 's'} with 10+ hours`;
 }
 
-/* ---------------------------------------------------------------- badge art */
+/* ---------------------------------------------------------------- badge art: one bold shape, a thick metal rim,
+   a big icon and a number plate. Higher tiers get a heavier rim, a second ring and a glow; the rarest shimmer. */
 function poly(n, r1, r2, rot = -90) {
   const pts = [];
   for (let i = 0; i < n * (r2 ? 2 : 1); i++) {
@@ -53,51 +54,47 @@ function poly(n, r1, r2, rot = -90) {
   return `M${pts.join('L')}Z`;
 }
 const BSHAPE = {
-  playtime: poly(6, 54),
-  army: 'M60 6 L106 22 V58 C106 88 86 106 60 116 C34 106 14 88 14 58 V22 Z',
-  streak: poly(16, 55, 50),
-  explorer: poly(8, 57, 43, -90),
+  playtime: poly(6, 54, 0, -90),
+  army: 'M60 5 L107 21 V57 C107 88 87 106 60 117 C33 106 13 88 13 57 V21 Z',
+  streak: poly(12, 56, 50),
+  explorer: poly(8, 58, 46),
 };
 const BICON = {
-  playtime: '<circle cx="60" cy="56" r="17"/><path d="M60 46v10l7 5"/>',
-  army: '<path d="M44 66V44l8 7h16l8-7v22c0 7-7 12-16 12s-16-5-16-12z"/><path d="M53 60h.01M67 60h.01" stroke-width="5"/><path d="M58 66h4"/>',
-  streak: '<path d="M60 76c-9 0-15-6-15-14 0-10 9-13 11-24 5 4 7 8 7 13 3-2 4-5 4-8 5 5 8 11 8 18 0 9-6 15-15 15z"/>',
-  explorer: '<circle cx="60" cy="56" r="17"/><path d="m67 49-4 11-10 4 4-11z"/>',
+  playtime: '<circle cx="60" cy="54" r="19"/><path d="M60 43v11l8 5"/>',
+  army: '<path d="M42 68V40l9 8h18l9-8v28c0 8-8 13-18 13s-18-5-18-13z"/><path d="M52 60h.01M68 60h.01" stroke-width="6"/>',
+  streak: '<path d="M60 77c-10 0-17-7-17-16 0-11 10-15 12-27 6 5 8 9 8 15 3-2 5-6 5-9 6 6 9 12 9 21 0 9-7 16-17 16z"/>',
+  explorer: '<circle cx="60" cy="54" r="19"/><path d="m68 46-5 13-11 4 5-13z"/>',
 };
 function badgeSVG(d, locked = false) {
   const id = 'bg' + (++BG.uid), m = bMat(d), f = d.tier / Math.max(1, d.tiers - 1);
-  const label = locked && bCat(d.cat)?.secret && !BG.st.values[d.cat] ? '???' : bLabel(d);
-  const fs = label.length > 6 ? 11 : label.length > 4 ? 13 : 15;
-  const stars = f >= .34 ? `<g class="b-stars" fill="${m.r}">${[[22, 22], [98, 22]].map(([x, y]) => `<path d="${starPath(x, y, f >= .6 ? 7 : 5)}"/>`).join('')}${f >= .8 ? `<path d="${starPath(60, 3, 7)}"/>` : ''}</g>` : '';
-  const wings = f >= .55 ? `<g class="b-wings" fill="none" stroke="${m.r}" stroke-width="3" stroke-linecap="round" opacity=".9">
-      ${[0, 1, 2].map(i => `<path d="M${14 - i * 5} ${74 - i * 13} q-10 -6 -8 -16"/><path d="M${106 + i * 5} ${74 - i * 13} q10 -6 8 -16"/>`).join('')}</g>` : '';
-  return `<svg class="badge-svg ${m.fx ? 'fx-' + m.fx : ''} ${locked ? 'locked' : ''}" viewBox="-14 -6 148 132" xmlns="http://www.w3.org/2000/svg">
+  const secret = locked && bCat(d.cat)?.secret;
+  const label = secret ? '?' : bLabel(d);
+  const fs = label.length > 6 ? 12 : label.length > 4 ? 14 : 17;
+  const pw = label.length * fs * .64 + 22;
+  const rim = f >= .66 ? .80 : f >= .33 ? .84 : .87;     // heavier rim the higher you go
+  const shape = BSHAPE[d.cat];
+  const inner = `translate(60 60) scale(${rim}) translate(-60 -60)`;
+  return `<svg class="badge-svg ${m.fx && !locked ? 'fx-' + m.fx : ''} ${locked ? 'locked' : ''}" style="--glow-c:${m.a}" viewBox="0 0 120 124" xmlns="http://www.w3.org/2000/svg">
     <defs>
-      <linearGradient id="${id}a" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${m.a}"/><stop offset="1" stop-color="${m.b}"/></linearGradient>
-      <linearGradient id="${id}r" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${m.r}"/><stop offset=".5" stop-color="${m.a}"/><stop offset="1" stop-color="${m.b}"/></linearGradient>
-      <radialGradient id="${id}s" cx=".3" cy=".2" r=".8"><stop offset="0" stop-color="#fff" stop-opacity=".55"/><stop offset=".5" stop-color="#fff" stop-opacity="0"/></radialGradient>
-      <clipPath id="${id}c"><path d="${BSHAPE[d.cat]}"/></clipPath>
+      <linearGradient id="${id}r" x1="0" y1="0" x2=".3" y2="1"><stop offset="0" stop-color="${m.r}"/><stop offset=".45" stop-color="${m.a}"/><stop offset="1" stop-color="${m.b}"/></linearGradient>
+      <linearGradient id="${id}f" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${m.b}"/><stop offset=".55" stop-color="${m.a}"/><stop offset="1" stop-color="${m.b}"/></linearGradient>
+      <linearGradient id="${id}h" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".45"/><stop offset=".5" stop-color="#fff" stop-opacity="0"/></linearGradient>
+      <clipPath id="${id}c"><path d="${shape}" transform="${inner}"/></clipPath>
     </defs>
-    ${wings}
-    <path d="${BSHAPE[d.cat]}" fill="url(#${id}r)"/>
+    ${f >= .66 && !locked ? `<path d="${shape}" fill="none" stroke="${m.r}" stroke-width="2" opacity=".55" transform="translate(60 60) scale(1.07) translate(-60 -60)"/>` : ''}
+    <path d="${shape}" fill="url(#${id}r)"/>
+    <path d="${shape}" fill="rgba(0,0,0,.18)" transform="translate(60 61.5) scale(${rim + .02}) translate(-60 -60)"/>
+    <path d="${shape}" fill="url(#${id}f)" transform="${inner}"/>
     <g clip-path="url(#${id}c)">
-      <path d="${BSHAPE[d.cat]}" fill="url(#${id}a)" transform="translate(60 60) scale(.88) translate(-60 -60)"/>
-      ${m.fx === 'cosmic' ? [[34, 40], [82, 34], [74, 84], [42, 80], [92, 64], [28, 62]].map(([x, y], i) => `<circle class="b-twinkle" style="--d:${i * .4}s" cx="${x}" cy="${y}" r="${1 + i % 2}" fill="#fff"/>`).join('') : ''}
-      <path d="${BSHAPE[d.cat]}" fill="url(#${id}s)"/>
-      <rect class="b-sweep" x="-60" y="-10" width="26" height="150" fill="#fff" opacity=".35" transform="rotate(20)"/>
+      ${m.fx === 'cosmic' && !locked ? [[36, 34], [84, 30], [80, 84], [38, 82], [94, 58], [26, 58], [60, 26]].map(([x, y], i) => `<circle class="b-twinkle" style="--d:${i * .35}s" cx="${x}" cy="${y}" r="${1 + i % 2}" fill="#fff"/>`).join('') : ''}
+      <rect x="0" y="0" width="120" height="62" fill="url(#${id}h)"/>
+      <rect class="b-sweep" x="-70" y="-20" width="22" height="170" fill="#fff" opacity=".3" transform="rotate(22)"/>
     </g>
-    <circle cx="60" cy="56" r="26" fill="rgba(0,0,0,.22)" stroke="rgba(255,255,255,.45)" stroke-width="2"/>
-    <g fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">${BICON[d.cat]}</g>
-    ${stars}
-    <rect x="${60 - (label.length * fs * .34 + 10)}" y="88" width="${label.length * fs * .68 + 20}" height="22" rx="11" fill="${m.b}" stroke="${m.r}" stroke-width="2"/>
-    <text x="60" y="${99.5 + fs * .35}" text-anchor="middle" font-family="Inter,Segoe UI,sans-serif" font-weight="800" font-size="${fs}" fill="${bLight(m.b) ? '#1b2235' : '#fff'}">${esc(label)}</text>
-    ${locked ? '<g class="b-lock"><circle cx="96" cy="20" r="13" fill="#0b1020" stroke="rgba(255,255,255,.35)" stroke-width="2"/><rect x="90" y="19" width="12" height="9" rx="2" fill="#cfd6e6"/><path d="M92.5 19v-3a3.5 3.5 0 0 1 7 0v3" stroke="#cfd6e6" stroke-width="2.2" fill="none"/></g>' : ''}
+    <g fill="none" stroke="rgba(0,0,0,.28)" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" transform="translate(0 2)">${BICON[d.cat]}</g>
+    <g fill="none" stroke="#fff" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round">${BICON[d.cat]}</g>
+    <rect x="${60 - pw / 2}" y="92" width="${pw}" height="25" rx="8" fill="${m.b}" stroke="${m.r}" stroke-width="2.5"/>
+    <text x="60" y="${104.5 + fs * .36}" text-anchor="middle" font-family="Inter,Segoe UI,sans-serif" font-weight="900" font-size="${fs}" letter-spacing="-.3" fill="${bLight(m.b) ? '#1b2235' : '#fff'}">${esc(label)}</text>
   </svg>`;
-}
-function starPath(x, y, r) {
-  const pts = [];
-  for (let i = 0; i < 8; i++) { const rr = i % 2 ? r * .4 : r, a = (-90 + i * 45) * Math.PI / 180; pts.push(`${(x + rr * Math.cos(a)).toFixed(1)},${(y + rr * Math.sin(a)).toFixed(1)}`); }
-  return `M${pts.join('L')}Z`;
 }
 
 /* ---------------------------------------------------------------- data */
@@ -107,6 +104,11 @@ async function loadBadges() {
   return BG.st;
 }
 const unlockedIds = () => Object.keys(BG.st?.unlocked || {});
+function bestOf(cat) {
+  const got = BG.st.defs.filter(d => d.cat === cat && BG.st.unlocked[d.id]);
+  return got[got.length - 1];
+}
+const bestIds = () => BG.st.cats.map(c => bestOf(c.id)).filter(Boolean).map(d => d.id);
 function nextTier(cat) {
   return BG.st.defs.find(d => d.cat === cat && !BG.st.unlocked[d.id]);
 }
@@ -146,9 +148,16 @@ function canCelebrate() {
 }
 function tryCelebrate() {
   if (!BG.queue.length || !canCelebrate()) return;
-  const batch = BG.queue.splice(0);
-  if (batch.length > 3) celebrateMany(batch);
-  else celebrateOne(batch, 0);
+  const all = BG.queue.splice(0);
+  // only the highest new tier of each category gets a popup; the tiers it skipped are marked as seen too
+  const top = {};
+  all.forEach(id => { const d = bDef(id); if (d && (!top[d.cat] || d.tier > top[d.cat].tier)) top[d.cat] = d; });
+  const batch = Object.values(top).sort((a, b) => a.tier / a.tiers - b.tier / b.tiers).map(d => d.id);
+  const skipped = all.filter(id => !batch.includes(id));
+  if (skipped.length) api('badges_seen', skipped);
+  BG.skipped = {};
+  all.forEach(id => { const d = bDef(id); if (d) BG.skipped[d.cat] = (BG.skipped[d.cat] || 0) + 1; });
+  if (batch.length) celebrateOne(batch, 0);
 }
 async function fetchPending() {
   await loadBadges();
@@ -208,6 +217,7 @@ function celebrateOne(batch, i, replay) {
       <div class="bp-badge">${badgeSVG(d)}</div>
       <h2 class="bp-name">${esc(d.name)}</h2>
       <div class="bp-cat"><span>${esc(cat.title)}</span> · Tier ${d.tier + 1} of ${d.tiers} · <b style="color:${m.a}">${m.n}</b></div>
+      ${!replay && (BG.skipped?.[d.cat] || 0) > 1 ? `<div class="bp-jump">${ic('rocket')}+${BG.skipped[d.cat]} tiers at once</div>` : ''}
       <p class="bp-desc">${BCAT_DESC[d.cat](d.need)}</p>
       ${nx ? `<div class="bp-next"><div class="bp-next-t"><span>Next: <b>${esc(nx.name)}</b> at ${bLabel(nx)}</span><span>${prog}%</span></div><div class="bp-next-bar"><i style="--w:${prog}%"></i></div></div>`
           : `<div class="bp-next done">${ic('trophy')}Highest tier reached. Legendary.</div>`}
@@ -223,41 +233,28 @@ function celebrateOne(batch, i, replay) {
   $('#bpShow').onclick = () => { addToShowcase(d.id); $('#bpShow').disabled = true; $('#bpShow').innerHTML = `${ic('check')}On your Home`; };
   el.onclick = e => { if (e.target === el || e.target.classList.contains('bp-rays')) $('#bpOk').click(); };
 }
-function celebrateMany(batch) {
-  const defs = batch.map(bDef).filter(Boolean);
-  const best = {};
-  defs.forEach(d => { if (!best[d.cat] || d.tier > best[d.cat].tier) best[d.cat] = d; });
-  const top = Object.values(best).sort((a, b) => b.tier / b.tiers - a.tier / a.tiers)[0];
-  const m = bMat(top);
-  const el = popShell(`<div class="bp-card many">
-      <div class="bp-kicker">Look at you go!</div>
-      <h2 class="bp-name">${defs.length} badges unlocked</h2>
-      <p class="bp-desc">Earned from everything you've played so far ✧</p>
-      <div class="bp-grid">${defs.map((d, k) => `<div class="bp-g ${best[d.cat] === d ? 'best' : ''}" style="--i:${k}" title="${esc(d.name)}">${badgeSVG(d)}<small>${esc(d.name)}</small></div>`).join('')}</div>
-      <div class="bp-acts"><button class="btn" id="bpPick">${ic('star')}Pick showcase</button><button class="btn primary" id="bpOk">Awesome!</button></div>
-    </div>`, m);
-  burst(el, m, 70);
-  setTimeout(() => badgeSound(true), 220);
-  $('#bpOk').onclick = () => closePop(batch);
-  $('#bpPick').onclick = () => { closePop(batch); setTimeout(showcasePicker, 420); };
+/* ---------------------------------------------------------------- showcase (always shows your best tier of each picked category) */
+function showcaseCats() {
+  const cats = [];
+  for (const id of S.st.settings.badgeShowcase || []) { const c = id.split('-')[0]; if (!cats.includes(c) && bestOf(c)) cats.push(c); }
+  return cats.slice(0, 3);
 }
-
-/* ---------------------------------------------------------------- showcase */
 function addToShowcase(id) {
-  let sc = (S.st.settings.badgeShowcase || []).filter(x => x !== id);
-  if (sc.length >= 3) sc = sc.slice(1);
-  sc.push(id);
-  saveShowcase(sc);
+  const c = id.split('-')[0];
+  let cats = showcaseCats().filter(x => x !== c);
+  if (cats.length >= 3) cats = cats.slice(1);
+  cats.push(c);
+  saveShowcase(cats.map(x => bestOf(x).id));
 }
-function saveShowcase(sc) {
-  S.st.settings.badgeShowcase = sc;
-  api('save_settings', { badgeShowcase: sc });
+function saveShowcase(ids) {
+  S.st.settings.badgeShowcase = ids;
+  api('save_settings', { badgeShowcase: ids });
   refreshBadgeViews();
 }
 function showcaseHTML(cls = '') {
-  const sc = (S.st.settings.badgeShowcase || []).filter(id => BG.st?.unlocked[id]);
+  const cats = showcaseCats();
   const slots = [0, 1, 2].map(i => {
-    const d = bDef(sc[i]);
+    const d = cats[i] && bestOf(cats[i]);
     return d ? `<button class="bs-slot has" style="--i:${i};--ma:${bMat(d).a};--mb:${bMat(d).b}" data-id="${d.id}" title="${esc(d.name)} · ${esc(bCat(d.cat).title)}">${badgeSVG(d)}<span class="bs-name">${esc(d.name)}</span></button>`
       : `<button class="bs-slot empty" style="--i:${i}" title="${unlockedIds().length ? 'Pick a badge to show' : 'Play to unlock badges'}">${ic('plus')}</button>`;
   }).join('');
@@ -266,28 +263,27 @@ function showcaseHTML(cls = '') {
 function wireShowcase(root) {
   $$('.bs-slot', root).forEach(b => b.onclick = e => {
     e.stopPropagation();
-    if (b.classList.contains('has') && !e.shiftKey) celebrateOne([b.dataset.id], 0, true);
+    if (b.classList.contains('has')) celebrateOne([b.dataset.id], 0, true);
     else showcasePicker();
   });
 }
 function showcasePicker() {
-  const got = BG.st.defs.filter(d => BG.st.unlocked[d.id]).sort((a, b) => b.tier / b.tiers - a.tier / a.tiers);
-  let sel = (S.st.settings.badgeShowcase || []).filter(id => BG.st.unlocked[id]);
-  modal(`<div class="sp"><h3>Your showcase</h3><p>Pick up to 3 badges to show on Home. They show in the order you pick them.</p>
-    ${got.length ? `<div class="sp-grid">${got.map(d => `<button class="sp-b" data-id="${d.id}" title="${esc(d.name)}">${badgeSVG(d)}<small>${esc(d.name)}</small><span class="sp-n"></span></button>`).join('')}</div>`
-      : `<div class="empty" style="padding:24px"><b>No badges yet</b><p class="muted">Play a little and your first one unlocks after an hour ♡</p></div>`}
-    <div class="acts"><button class="btn" id="spClear">Clear</button><button class="btn" id="spCancel">Cancel</button><button class="btn primary" id="spSave">Save</button></div></div>`);
+  const got = bestIds().map(bDef);
+  let sel = showcaseCats();
+  modal(`<div class="sp"><h3>Your showcase</h3><p>Pick up to 3 to show on Home. Each one shows your best tier and upgrades by itself when you unlock a higher one.</p>
+    ${got.length ? `<div class="sp-grid">${got.map(d => `<button class="sp-b" data-cat="${d.cat}" title="${esc(d.name)}">${badgeSVG(d)}<b>${esc(d.name)}</b><small>${esc(bCat(d.cat).title)}</small><span class="sp-n"></span></button>`).join('')}</div>`
+      : `<div class="empty" style="padding:24px"><b>No badges yet</b><p class="muted">Play for an hour and your first one unlocks ♡</p></div>`}
+    <div class="acts"><button class="btn" id="spCancel">Cancel</button><button class="btn primary" id="spSave">Save</button></div></div>`);
   $('#modal .box').classList.add('sp-box');
-  const paint = () => $$('.sp-b').forEach(b => { const k = sel.indexOf(b.dataset.id); b.classList.toggle('on', k >= 0); $('.sp-n', b).textContent = k >= 0 ? k + 1 : ''; });
+  const paint = () => $$('.sp-b').forEach(b => { const k = sel.indexOf(b.dataset.cat); b.classList.toggle('on', k >= 0); $('.sp-n', b).textContent = k >= 0 ? k + 1 : ''; });
   $$('.sp-b').forEach(b => b.onclick = () => {
-    const id = b.dataset.id, k = sel.indexOf(id);
-    if (k >= 0) sel.splice(k, 1); else { if (sel.length >= 3) sel.shift(); sel.push(id); }
+    const c = b.dataset.cat, k = sel.indexOf(c);
+    if (k >= 0) sel.splice(k, 1); else { if (sel.length >= 3) sel.shift(); sel.push(c); }
     paint();
   });
   paint();
-  $('#spClear').onclick = () => { sel = []; paint(); };
   $('#spCancel').onclick = closeModal;
-  $('#spSave').onclick = () => { saveShowcase(sel); closeModal(); toast('Showcase saved ✧', 'ok'); };
+  $('#spSave').onclick = () => { saveShowcase(sel.map(c => bestOf(c).id)); closeModal(); toast('Showcase saved ✧', 'ok'); };
 }
 function homeShowcase() {
   const hero = $('#page-home .hero');
@@ -298,55 +294,50 @@ function homeShowcase() {
   wireShowcase(hero);
 }
 
-/* ---------------------------------------------------------------- Badges page */
+/* ---------------------------------------------------------------- Badges page: one trophy per category */
 async function renderBadges(animate) {
   const pg = $('#page-badges');
   if (!BG.st) { pg.innerHTML = `<div class="card empty"><span class="spin"></span></div>`; await loadBadges(); }
   const st = BG.st; if (!st) return;
   const total = st.defs.length, got = unlockedIds().length;
-  const pctDone = Math.round(got / total * 100);
-  const cats = st.cats.map((c, ci) => {
+  const cards = st.cats.map((c, ci) => {
     const defs = st.defs.filter(d => d.cat === c.id);
-    const have = defs.filter(d => st.unlocked[d.id]).length;
-    const v = st.values[c.id], nx = nextTier(c.id), prev = [...defs].reverse().find(d => st.unlocked[d.id]);
-    const from = prev ? prev.need : 0;
+    const best = bestOf(c.id), nx = nextTier(c.id), v = st.values[c.id];
+    const shown = best || defs[0];
+    const m = bMat(shown);
+    const hidden = c.secret && !best;
+    const from = best ? best.need : 0;
     const prog = nx ? Math.max(0, Math.min(100, (v - from) / (nx.need - from) * 100)) : 100;
-    const hidden = c.secret && !have;
-    const body = hidden
-      ? `<div class="bc-secret">${badgeSVG(defs[0], true)}<div><b>Secret badge</b><p class="muted">Nobody knows how to unlock this one... keep exploring different games and it might find you ✧</p></div></div>`
-      : `<div class="bc-grid">${defs.map((d, k) => {
-          const on = !!st.unlocked[d.id];
-          return `<button class="bc-b ${on ? 'on' : ''}" style="--i:${k}" data-id="${d.id}" title="${on ? `Unlocked ${new Date(st.unlocked[d.id] * 1000).toLocaleDateString()}` : esc(BCAT_DESC[d.cat](d.need))}">
-            ${badgeSVG(d, !on)}<b>${on || !c.secret ? esc(d.name) : '???'}</b></button>`;
-        }).join('')}</div>`;
-    return `<div class="card pad bc" style="--i:${ci + 1}">
-      <div class="bc-head"><div><b>${c.secret && !have ? '???' : esc(c.title)}</b><small class="muted">${hidden ? 'Secret' : esc(c.desc)}</small></div>
-        <span class="chip">${have} / ${defs.length}</span></div>
-      ${hidden ? '' : `<div class="bc-prog"><div class="bc-prog-t"><span>${esc(bValueText(c.id, v))}</span><span>${nx ? `next: <b>${esc(nx.name)}</b> at ${bLabel(nx)}` : 'all tiers unlocked ✧'}</span></div><div class="bp-next-bar"><i style="--w:${prog}%"></i></div></div>`}
-      ${body}</div>`;
+    const pips = defs.map(d => `<i class="${st.unlocked[d.id] ? 'on' : ''} ${best && d.id === best.id ? 'cur' : ''}" title="${hidden ? '???' : `${esc(d.name)} · ${bLabel(d)}`}"></i>`).join('');
+    return `<div class="card tc ${best ? 'has' : 'none'} ${hidden ? 'secret' : ''}" style="--i:${ci + 1};--ma:${m.a};--mb:${m.b};--mr:${m.r}">
+      <div class="tc-top"><span class="tc-cat">${hidden ? 'Secret' : esc(c.title)}</span>
+        <span class="tc-tier">${best ? `Tier <b>${best.tier + 1}</b> / ${defs.length}` : 'Locked'}</span></div>
+      <button class="tc-badge" data-id="${shown.id}" ${best ? '' : 'disabled'}>${badgeSVG(shown, !best)}</button>
+      <div class="tc-name">${hidden ? '???' : best ? esc(best.name) : 'Not unlocked yet'}</div>
+      <div class="tc-sub">${hidden ? 'Keep exploring different games…' : best ? `${m.n} · ${esc(BCAT_DESC[c.id](best.need))}` : esc(c.desc)}</div>
+      <div class="tc-pips">${pips}</div>
+      ${nx ? `<div class="tc-next">
+          ${hidden ? '' : `<div class="tc-ghost" title="${esc(nx.name)}">${badgeSVG(nx, true)}</div>`}
+          <div class="grow"><div class="tc-next-t"><span>${hidden ? 'Next' : `Next: <b>${esc(nx.name)}</b>`}</span><span>${hidden ? '' : esc(bLabel(nx))}</span></div>
+            <div class="bp-next-bar"><i style="--w:${prog}%"></i></div>
+            <small>${hidden ? '' : esc(bValueText(c.id, v)) + ' · '}${Math.floor(prog)}% there</small></div></div>`
+        : `<div class="tc-max">${ic('trophy')}Maxed out. Nothing left to unlock.</div>`}
+    </div>`;
   }).join('');
   pg.innerHTML = `<div class="${stag(animate)}">
     <div class="card bh" style="--i:0">
-      <div class="bh-ring" style="--p:${pctDone}"><div><b>${got}</b><small>of ${total}</small></div></div>
-      <div class="bh-txt"><h2>Badges</h2><p class="muted">Unlock them by playing. Higher tiers get rarer materials, from copper all the way to cosmic.</p>
+      <div class="bh-txt"><span class="tc-cat">Trophy room</span><h2>${got} <small>/ ${total} badges</small></h2>
+        <div class="bh-total"><i style="--w:${got / total * 100}%"></i></div>
         <div class="bh-opts"><button class="btn sm" id="bhPick">${ic('star')}Edit showcase</button>
-        <span class="bh-sound">${switchHTML("bhSound", S.st.settings.badgeSound !== false)}<span>Unlock sound</span></span></div></div>
-      ${showcaseHTML('in-page')}
+        <span class="bh-sound">${switchHTML('bhSound', S.st.settings.badgeSound !== false)}<span>Unlock sound</span></span></div></div>
+      <div class="bh-show"><small>On your Home</small>${showcaseHTML('in-page')}</div>
     </div>
-    ${cats}
+    <div class="tc-grid">${cards}</div>
   </div>`;
   wireShowcase(pg);
   $('#bhPick').onclick = showcasePicker;
   const sw = $('#bhSound'); if (sw) sw.onchange = e => { S.st.settings.badgeSound = e.target.checked; api('save_settings', { badgeSound: e.target.checked }); if (e.target.checked) badgeSound(false); };
-  $$('.bc-b', pg).forEach(b => b.onclick = () => {
-    const d = bDef(b.dataset.id);
-    if (st.unlocked[d.id]) return celebrateOne([d.id], 0, true);
-    const c = bCat(d.cat), v = st.values[d.cat];
-    modal(`<div class="bl"><div class="bl-badge">${badgeSVG(d, true)}</div><h3>${c.secret ? '???' : esc(d.name)}</h3>
-      <p>${esc(BCAT_DESC[d.cat](d.need))}</p><div class="bp-next-bar"><i style="--w:${Math.min(100, v / d.need * 100)}%"></i></div>
-      <small class="muted">${esc(bValueText(d.cat, v))} · ${Math.min(100, Math.floor(v / d.need * 100))}% there</small>
-      <div class="acts"><button class="btn primary" onclick="closeModal()">OK</button></div></div>`);
-  });
+  $$('.tc-badge:not([disabled])', pg).forEach(b => b.onclick = () => celebrateOne([b.dataset.id], 0, true));
 }
 
 function refreshBadgeViews() {
