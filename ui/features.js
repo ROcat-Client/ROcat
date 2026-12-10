@@ -370,12 +370,12 @@ function settingsExtraHTML() {
     ${purr ? `<div class="section-title" style="--i:6"><span class="label">Purrfect</span><span class="line"></span></div>
     <div class="card setting-list" style="--i:6">
       ${optRow('Seasonal looks', 'Spooky in October, Springtime around Easter, Cozy Christmas in December', switchHTML('xSeason', !!st.autoSeasons))}
-      ${optRow(`${ic('chat')} Discord status`, 'Shows "ROcat - playing [game]" on your Discord profile', switchHTML('xDiscord', !!st.discord))}
-      <div class="opt discord-id ${st.discord ? '' : 'hide'}"><div class="t"><b>Discord Application ID</b><small>Make a free app named <b>ROcat</b> at discord.com/developers/applications and paste its ID</small></div>
-        <div class="ctl"><input class="input" id="xDiscordId" style="height:32px" placeholder="123456789012345678" value="${esc(st.discordAppId || '')}"><button class="btn sm" id="xDiscordTest">Test</button></div></div>
     </div>` : ''}
     <div class="section-title" style="--i:6"><span class="label">App</span><span class="line"></span></div>
     <div class="card setting-list" style="--i:6">
+      ${optRow(`${ic('chat')} Discord status`, 'Shows "ROcat - playing [game]" on your Discord profile while any account is in a game', switchHTML('xDiscord', !!st.discord))}
+      <div class="opt discord-id ${st.discord ? '' : 'hide'}"><div class="t"><b>Discord app ID</b><small>Optional. Leave empty to use the official ROcat app. Press Test, then look at your Discord profile</small></div>
+        <div class="ctl"><input class="input" id="xDiscordId" style="height:32px" placeholder="ROcat (default)" value="${esc(st.discordAppId || '')}"><button class="btn sm" id="xDiscordTest">Test</button></div></div>
       ${optRow(`${ic('refresh')} Auto-rejoin on disconnect`, 'Relaunches any account that disconnects or crashes. Never when you close it yourself', switchHTML('xRejoin', !!st.autoRejoin))}
       ${optRow(`${ic('bell')} Notifications`, 'Crashes, disconnects and rejoins', switchHTML('xNotify', st.notify !== false))}
       ${optRow('Keep running in the tray', 'Closing the window keeps schedules, rejoin and notifications going', switchHTML('xTray', st.closeToTray !== false))}

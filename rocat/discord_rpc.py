@@ -1,8 +1,7 @@
 """Discord status ("ROcat - playing Adopt Me!") over Discord's local IPC pipe.
 
-Discord shows the *application name* as the headline, so make a free app named
-"ROcat" at discord.com/developers/applications and paste its Application ID in
-Settings. Nothing is sent anywhere except to the Discord app on this PC.
+Discord shows the *application name* as the headline. ROcat uses its own
+official Discord app unless a custom Application ID is set in Settings. Nothing is sent anywhere except to the Discord app on this PC.
 """
 import json
 import os
@@ -70,7 +69,7 @@ class DiscordRPC:
         self._pipe = None
 
     def _activity(self, game, look, start):
-        act = {"details": f"ROcat - playing {game}"[:128], "assets": {"large_image": "rocat", "large_text": "ROcat"}}
+        act = {"details": f"ROcat - playing {game}"[:128], "assets": {"large_image": "https://raw.githubusercontent.com/ROcat-Client/ROcat/main/assets/ROcat-512.png", "large_text": "ROcat"}}
         if look:
             act["state"] = f"Look: {look}"[:128]
         if start:

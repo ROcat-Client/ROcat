@@ -19,6 +19,7 @@ from .roblox import RobloxError
 
 VERSION = "1.0.0"
 UPDATE_REPO = "ROcat-Client/ROcat"   # official releases only, not changeable in the app
+DISCORD_APP_ID = "1580618454438907926"   # the official ROcat app, used when no custom ID is set
 DISCORD_CODE = "k4GQG5kcjP"
 DISCORD_INVITE = f"https://discord.gg/{DISCORD_CODE}"
 
@@ -61,11 +62,13 @@ class Api:
         self._gallery = []
         self._update = None
         self._discord = DiscordRPC()
+        self._dc_mx, self._dc_last, self._dc_names, self._dc_aid = threading.Lock(), None, {}, None
         st = self._store.settings
-        self._discord.configure(st.get("discord"), st.get("discordAppId"))
+        self._discord.configure(st.get("discord"), (st.get("discordAppId") or DISCORD_APP_ID))
         engine.session_listeners.append(self._on_session)
         self._cloud = Cloud(self._store, on_change=lambda: self._push("cloud"))
         threading.Thread(target=self._cloud_loop, daemon=True).start()
+        threading.Thread(target=self._discord_loop, daemon=True).start()
 
     def _cloud_loop(self):
         time.sleep(20)
@@ -481,7 +484,9 @@ class Api:
         patch = sanitize.settings(patch)          # unknown keys / wrong types are dropped
         st.update(patch)
         if "discord" in patch or "discordAppId" in patch:
-            self._discord.configure(st.get("discord"), st.get("discordAppId"))
+            self._discord.configure(st.get("discord"), (st.get("discordAppId") or DISCORD_APP_ID))
+            self._dc_last = None
+            threading.Thread(target=self._discord_refresh, daemon=True).start()
         if "multiInstance" in patch:
             (self._engine.multi.enable if patch["multiInstance"] else self._engine.multi.disable)()
         self._store.save()
@@ -874,28 +879,64 @@ class Api:
 
     # ---------------------------------------------------------- discord status
     def _on_session(self, acc, sess, status):
-        """Discord status follows the account you're playing on Purrfect."""
-        if status == "In game" and sess and sess.source == "Purrfect" and self._discord.enabled:
+        """Discord status follows whichever account is in a game, from either side."""
+        if status == "In game" and sess:
+            self._dc_aid = acc["id"]          # the account that joined most recently wins
+        self._discord_refresh()
+
+    def _discord_refresh(self):
+        """Point Discord at an account that is in game right now, or clear it."""
+        with self._dc_mx:
+            if not self._discord.enabled:
+                self._dc_last = None
+                return
+            live = {a: s for a, s in list(self._engine.sessions.items()) if s.in_game}
+            aid = getattr(self, "_dc_aid", None)
+            if aid not in live:
+                aid = max(live, key=lambda a: live[a].started) if live else None
+                self._dc_aid = aid
+            if not aid:
+                if self._dc_last is not None:
+                    self._dc_last = None
+                    self._discord.clear()
+                return
+            sess = live[aid]
             game = sess.game_name
             if not game and sess.place:
-                try:
-                    game = roblox.place_name(sess.place) or ""
-                except Exception:
-                    game = ""
+                game = self._dc_names.get(sess.place)
+                if game is None:
+                    try:
+                        game = roblox.place_name(sess.place) or ""
+                    except Exception:
+                        game = ""
+                    self._dc_names[sess.place] = game
             look = self._engine.mods.look(sess.spec.get("look"))
-            self._dc_aid = acc["id"]
-            self._discord.set(game or "Roblox", look["name"] if look else None, sess.started)
-        elif status in ("Offline", "Closed", "Crashed", "Disconnected", "Failed") and acc["id"] == getattr(self, "_dc_aid", None):
-            self._dc_aid = None
-            self._discord.clear()
+            key = (aid, game or "Roblox", look["name"] if look else None, int(sess.started))
+            if key != self._dc_last:
+                self._dc_last = key
+                self._discord.set(key[1], key[2], sess.started)
+
+    def _discord_loop(self):
+        while True:
+            time.sleep(15)
+            try:
+                self._discord_refresh()
+            except Exception:
+                pass
 
     def discord_test(self):
-        self._discord.configure(True, self._store.settings.get("discordAppId"))
+        self._discord.configure(True, (self._store.settings.get("discordAppId") or DISCORD_APP_ID))
         if not self._discord.enabled:
-            return _err("Paste your Discord Application ID first")
+            return _err("Turn on Discord status first")
         self._discord.set("ROcat", "Testing", time.time())
-        threading.Timer(15, lambda: (self._discord.clear(), self._discord.configure(self._store.settings.get("discord"), self._store.settings.get("discordAppId")))).start()
+        threading.Timer(15, self._discord_test_done).start()
         return _ok()
+
+    def _discord_test_done(self):
+        self._discord.clear()
+        self._discord.configure(self._store.settings.get("discord"), (self._store.settings.get("discordAppId") or DISCORD_APP_ID))
+        self._dc_last = None
+        self._discord_refresh()
 
     # ---------------------------------------------------------- app lock
     def lock_status(self):
