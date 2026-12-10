@@ -61,7 +61,8 @@ function tileMenu(btn) {
     + `<hr><button data-save="1">${ic('plus')}<b>Save current layout</b></button>`;
   document.body.append(m);
   const r = btn.getBoundingClientRect();
-  m.style.left = Math.min(r.left, innerWidth - 250) + 'px'; m.style.top = (r.bottom + 6) + 'px';
+  const z = window.UIZ || 1;   // the menu is scaled like the rest of the app
+  m.style.left = Math.min(r.left, innerWidth - 250 * z) / z + 'px'; m.style.top = (r.bottom + 6) / z + 'px';
   requestAnimationFrame(() => m.classList.add('open'));
   m.onclick = async e => {
     const del = e.target.closest('[data-del]');

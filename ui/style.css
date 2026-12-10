@@ -66,7 +66,7 @@ body[data-theme="blossom"] .bg-orbs span { opacity: .7; }
 @keyframes drift1 { to { transform: translate(140px, 90px) scale(1.15); } }
 @keyframes drift2 { to { transform: translate(-160px, -70px) scale(.9); } }
 
-#app { position: relative; z-index: 1; display: flex; height: 100vh; }
+#app { position: relative; z-index: 1; display: flex; height: calc(100vh / var(--z, 1)); zoom: var(--z, 1); }
 
 /* ============================================================ sidebar */
 .sidebar {
@@ -318,7 +318,7 @@ textarea.input { height: auto; padding: 10px 12px; resize: vertical; font: 12px/
 .acc .foot .when { font-size: 11px; color: var(--faint); margin-right: auto; }
 
 /* ============================================================ split layouts (presets / optimize) */
-.split { display: grid; grid-template-columns: 250px 1fr; gap: 16px; align-items: start; }
+.split { display: grid; grid-template-columns: 250px minmax(0, 1fr); gap: 16px; align-items: start; }
 .slots { display: grid; gap: 8px; position: sticky; top: 0; }
 .slot { padding: 12px 14px; border-radius: 12px; background: var(--panel); border: 1px solid var(--line); cursor: pointer; transition: transform .25s var(--ease), border-color .25s, background .25s; position: relative; overflow: hidden; }
 .slot:hover { transform: translateX(3px); border-color: var(--line2); }
@@ -1417,4 +1417,50 @@ body.noanim .badge-svg * , body.noanim .badge-svg { animation: none !important; 
   .nav-indicator { height: 34px; }
   .brand { padding-bottom: 14px; }
   .cm-pill { margin-top: 6px; }
+}
+
+/* pinned badges in the title bar */
+.tb-badges { margin-left: auto; display: flex; align-items: center; gap: 2px; height: 40px; padding: 0 10px 0 6px; border-radius: 12px; transition: background .2s; }
+@media (min-width: 761px) { body:not(.mini) .tb-badges:not(.on-home) + .tb-tools { margin-left: 4px; } }
+.tb-badges:hover { background: var(--panel2); }
+.tbb { position: relative; width: 34px; height: 34px; display: grid; place-items: center; transition: transform .3s var(--ease); }
+.tbb .badge-svg { width: 36px; height: 33px; filter: drop-shadow(0 2px 6px rgba(0,0,0,.35)) drop-shadow(0 0 8px color-mix(in srgb, var(--ma) 40%, transparent)); }
+.tb-badges:hover .tbb { transform: translateY(-2px); }
+.tb-badges:hover .tbb:nth-child(2) { transition-delay: .04s; }
+.tb-badges:hover .tbb:nth-child(3) { transition-delay: .08s; }
+body.mini .tb-badges, .tb-badges.on-home { display: none; }
+@media (max-width: 760px) { .tb-badges { display: none; } }
+
+/* narrow windows: preset list gets slimmer, editor never pushes off-screen */
+@media (max-width: 1120px) { .split { grid-template-columns: 200px minmax(0, 1fr); gap: 12px; } }
+.editor .row, .editor .grid2 { min-width: 0; }
+
+/* Home hero on narrower windows: greeting stays on one line, showcase shrinks, then wraps */
+.hero h2 { white-space: nowrap; }
+@media (max-width: 1240px) {
+  .hero { flex-wrap: wrap; row-gap: 14px; }
+  .hero .bs.in-hero { padding: 4px 10px; }
+  .hero .bs.in-hero .bs-slot { width: 56px; height: 56px; }
+  .hero .bs.in-hero .bs-slot.has .badge-svg { width: 62px; height: 57px; }
+  .hero .bs.in-hero .bs-slots { gap: 6px; }
+}
+@media (max-width: 1080px) {
+  .hero .actions { margin-left: 0 !important; width: 100%; justify-content: flex-end; }
+}
+
+/* layers outside #app scale with it (see applyZoom in app.js) */
+.drawer, .modal > .box, #toasts, .menu, .dd-menu, #badgePop > *, #lock > *, .tour-offer { zoom: var(--z, 1); }
+.drawer { height: calc(100vh / var(--z, 1)); bottom: auto; }
+
+/* saved-games row: scrolls sideways, fades out at the edge instead of cutting a chip in half */
+.shelf { -webkit-mask-image: linear-gradient(90deg, #000 calc(100% - 36px), transparent); mask-image: linear-gradient(90deg, #000 calc(100% - 36px), transparent); padding-right: 30px; }
+
+/* Accounts toolbar stays on one row on narrow windows */
+@media (max-width: 1180px) {
+  .toolbar .search { width: auto; flex: 1 1 120px; min-width: 110px; }
+  .toolbar .btn { padding-left: 11px; padding-right: 11px; }
+}
+@media (max-width: 1060px) {
+  .toolbar .btn[onclick^="healthCheck"] { font-size: 0; gap: 0; }
+  .toolbar .btn[onclick^="healthCheck"] svg { font-size: 14px; }
 }

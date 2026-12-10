@@ -859,5 +859,19 @@ async function boot() {
 let booted = false;
 function tryBoot() { if (!booted && window.pywebview && window.pywebview.api && document.readyState !== 'loading') { booted = true; boot(); } }
 window.addEventListener('pywebviewready', tryBoot);
+/* Big screens: scale the whole interface up like browser zoom, so ROcat doesn't sit tiny in
+   the corner of a 1440p/4K window. Normal sizes and mini mode stay at 1x. */
+window.UIZ = 1;
+function applyZoom() {
+  const z = document.body.classList.contains('mini') ? 1 : Math.max(1, Math.min(1.6, innerWidth / 1440, innerHeight / 880));
+  const r = Math.round(z * 20) / 20;      // steps of 5% so it doesn't jitter while resizing
+  if (r === window.UIZ && document.documentElement.style.getPropertyValue('--z')) return;
+  window.UIZ = r;
+  document.documentElement.style.setProperty('--z', r);
+  if (typeof moveIndicator === 'function') requestAnimationFrame(moveIndicator);
+}
+window.addEventListener('resize', applyZoom);
+new MutationObserver(applyZoom).observe(document.body || document.documentElement, { attributes: true, attributeFilter: ['class'] });
+document.addEventListener('DOMContentLoaded', () => { applyZoom(); new MutationObserver(applyZoom).observe(document.body, { attributes: true, attributeFilter: ['class'] }); });
 document.addEventListener('DOMContentLoaded', tryBoot);
 tryBoot();

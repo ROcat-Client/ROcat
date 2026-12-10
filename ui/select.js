@@ -81,15 +81,18 @@
   }
 
   function place(btn, menu) {
+    // sizes below are in screen pixels; the menu itself is scaled by the app's zoom (z)
+    const z = window.UIZ || 1;
     const r = btn.getBoundingClientRect();
-    menu.style.minWidth = r.width + 'px';
-    const h = Math.min(menu.scrollHeight, 300);
+    menu.style.minWidth = r.width / z + 'px';
+    const h = Math.min(menu.scrollHeight * z, 300 * z);
     const below = innerHeight - r.bottom - 10, above = r.top - 10;
     const up = below < h && above > below;
-    menu.style.maxHeight = Math.min(300, (up ? above : below) - 6) + 'px';
-    menu.style.left = Math.min(r.left, innerWidth - Math.max(r.width, menu.offsetWidth) - 8) + 'px';
-    if (up) { menu.style.bottom = (innerHeight - r.top + 6) + 'px'; menu.classList.add('up'); }
-    else menu.style.top = (r.bottom + 6) + 'px';
+    menu.style.maxHeight = Math.min(300, ((up ? above : below) - 6) / z) + 'px';
+    const mw = Math.max(r.width, menu.getBoundingClientRect().width);
+    menu.style.left = Math.min(r.left, innerWidth - mw - 8) / z + 'px';
+    if (up) { menu.style.bottom = (innerHeight - r.top + 6) / z + 'px'; menu.classList.add('up'); }
+    else menu.style.top = (r.bottom + 6) / z + 'px';
   }
 
   function hover(i, scroll = true) {

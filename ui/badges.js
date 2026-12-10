@@ -167,6 +167,7 @@ function badgeSVG(d, locked = false) {
 async function loadBadges() {
   const r = await api('badges');
   if (r && r.ok && Array.isArray(r.defs)) BG.st = { pending: [], unlocked: {}, values: {}, ...r };
+  topBadges();
   return BG.st;
 }
 const unlockedIds = () => Object.keys(BG.st?.unlocked || {});
@@ -427,7 +428,26 @@ async function renderBadges(animate) {
   $$('[data-act]', pg).forEach(b => b.onclick = () => supportAction(b.dataset.act));
 }
 
+/* your showcase, small, in the title bar: visible on every page and both sides */
+function topBadges() {
+  const bar = $('.titlebar'); if (!bar) return;
+  let el = $('#tbBadges');
+  const cats = BG.st ? showcaseCats() : [];
+  if (!cats.length) { el?.remove(); return; }
+  if (!el) {
+    el = document.createElement('button');
+    el.id = 'tbBadges'; el.className = 'tb-badges';
+    el.onclick = () => setPage('badges');
+    bar.insertBefore(el, $('.tb-tools', bar));
+  }
+  const ds = cats.map(bestOf);
+  const html = ds.map((d, i) => `<span class="tbb" style="--i:${i};--ma:${bMat(d).a}">${badgeSVG(d)}</span>`).join('');
+  if (el._html !== html) { el.innerHTML = html; el._html = html; }
+  el.classList.toggle('on-home', S.page === 'home');   // Home already shows them big
+  el.title = 'Your badges: ' + ds.map(d => d.name).join(', ') + ' (click to open Badges)';
+}
 function refreshBadgeViews() {
+  topBadges();
   if (S.page === 'home') homeShowcase();
   if (S.page === 'badges' && !BG.showing) renderBadges(false);
 }
@@ -437,6 +457,8 @@ function refreshBadgeViews() {
   const home = renderHome;
   renderHome = function (...a) { home(...a); homeShowcase(); };
   RENDER.badges = renderBadges;
+  const sp = setPage;
+  setPage = function (...a) { const r = sp(...a); topBadges(); return r; };
   TITLES.badges = 'Badges';
   for (const side of ['alts', 'purrfect']) {
     const nav = NAV[side];
