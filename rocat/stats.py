@@ -5,6 +5,7 @@ Everything is kept in two small structures inside data.json:
   events       recent raw events [time, account id, kind] for the exact "past 24 hours" view
 Session history (start/end per session) is kept separately by the engine.
 """
+import copy
 import datetime as _dt
 import time
 
@@ -379,7 +380,22 @@ BADGE_CATS = [
         (60, "Unstoppable"), (90, "Season Pass"), (180, "Half-Year Hero"), (365, "Year of the Cat")]),
     ("explorer", "Explorer", "Games with 10+ hours played across all your accounts", "g", [
         (5, "Wanderer"), (10, "Explorer"), (25, "Globetrotter"), (50, "World Collector"), (100, "Multiverse")]),
+    # community badges, from the ROcat Discord (needs Discord linked in ROcat)
+    ("linked", "Linked", "Linked your Discord to ROcat", "l", [(1, "Linked")]),
+    ("member", "Member", "Time in the ROcat Discord server", "mo", [
+        (0, "Newcomer"), (1, "Regular"), (3, "Familiar Face"), (6, "Local"), (12, "One Year Strong"), (24, "Old Guard")]),
+    ("booster", "Booster", "Time boosting the ROcat Discord server", "mo", [
+        (0, "Booster"), (1, "Spark"), (2, "Glow"), (3, "Shine"), (6, "Radiant"), (9, "Brilliant"),
+        (12, "Supernova"), (18, "Starforged"), (24, "Eternal Flame")]),
+    ("chatter", "Chatter", "Your level in the ROcat Discord server", "lv", [
+        (5, "Chatty"), (10, "Talkative"), (20, "Social Butterfly"), (35, "Community Star")]),
+    ("supporter", "Supporter", "Supported ROcat with a donation on Ko-fi", "s", [(1, "Supporter")]),
+    ("patron", "Patron", "Supporting ROcat every month on Ko-fi", "$", [
+        (1, "Coffee Patron"), (5, "Snack Patron"), (10, "Lunch Patron"), (25, "Feast Patron"),
+        (50, "Grand Patron"), (100, "Royal Patron")]),
 ]
+COMMUNITY_CATS = {"linked", "member", "booster", "chatter", "supporter", "patron"}
+FORMER_CATS = {"member", "booster", "supporter", "patron"}
 SECRET_CATS = {"explorer"}
 EXPLORER_SEC = 10 * 3600
 
@@ -435,8 +451,12 @@ def badge_values(store, live_rows=(), now=None):
         d = _dt.date.fromisoformat(k)
         cur = cur + 1 if prev and (d - prev).days == 1 else 1
         best, prev = max(best, cur), d
-    return {"playtime": round(total / 3600, 2), "army": peak_game, "streak": best,
-            "explorer": sum(1 for s in games.values() if s >= EXPLORER_SEC)}
+    out = {"playtime": round(total / 3600, 2), "army": peak_game, "streak": best,
+           "explorer": sum(1 for s in games.values() if s >= EXPLORER_SEC)}
+    with store.lock:
+        disc = copy.deepcopy(ensure(store).get("disc") or {})
+    out.update(disc_values(disc, now))
+    return out
 
 
 def check_badges(store, live_rows=(), now=None):
@@ -461,8 +481,11 @@ def badges_state(store, live_rows=()):
         st = ensure(store)
         got = dict(st.get("badges", {}))
         pending = list(st.get("badgesNew", []))
-    cats = [{"id": c, "title": t, "desc": d, "secret": c in SECRET_CATS} for c, t, d, _u, _x in BADGE_CATS]
-    return {"defs": badge_defs(), "cats": cats, "values": vals, "unlocked": got, "pending": pending}
+        disc = copy.deepcopy(st.get("disc") or {})
+    cats = [{"id": c, "title": t, "desc": d, "secret": c in SECRET_CATS, "community": c in COMMUNITY_CATS}
+            for c, t, d, _u, _x in BADGE_CATS]
+    return {"defs": badge_defs(), "cats": cats, "values": vals, "unlocked": got, "pending": pending,
+            "former": disc_former(disc), "discord": bool(disc.get("linked"))}
 
 
 def badges_seen(store, ids):
@@ -470,3 +493,100 @@ def badges_seen(store, ids):
         st = ensure(store)
         drop = set(ids or [])
         st["badgesNew"] = [i for i in st.get("badgesNew", []) if i not in drop]
+
+
+# ---------------------------------------------------------------- Discord roles -> community badges
+MONTH = 30.44 * 86400
+
+
+def _ts(iso):
+    try:
+        return _dt.datetime.fromisoformat(iso.replace("Z", "+00:00")).timestamp()
+    except (AttributeError, ValueError):
+        return None
+
+
+def disc_update(store, member, now=None):
+    """Remember what the Discord check saw. Badges never get taken away; lapsed ones become 'former'."""
+    now = int(now or time.time())
+    roles = set(member.get("roles") or [])
+    with store.lock:
+        st = ensure(store)
+        d = st.setdefault("disc", {})
+        d.setdefault("linked", now)
+
+        def track(key, active, since=None, best=None):
+            x = d.get(key)
+            if not active and not x:
+                return
+            x = d.setdefault(key, {})
+            if active:
+                x.setdefault("first", now)
+                x["last"] = now
+                if since:
+                    x["since"] = since
+            x["active"] = bool(active)
+            if best is not None:
+                x["best"] = max(x.get("best", -1), best)
+
+        joined = _ts(member.get("joinedAt")) if member.get("inServer") else None
+        track("member", bool(joined), member.get("joinedAt"), int((now - joined) // MONTH) if joined else None)
+        boost = _ts(member.get("boostingSince")) if member.get("inServer") else None
+        track("booster", bool(boost), member.get("boostingSince"), int((now - boost) // MONTH) if boost else None)
+        track("supporter", "supporter" in roles, best=1 if "supporter" in roles else None)
+        tiers = [int(r.split("-")[1]) for r in roles if r.startswith("patron-") and r.split("-")[1].isdigit()]
+        track("patron", bool(tiers), best=max(tiers) if tiers else None)
+        if tiers:
+            d["patron"]["cur"] = max(tiers)
+        levels = [int(r.split("-")[1]) for r in roles if r.startswith("level-") and r.split("-")[1].isdigit()]
+        if levels:
+            d["level"] = max(d.get("level", 0), max(levels))
+
+
+def disc_values(d, now=None):
+    now = now or time.time()
+    out = {"linked": 1 if d.get("linked") else 0, "chatter": d.get("level", 0)}
+    for key in ("member", "booster"):
+        x = d.get(key) or {}
+        best = x.get("best", -1)
+        if x.get("active") and _ts(x.get("since")):
+            best = max(best, int((now - _ts(x["since"])) // MONTH))   # keeps growing between checks
+        out[key] = best
+    out["supporter"] = (d.get("supporter") or {}).get("best", 0)
+    out["patron"] = (d.get("patron") or {}).get("best", 0)
+    return out
+
+
+def disc_former(d):
+    """Categories you had before but not right now, with when."""
+    out = {}
+    for key in FORMER_CATS:
+        x = d.get(key)
+        if x and not x.get("active") and x.get("first"):
+            out[key] = {"from": x["first"], "to": x.get("last", x["first"])}
+    return out
+
+
+def disc_merge(local, remote):
+    """Cloud copy of the Discord history: keep the earliest 'first', best tiers; the live check decides 'active'."""
+    if not isinstance(remote, dict):
+        return
+    d = local.setdefault("disc", {})
+    if isinstance(remote.get("linked"), (int, float)):
+        d["linked"] = min(d.get("linked") or remote["linked"], remote["linked"])
+    if isinstance(remote.get("level"), int):
+        d["level"] = max(d.get("level", 0), remote["level"])
+    for key in FORMER_CATS:
+        r = remote.get(key)
+        if not isinstance(r, dict):
+            continue
+        x = d.get(key)
+        if not x:
+            d[key] = {k: r[k] for k in ("first", "last", "best", "since", "active", "cur") if k in r}
+            continue
+        if isinstance(r.get("first"), (int, float)):
+            x["first"] = min(x.get("first") or r["first"], r["first"])
+        if isinstance(r.get("last"), (int, float)):
+            x["last"] = max(x.get("last") or 0, r["last"])
+        if isinstance(r.get("best"), int):
+            x["best"] = max(x.get("best", -1), r["best"])

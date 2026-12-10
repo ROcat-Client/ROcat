@@ -220,6 +220,7 @@ class Store:
         d.pop("lock", None)          # password hash, salts and remember token stay in Python
         d.pop("stats", None)         # can be large; the Stats page asks for exactly what it shows
         d.pop("events", None)
+        d.pop("cloud", None)         # Discord session token; the UI asks cloud_status()
         return d
 
 

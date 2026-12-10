@@ -13,6 +13,7 @@ from pathlib import Path
 
 from . import optimize, roblox, winsys
 from .lock import AppLock
+from .cloud import KOFI_URL, Cloud, CloudError
 from .engine import DATA_DIR, Engine, new_preset
 from .roblox import RobloxError
 
@@ -62,6 +63,19 @@ class Api:
         st = self._store.settings
         self._discord.configure(st.get("discord"), st.get("discordAppId"))
         engine.session_listeners.append(self._on_session)
+        self._cloud = Cloud(self._store, on_change=lambda: self._push("cloud"))
+        threading.Thread(target=self._cloud_loop, daemon=True).start()
+
+    def _cloud_loop(self):
+        time.sleep(20)
+        while True:
+            try:
+                if self._lock.unlocked:
+                    self._cloud.tick()
+                    self._engine.check_badges()
+            except Exception:
+                pass
+            time.sleep(60)
 
     # ---------------------------------------------------------- state
     def _snapshot(self):
@@ -550,6 +564,62 @@ class Api:
         from . import stats as _stats
         _stats.badges_seen(self._store, [i for i in (ids or [])[:200] if isinstance(i, str) and i in _stats.BADGE_IDS])
         self._store.save()
+        return _ok()
+
+    # ---------------------------------------------------------- ROcat Cloud / Discord
+    def cloud_status(self):
+        return _ok(**self._cloud.status())
+
+    def discord_link(self):
+        try:
+            me = self._cloud.link()
+        except CloudError as e:
+            return _err(e)
+        self._engine.check_badges()
+        return _ok(**me)
+
+    def discord_link_cancel(self):
+        self._cloud.cancel_link()
+        return _ok()
+
+    def discord_refresh(self):
+        try:
+            me = self._cloud.refresh()
+            self._cloud.push()
+        except CloudError as e:
+            return _err(e)
+        self._engine.check_badges()
+        return _ok(**me)
+
+    def discord_unlink(self):
+        self._cloud.unlink()
+        return _ok()
+
+    def cloud_sync(self):
+        try:
+            self._cloud.pull()
+            self._cloud.push(force=True)
+        except CloudError as e:
+            return _err(e)
+        self._engine.check_badges()
+        return _ok(**self._cloud.status())
+
+    def cloud_delete(self):
+        try:
+            self._cloud.delete_cloud()
+        except CloudError as e:
+            return _err(e)
+        return _ok()
+
+    def open_kofi(self):
+        try:
+            if winsys.IS_WIN:
+                os.startfile(KOFI_URL)  # noqa
+            else:
+                import webbrowser
+                webbrowser.open(KOFI_URL)
+        except Exception as e:
+            return _err(e)
         return _ok()
 
     def stats(self, aid=None, rng="7d"):
