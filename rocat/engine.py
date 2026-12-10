@@ -22,7 +22,7 @@ VANILLA = "__vanilla__"
 
 DEFAULT_SETTINGS = {
     "theme": "midnight",
-    "logo": "auto",            # auto | angels | kitten
+    "logo": "auto",            # auto | angels | cuddle | kitten
     "animations": True,
     "multiInstance": True,
     "launchMethod": "direct",      # direct = ROcat starts the client itself (flags apply)

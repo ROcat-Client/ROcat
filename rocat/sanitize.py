@@ -27,7 +27,7 @@ def num(v, lo, hi, default):
 SETTING_RULES = {
     "theme": lambda v: v if v in THEMES else None,
     "themeClient": lambda v: v if v in THEMES else None,
-    "logo": lambda v: v if v in ("auto", "angels", "kitten") else None,
+    "logo": lambda v: v if v in ("auto", "angels", "cuddle", "kitten") else None,
     "animations": bool, "multiInstance": bool, "closeExisting": bool, "autoRejoin": bool,
     "launchMethod": lambda v: v if v in ("direct", "protocol") else None,
     "delay": lambda v: num(v, 0, 120, 8), "pollSec": lambda v: num(v, 1, 10, 3), "rejoinMax": lambda v: num(v, 1, 20, 5),

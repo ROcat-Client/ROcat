@@ -637,7 +637,7 @@ async function renderSettings(animate) {
     <div class="theme-note" style="--i:0">Each side keeps its own colours. Click the logo to switch side and pick a theme there too.</div>
     <div class="themes" style="--i:1">${themes}</div>
     <div class="card setting-list" style="margin-top:12px;--i:2">
-      ${optRow('Logo', 'Auto follows the theme', `<div class="logo-pick">${['auto', 'angels', 'kitten'].map(k => `<button data-logo="${k}" class="${k === 'auto' ? 'auto' : ''} ${(st.logo || 'auto') === k ? 'on' : ''}">${k === 'auto' ? 'AUTO' : `<img src="${LOGOS[k]}">`}</button>`).join('')}</div>`)}
+      ${optRow('Logo', 'Auto follows the theme', `<div class="logo-pick">${['auto', 'angels', 'cuddle', 'kitten'].map(k => `<button data-logo="${k}" class="${k === 'auto' ? 'auto' : ''} ${(st.logo || 'auto') === k ? 'on' : ''}">${k === 'auto' ? 'AUTO' : `<img src="${LOGOS[k]}">`}</button>`).join('')}</div>`)}
       ${optRow('Animations', '', switchHTML('sAnim', st.animations))}</div>
 
     ${S.mode === 'purrfect' ? `
@@ -714,7 +714,7 @@ async function renderSettings(animate) {
   if (!info.upToDate) v.style.color = 'var(--warn)';
 }
 function applyTheme(t) { document.body.dataset.theme = t; applyLogo(); }
-const LOGOS = { angels: 'img/angels.jpg', kitten: 'img/kitten.png' };
+const LOGOS = { angels: 'img/angels.jpg', cuddle: 'img/cuddle.jpg', kitten: 'img/kitten.png' };
 const AUTO_LOGO = { midnight: 'angels', void: 'angels', sakura: 'kitten', blossom: 'kitten' };
 function applyLogo() {
   const pick = S.st?.settings?.logo || 'auto';
