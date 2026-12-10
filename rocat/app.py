@@ -541,6 +541,17 @@ class Api:
     def account_history(self, aid):
         return self._engine.history(_int(aid, 0, 2 ** 63, 0), 30)
 
+    def badges(self):
+        from . import stats as _stats
+        self._engine.check_badges()
+        return _ok(**_stats.badges_state(self._store, self._engine._live_rows()))
+
+    def badges_seen(self, ids):
+        from . import stats as _stats
+        _stats.badges_seen(self._store, [i for i in (ids or [])[:200] if isinstance(i, str) and i in _stats.BADGE_IDS])
+        self._store.save()
+        return _ok()
+
     def stats(self, aid=None, rng="7d"):
         try:
             return _ok(**self._engine.stats(_int(aid, 0, 2 ** 63, 0) if aid else None,

@@ -56,6 +56,8 @@ DEFAULT_SETTINGS = {
     "layouts": [],
     "tourDone": False,
     "miniOnTop": True,
+    "badgeShowcase": [],       # up to 3 badge ids shown on Home
+    "badgeSound": True,
     "community": 0,            # 0 = not yet, 1 = hid the home card, 2 = opened the invite
     "communityAsked": False,   # the one-time friendly invite was shown
     "opens": 0,
@@ -247,6 +249,7 @@ class Engine:
             stats.ensure(self.store)        # first run on this version: builds stats from past sessions
         self.multi = winsys.MultiInstance()
         self.sessions = {}
+        self._badge_check = 0
         self.q = queue.Queue()
         self.on_change = None          # callable(kind, toast|None)
         self._core_cursor = 1
@@ -342,6 +345,22 @@ class Engine:
     def history(self, aid=None, limit=40):
         h = self.store.d.get("history", [])
         return [e for e in h if aid is None or e["aid"] == aid][:limit]
+
+    def _live_rows(self):
+        return [{"aid": a, "place": s.place, "game": s.game_name, "start": s.started}
+                for a, s in list(self.sessions.items()) if self._alive(s)[0]]
+
+    def check_badges(self):
+        try:
+            new = stats.check_badges(self.store, self._live_rows())
+        except Exception:
+            return []
+        if new:
+            names = {d["id"]: d["name"] for d in stats.badge_defs()}
+            self.log(f"Badge unlocked: {names[new[-1]]}" + (f" (+{len(new) - 1} more)" if len(new) > 1 else ""), "ok", toast=False)
+            self.store.save()
+            self.notify("badge")
+        return new
 
     def stats(self, aid=None, rng="7d"):
         now = time.time()
@@ -918,6 +937,10 @@ class Engine:
                                 winsys.kill_pid(s.pid)
                                 self._maybe_rejoin(s, force=True)
             stats.peak(self.store, len(self.sessions))
+            stats.peak_ingame(self.store, sum(1 for x in list(self.sessions.values()) if x.in_game))
+            if now - self._badge_check >= 30:
+                self._badge_check = now
+                self.check_badges()
             if changed:
                 self.store.save()
             self.notify("status")

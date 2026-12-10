@@ -360,3 +360,113 @@ def _favorite_time(history, live, want):
             s = nxt
     best = max(parts, key=parts.get)
     return best if parts[best] > 0 else ""
+
+
+# ---------------------------------------------------------------- badges
+BADGE_CATS = [
+    ("playtime", "Playtime", "Hours played across all your accounts", "h", [
+        (1, "First Purr"), (5, "Kitten"), (10, "Curious Cat"), (25, "Playful"), (50, "Regular"),
+        (100, "Dedicated"), (250, "Hooked"), (500, "Committed"), (750, "Night Shifter"), (1000, "Thousand Club"),
+        (1500, "Veteran"), (2000, "Elite"), (2500, "Master"), (5000, "Grandmaster"), (7500, "Mythic"),
+        (10000, "Legend"), (15000, "Immortal"), (20000, "Ascended"), (25000, "Celestial"), (35000, "Cosmic"),
+        (50000, "Eternal Cat")]),
+    ("army", "Alt Army", "Accounts inside a game at the same time", "x", [
+        (2, "Double Trouble"), (3, "Triple Threat"), (4, "Squad"), (5, "High Five"), (6, "Pack"),
+        (8, "Clowder"), (10, "Army"), (12, "Battalion"), (15, "Swarm"), (20, "Legion"),
+        (25, "Horde"), (30, "Empire"), (40, "Overlord"), (50, "Cat Nation")]),
+    ("streak", "Streaks", "Days in a row with at least a minute played", "d", [
+        (3, "Warming Up"), (7, "Week Warrior"), (14, "Fortnight"), (21, "Habit"), (30, "Monthly Menace"),
+        (60, "Unstoppable"), (90, "Season Pass"), (180, "Half-Year Hero"), (365, "Year of the Cat")]),
+    ("explorer", "Explorer", "Games with 10+ hours played across all your accounts", "g", [
+        (5, "Wanderer"), (10, "Explorer"), (25, "Globetrotter"), (50, "World Collector"), (100, "Multiverse")]),
+]
+SECRET_CATS = {"explorer"}
+EXPLORER_SEC = 10 * 3600
+
+
+def badge_defs():
+    out = []
+    for cat, _title, _desc, unit, tiers in BADGE_CATS:
+        for i, (need, name) in enumerate(tiers):
+            out.append({"id": f"{cat}-{need}", "cat": cat, "tier": i, "tiers": len(tiers), "need": need,
+                        "name": name, "unit": unit})
+    return out
+
+
+BADGE_IDS = {d["id"] for d in badge_defs()}
+
+
+def peak_ingame(store, n):
+    if n <= 0:
+        return
+    with store.lock:
+        st = ensure(store)
+        if n > st.get("peakGame", 0):
+            st["peakGame"] = n
+
+
+def badge_values(store, live_rows=(), now=None):
+    """Current progress for every badge category (all accounts combined)."""
+    now = now or time.time()
+    with store.lock:
+        st = ensure(store)
+        buckets = list(st["d"].items())
+        peak_game = st.get("peakGame", 0)
+    total, games, days = 0, {}, {}
+    for key, b in buckets:
+        pt = b.get("pt", 0)
+        total += pt
+        if pt:
+            day = key.partition("|")[2]
+            days[day] = days.get(day, 0) + pt
+        for p, s in (b.get("g") or {}).items():
+            games[p] = games.get(p, 0) + s
+    for r in live_rows:
+        if r.get("start"):
+            sec = now - r["start"]
+            total += sec
+            if r.get("place"):
+                games[str(r["place"])] = games.get(str(r["place"]), 0) + sec
+            for day, s in _split_days(r["start"], now):
+                days[day] = days.get(day, 0) + s
+    best = cur = 0
+    prev = None
+    for k in sorted(d for d, s in days.items() if s >= 60):
+        d = _dt.date.fromisoformat(k)
+        cur = cur + 1 if prev and (d - prev).days == 1 else 1
+        best, prev = max(best, cur), d
+    return {"playtime": round(total / 3600, 2), "army": peak_game, "streak": best,
+            "explorer": sum(1 for s in games.values() if s >= EXPLORER_SEC)}
+
+
+def check_badges(store, live_rows=(), now=None):
+    """Unlocks every badge whose goal is reached. Returns the newly unlocked ids (oldest tier first)."""
+    vals = badge_values(store, live_rows, now)
+    new = []
+    with store.lock:
+        st = ensure(store)
+        got = st.setdefault("badges", {})
+        pending = st.setdefault("badgesNew", [])
+        for d in badge_defs():
+            if d["id"] not in got and vals[d["cat"]] >= d["need"]:
+                got[d["id"]] = int(now or time.time())
+                pending.append(d["id"])
+                new.append(d["id"])
+    return new
+
+
+def badges_state(store, live_rows=()):
+    vals = badge_values(store, live_rows)
+    with store.lock:
+        st = ensure(store)
+        got = dict(st.get("badges", {}))
+        pending = list(st.get("badgesNew", []))
+    cats = [{"id": c, "title": t, "desc": d, "secret": c in SECRET_CATS} for c, t, d, _u, _x in BADGE_CATS]
+    return {"defs": badge_defs(), "cats": cats, "values": vals, "unlocked": got, "pending": pending}
+
+
+def badges_seen(store, ids):
+    with store.lock:
+        st = ensure(store)
+        drop = set(ids or [])
+        st["badgesNew"] = [i for i in st.get("badgesNew", []) if i not in drop]
