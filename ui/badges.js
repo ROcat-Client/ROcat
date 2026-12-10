@@ -3,21 +3,22 @@
 
 /* ---------------------------------------------------------------- materials (low tier -> high tier) */
 const BMAT = [
-  { n: 'Copper', a: '#e7a37a', b: '#9a4f2c', r: '#ffd2b3' },
-  { n: 'Bronze', a: '#f2c27b', b: '#a8642b', r: '#ffe3b8' },
-  { n: 'Silver', a: '#f4f7fc', b: '#8c9ab1', r: '#ffffff' },
-  { n: 'Gold', a: '#ffe98a', b: '#d98d14', r: '#fff6c8' },
-  { n: 'Mint', a: '#a6ffd8', b: '#14a37a', r: '#dbfff0' },
-  { n: 'Aqua', a: '#9ef0ff', b: '#1689c9', r: '#dcfbff' },
-  { n: 'Sapphire', a: '#9db9ff', b: '#2a45d6', r: '#dfe7ff' },
-  { n: 'Amethyst', a: '#e0b8ff', b: '#7432db', r: '#f1e1ff' },
-  { n: 'Rose', a: '#ffc4e2', b: '#de3d8c', r: '#ffe6f2' },
-  { n: 'Ruby', a: '#ff9e9e', b: '#bd1236', r: '#ffd9d9' },
-  { n: 'Platinum', a: '#ffffff', b: '#a9bdd8', r: '#ffffff', fx: 'shine' },
-  { n: 'Obsidian', a: '#7c66b8', b: '#120a26', r: '#ffd877', fx: 'shine' },
-  { n: 'Prism', a: '#ff8ad8', b: '#5b8cff', r: '#ffffff', fx: 'prism' },
-  { n: 'Cosmic', a: '#b48cff', b: '#0c0630', r: '#ffe8a3', fx: 'cosmic' },
+  { n: 'Copper', h: '#ffe0cc', a: '#dc8f62', b: '#8f4626', d: '#4a210f', g: '#5ee6c4' },
+  { n: 'Bronze', h: '#ffecca', a: '#d9a265', b: '#93602a', d: '#4a2e10', g: '#6fd3ff' },
+  { n: 'Silver', h: '#ffffff', a: '#dbe2ec', b: '#8693a9', d: '#414b5d', g: '#5b8cff' },
+  { n: 'Gold', h: '#fff7d6', a: '#f5c84c', b: '#b27a10', d: '#573a04', g: '#ff3d63' },
+  { n: 'Jade', h: '#e8fff5', a: '#52d9a2', b: '#0e8a62', d: '#05402d', g: '#ffd44d' },
+  { n: 'Aqua', h: '#e8fcff', a: '#50cbee', b: '#0e7bae', d: '#053b58', g: '#ffe066' },
+  { n: 'Sapphire', h: '#e6edff', a: '#5d84f6', b: '#203ab2', d: '#0b1758', g: '#ffd166' },
+  { n: 'Amethyst', h: '#f6eaff', a: '#a86cf2', b: '#5821b8', d: '#280a5e', g: '#7dffd4' },
+  { n: 'Rose', h: '#ffeaf5', a: '#f27cb6', b: '#b72a72', d: '#560c33', g: '#ffffff' },
+  { n: 'Ruby', h: '#ffe3e3', a: '#ee4f64', b: '#9c0e2a', d: '#460511', g: '#ffd166' },
+  { n: 'Platinum', h: '#ffffff', a: '#eef2f8', b: '#a5b3c9', d: '#56637a', g: '#9fd8ff', fx: 'shine' },
+  { n: 'Obsidian', h: '#ffe7a3', a: '#4b3b7a', b: '#1b1234', d: '#06030d', g: '#ff4d8d', fx: 'shine', gold: true },
+  { n: 'Prism', h: '#ffffff', a: '#ff9bd6', b: '#6b7bff', d: '#23196a', g: '#ffffff', fx: 'prism' },
+  { n: 'Cosmic', h: '#ffe9b0', a: '#9265ff', b: '#25104f', d: '#06021a', g: '#fff1c4', fx: 'cosmic', gold: true },
 ];
+BMAT.forEach(m => { m.r = m.h; });
 const BCAT_DESC = {
   playtime: n => `Played ${n.toLocaleString()} hour${n === 1 ? '' : 's'} across all your accounts`,
   army: n => `${n} accounts inside a game at the same time`,
@@ -65,35 +66,55 @@ const BICON = {
   streak: '<path d="M60 77c-10 0-17-7-17-16 0-11 10-15 12-27 6 5 8 9 8 15 3-2 5-6 5-9 6 6 9 12 9 21 0 9-7 16-17 16z"/>',
   explorer: '<circle cx="60" cy="54" r="19"/><path d="m68 46-5 13-11 4 5-13z"/>',
 };
+function gemPath(x, y, r) { return `M${x} ${y - r}L${x + r * .9} ${y}L${x} ${y + r}L${x - r * .9} ${y}Z`; }
 function badgeSVG(d, locked = false) {
   const id = 'bg' + (++BG.uid), m = bMat(d), f = d.tier / Math.max(1, d.tiers - 1);
   const secret = locked && bCat(d.cat)?.secret;
   const label = secret ? '?' : bLabel(d);
-  const fs = label.length > 6 ? 12 : label.length > 4 ? 14 : 17;
-  const pw = label.length * fs * .64 + 22;
-  const rim = f >= .66 ? .80 : f >= .33 ? .84 : .87;     // heavier rim the higher you go
+  const fs = label.length > 6 ? 11.5 : label.length > 4 ? 13.5 : 16;
+  const pw = label.length * fs * .64 + 24;
+  const rim = f >= .66 ? .80 : f >= .33 ? .83 : .86;
   const shape = BSHAPE[d.cat];
-  const inner = `translate(60 60) scale(${rim}) translate(-60 -60)`;
-  return `<svg class="badge-svg ${m.fx && !locked ? 'fx-' + m.fx : ''} ${locked ? 'locked' : ''}" style="--glow-c:${m.a}" viewBox="0 0 120 124" xmlns="http://www.w3.org/2000/svg">
+  const sc = k => `translate(60 60) scale(${k}) translate(-60 -60)`;
+  const trim = m.gold ? '#ffd877' : m.h;                 // obsidian and cosmic get gold trim
+  const rays = Array.from({ length: 36 }, (_, i) => { const a = i * 10 * Math.PI / 180; return `M60 56L${(60 + 70 * Math.cos(a)).toFixed(1)} ${(56 + 70 * Math.sin(a)).toFixed(1)}`; }).join('');
+  const gems = !locked && f >= .5 ? (f >= .85 ? [[60, 10], [26, 30], [94, 30]] : [[60, 10]]) : [];
+  return `<svg class="badge-svg ${m.fx && !locked ? 'fx-' + m.fx : ''} ${locked ? 'locked' : ''}" viewBox="0 0 120 124" xmlns="http://www.w3.org/2000/svg">
     <defs>
-      <linearGradient id="${id}r" x1="0" y1="0" x2=".3" y2="1"><stop offset="0" stop-color="${m.r}"/><stop offset=".45" stop-color="${m.a}"/><stop offset="1" stop-color="${m.b}"/></linearGradient>
-      <linearGradient id="${id}f" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${m.b}"/><stop offset=".55" stop-color="${m.a}"/><stop offset="1" stop-color="${m.b}"/></linearGradient>
-      <linearGradient id="${id}h" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".45"/><stop offset=".5" stop-color="#fff" stop-opacity="0"/></linearGradient>
-      <clipPath id="${id}c"><path d="${shape}" transform="${inner}"/></clipPath>
+      <linearGradient id="${id}r" x1="0" y1="0" x2=".35" y2="1">
+        <stop offset="0" stop-color="${m.h}"/><stop offset=".22" stop-color="${m.a}"/><stop offset=".48" stop-color="${m.b}"/>
+        <stop offset=".62" stop-color="${m.a}"/><stop offset=".78" stop-color="${m.h}"/><stop offset="1" stop-color="${m.b}"/></linearGradient>
+      <radialGradient id="${id}f" cx=".5" cy=".3" r=".75"><stop offset="0" stop-color="${m.a}"/><stop offset=".55" stop-color="${m.b}"/><stop offset="1" stop-color="${m.d}"/></radialGradient>
+      <linearGradient id="${id}m" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${m.d}"/><stop offset="1" stop-color="${m.b}"/></linearGradient>
+      <linearGradient id="${id}i" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="${m.h}"/></linearGradient>
+      <linearGradient id="${id}p" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${m.b}"/><stop offset="1" stop-color="${m.d}"/></linearGradient>
+      <linearGradient id="${id}t" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${trim}"/><stop offset=".5" stop-color="${m.b}"/><stop offset="1" stop-color="${trim}"/></linearGradient>
+      <radialGradient id="${id}g" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#fff"/><stop offset=".35" stop-color="${m.g}"/><stop offset="1" stop-color="${m.d}"/></radialGradient>
+      <linearGradient id="${id}h" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".5"/><stop offset=".45" stop-color="#fff" stop-opacity="0"/></linearGradient>
+      <clipPath id="${id}c"><path d="${shape}" transform="${sc(rim)}"/></clipPath>
     </defs>
-    ${f >= .66 && !locked ? `<path d="${shape}" fill="none" stroke="${m.r}" stroke-width="2" opacity=".55" transform="translate(60 60) scale(1.07) translate(-60 -60)"/>` : ''}
-    <path d="${shape}" fill="url(#${id}r)"/>
-    <path d="${shape}" fill="rgba(0,0,0,.18)" transform="translate(60 61.5) scale(${rim + .02}) translate(-60 -60)"/>
-    <path d="${shape}" fill="url(#${id}f)" transform="${inner}"/>
+    ${f >= .66 && !locked ? `<path d="${shape}" fill="none" stroke="url(#${id}t)" stroke-width="1.6" opacity=".8" transform="${sc(1.075)}"/>` : ''}
+    <path d="${shape}" fill="${m.d}" transform="translate(0 2.5)" opacity=".55"/>
+    <path d="${shape}" fill="url(#${id}r)" stroke="${m.d}" stroke-width="1.2"/>
+    <path d="${shape}" fill="none" stroke="rgba(255,255,255,.55)" stroke-width="1" transform="${sc(.975)}"/>
+    <path d="${shape}" fill="${m.d}" transform="${sc(rim + .025)}"/>
+    <path d="${shape}" fill="url(#${id}f)" transform="${sc(rim)}"/>
     <g clip-path="url(#${id}c)">
-      ${m.fx === 'cosmic' && !locked ? [[36, 34], [84, 30], [80, 84], [38, 82], [94, 58], [26, 58], [60, 26]].map(([x, y], i) => `<circle class="b-twinkle" style="--d:${i * .35}s" cx="${x}" cy="${y}" r="${1 + i % 2}" fill="#fff"/>`).join('') : ''}
-      <rect x="0" y="0" width="120" height="62" fill="url(#${id}h)"/>
-      <rect class="b-sweep" x="-70" y="-20" width="22" height="170" fill="#fff" opacity=".3" transform="rotate(22)"/>
+      <path d="${rays}" stroke="${m.h}" stroke-opacity=".09" stroke-width="2.4"/>
+      ${[18, 26, 34, 42, 50].map(r => `<circle cx="60" cy="56" r="${r}" fill="none" stroke="${m.h}" stroke-opacity=".07" stroke-width="1"/>`).join('')}
+      ${m.fx === 'cosmic' && !locked ? [[36, 34], [84, 30], [80, 84], [38, 82], [94, 58], [26, 58], [60, 22], [70, 76]].map(([x, y], i) => `<circle class="b-twinkle" style="--d:${i * .35}s" cx="${x}" cy="${y}" r="${.8 + i % 3 * .5}" fill="#fff"/>`).join('') : ''}
+      <rect x="0" y="0" width="120" height="58" fill="url(#${id}h)"/>
+      <rect class="b-sweep" x="-70" y="-20" width="18" height="170" fill="#fff" opacity=".28" transform="rotate(22)"/>
     </g>
-    <g fill="none" stroke="rgba(0,0,0,.28)" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" transform="translate(0 2)">${BICON[d.cat]}</g>
-    <g fill="none" stroke="#fff" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round">${BICON[d.cat]}</g>
-    <rect x="${60 - pw / 2}" y="92" width="${pw}" height="25" rx="8" fill="${m.b}" stroke="${m.r}" stroke-width="2.5"/>
-    <text x="60" y="${104.5 + fs * .36}" text-anchor="middle" font-family="Inter,Segoe UI,sans-serif" font-weight="900" font-size="${fs}" letter-spacing="-.3" fill="${bLight(m.b) ? '#1b2235' : '#fff'}">${esc(label)}</text>
+    <circle cx="60" cy="55" r="27" fill="url(#${id}m)" stroke="url(#${id}t)" stroke-width="2.2"/>
+    <circle cx="60" cy="55" r="24.2" fill="none" stroke="rgba(0,0,0,.35)" stroke-width="1"/>
+    <g fill="none" stroke="rgba(0,0,0,.45)" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" transform="translate(60 56.5) scale(.86) translate(-60 -54)">${BICON[d.cat]}</g>
+    <g fill="none" stroke="url(#${id}i)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" transform="translate(60 55) scale(.86) translate(-60 -54)">${BICON[d.cat]}</g>
+    ${gems.map(([x, y]) => `<g class="b-gem"><path d="${gemPath(x, y, 6.2)}" fill="${m.d}"/><path d="${gemPath(x, y, 5)}" fill="url(#${id}g)"/><path d="M${x - 2.2} ${y - 1.4}l2.2 -2.2" stroke="#fff" stroke-width="1.1" stroke-linecap="round" opacity=".9"/></g>`).join('')}
+    <rect x="${60 - pw / 2}" y="92.5" width="${pw}" height="24" rx="7" fill="${m.d}" transform="translate(0 1.5)" opacity=".7"/>
+    <rect x="${60 - pw / 2}" y="92" width="${pw}" height="24" rx="7" fill="url(#${id}p)" stroke="url(#${id}t)" stroke-width="2"/>
+    <rect x="${60 - pw / 2 + 3}" y="94.5" width="${pw - 6}" height="1.2" rx=".6" fill="#fff" opacity=".35"/>
+    <text x="60" y="${104.2 + fs * .36}" text-anchor="middle" font-family="Inter,Segoe UI,sans-serif" font-weight="900" font-size="${fs}" letter-spacing=".2" fill="${m.gold ? '#ffe39a' : '#fff'}" style="paint-order:stroke" stroke="rgba(0,0,0,.25)" stroke-width="1.2">${esc(label)}</text>
   </svg>`;
 }
 
@@ -208,7 +229,7 @@ function closePop(ids) {
 }
 function celebrateOne(batch, i, replay) {
   const d = bDef(batch[i]); if (!d) return closePop(batch);
-  const m = bMat(d), cat = bCat(d.cat), nx = nextTier(d.cat);
+  const m = bMat(d), cat = bCat(d.cat), nx = BG.st.defs.find(x => x.cat === d.cat && x.tier === d.tier + 1);
   const v = BG.st.values[d.cat];
   const prog = nx ? Math.min(100, Math.round((v - d.need) / Math.max(1e-9, nx.need - d.need) * 100)) : 100;
   const inShow = (S.st.settings.badgeShowcase || []).includes(d.id);
