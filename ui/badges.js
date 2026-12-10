@@ -19,15 +19,37 @@ const BMAT = [
   { n: 'Cosmic', h: '#ffe9b0', a: '#9265ff', b: '#25104f', d: '#06021a', g: '#fff1c4', fx: 'cosmic', gold: true },
 ];
 BMAT.forEach(m => { m.r = m.h; });
+const BMAT_CAT = {
+  linked: { n: 'Blurple', h: '#eef0ff', a: '#8a94ff', b: '#4651c9', d: '#181e66', g: '#ffffff' },
+  supporter: { n: 'Rose Gold', h: '#fff1ea', a: '#f3bca9', b: '#c27463', d: '#552821', g: '#ff5d8f' },
+};
+Object.values(BMAT_CAT).forEach(m => { m.r = m.h; });
 const BCAT_DESC = {
   playtime: n => `Played ${n.toLocaleString()} hour${n === 1 ? '' : 's'} across all your accounts`,
   army: n => `${n} accounts inside a game at the same time`,
   streak: n => `Played ${n} days in a row`,
   explorer: n => `10+ hours played in ${n} different games`,
+  linked: () => 'Linked your Discord to ROcat',
+  member: n => n ? `In the ROcat Discord for ${fmtMo(n)}` : 'Joined the ROcat Discord',
+  booster: n => n ? `Boosted the ROcat Discord for ${fmtMo(n)}` : 'Boosted the ROcat Discord',
+  chatter: n => `Reached level ${n} in the ROcat Discord`,
+  supporter: () => 'Supported ROcat with a donation on Ko-fi',
+  patron: n => `Supporting ROcat with $${n} a month on Ko-fi`,
 };
+const BCAT_HOW = {
+  linked: 'Link your Discord on the Support page', member: 'Join the ROcat Discord server',
+  booster: 'Boost the ROcat Discord server', chatter: 'Chat in the ROcat Discord to level up',
+  supporter: 'Donate once on Ko-fi, then claim your role', patron: 'Support ROcat monthly on Ko-fi',
+};
+function fmtMo(n) {
+  if (n < 1) return 'under a month';
+  if (n < 12) return `${n} month${n === 1 ? '' : 's'}`;
+  const y = Math.floor(n / 12), m = n % 12;
+  return `${y} year${y === 1 ? '' : 's'}${m ? ` ${m} month${m === 1 ? '' : 's'}` : ''}`;
+}
 const BG = { st: null, queue: [], showing: false, lastInput: Date.now(), uid: 0, audio: null };
 const bDef = id => BG.st?.defs.find(d => d.id === id);
-const bMat = d => BMAT[Math.round(d.tier * (BMAT.length - 1) / Math.max(1, d.tiers - 1))];
+const bMat = d => BMAT_CAT[d.cat] || BMAT[Math.round(d.tier * (BMAT.length - 1) / Math.max(1, d.tiers - 1))];
 const bLight = hex => { const n = parseInt(hex.slice(1), 16); return (0.299 * (n >> 16) + 0.587 * (n >> 8 & 255) + 0.114 * (n & 255)) > 165; };
 const bCat = c => BG.st?.cats.find(x => x.id === c);
 function bLabel(d) {
@@ -35,12 +57,23 @@ function bLabel(d) {
   if (d.unit === 'h') return n >= 1000 ? `${n / 1000}K h` : `${n}h`;
   if (d.unit === 'x') return `×${n}`;
   if (d.unit === 'd') return `${n}d`;
+  if (d.unit === 'l') return 'linked';
+  if (d.unit === 'mo') return n === 0 ? 'new' : n < 12 ? `${n} mo` : `${n / 12} yr`;
+  if (d.unit === 'lv') return `lvl ${n}`;
+  if (d.unit === 's') return 'thank you';
+  if (d.unit === '$') return `$${n}/mo`;
   return `${n} games`;
 }
 function bValueText(cat, v) {
   if (cat === 'playtime') return `${Math.floor(v).toLocaleString()}h played`;
   if (cat === 'army') return `best: ${v} in a game at once`;
   if (cat === 'streak') return `best streak: ${v} day${v === 1 ? '' : 's'}`;
+  if (cat === 'linked') return v ? 'linked' : 'not linked yet';
+  if (cat === 'member') return v >= 0 ? `${fmtMo(v)} in the server` : 'not in the server yet';
+  if (cat === 'booster') return v >= 0 ? `${fmtMo(v)} boosted` : 'not boosting';
+  if (cat === 'chatter') return v ? `level ${v}` : 'no level yet';
+  if (cat === 'supporter') return v ? 'supported ♡' : 'not yet';
+  if (cat === 'patron') return v ? `best tier: $${v}/mo` : 'not a patron yet';
   return `${v} game${v === 1 ? '' : 's'} with 10+ hours`;
 }
 
@@ -59,12 +92,24 @@ const BSHAPE = {
   army: 'M60 5 L107 21 V57 C107 88 87 106 60 117 C33 106 13 88 13 57 V21 Z',
   streak: poly(12, 56, 50),
   explorer: poly(8, 58, 46),
+  linked: 'M60 5a55 55 0 1 1 0 110a55 55 0 1 1 0-110z',
+  member: poly(5, 58, 0, -90),
+  booster: 'M28 8H92L116 40L60 116L4 40Z',
+  chatter: 'M26 6H94Q114 6 114 26V80Q114 98 94 98H74L60 116L46 98H26Q6 98 6 80V26Q6 6 26 6Z',
+  supporter: 'M60 114C20 86 5 64 5 40C5 19 21 6 38 6C48 6 56 12 60 20C64 12 72 6 82 6C99 6 115 19 115 40C115 64 100 86 60 114Z',
+  patron: 'M12 30L36 10L60 24L84 10L108 30V60C108 90 88 106 60 117C32 106 12 90 12 60Z',
 };
 const BICON = {
   playtime: '<circle cx="60" cy="54" r="19"/><path d="M60 43v11l8 5"/>',
   army: '<path d="M42 68V40l9 8h18l9-8v28c0 8-8 13-18 13s-18-5-18-13z"/><path d="M52 60h.01M68 60h.01" stroke-width="6"/>',
   streak: '<path d="M60 77c-10 0-17-7-17-16 0-11 10-15 12-27 6 5 8 9 8 15 3-2 5-6 5-9 6 6 9 12 9 21 0 9-7 16-17 16z"/>',
   explorer: '<circle cx="60" cy="54" r="19"/><path d="m68 46-5 13-11 4 5-13z"/>',
+  linked: '<path d="M54 62a9 9 0 0 1 0-13l6-6a9 9 0 0 1 13 13l-3 3"/><path d="M66 46a9 9 0 0 1 0 13l-6 6a9 9 0 0 1-13-13l3-3"/>',
+  member: '<path d="M41 57 60 40l19 17v19H41z"/><path d="M55 76V65h10v11"/>',
+  booster: '<path d="M47 42h26l10 12-23 26-23-26z"/><path d="M37 54h46M55 42l5 38 5-38"/>',
+  chatter: '<path d="M45 40h30a8 8 0 0 1 8 8v14a8 8 0 0 1-8 8H59l-9 8v-8h-5a8 8 0 0 1-8-8V48a8 8 0 0 1 8-8z"/>',
+  supporter: '<path d="M43 48h29v12a12 12 0 0 1-12 12h-5a12 12 0 0 1-12-12z"/><path d="M72 52h3a6 6 0 0 1 0 12h-4M53 34c-2 3 2 5 0 8M63 34c-2 3 2 5 0 8"/>',
+  patron: '<path d="M41 70 37 45l13 10 10-16 10 16 13-10-4 25z"/>',
 };
 function gemPath(x, y, r) { return `M${x} ${y - r}L${x + r * .9} ${y}L${x} ${y + r}L${x - r * .9} ${y}Z`; }
 function badgeSVG(d, locked = false) {
@@ -321,30 +366,50 @@ async function renderBadges(animate) {
   if (!BG.st) { pg.innerHTML = `<div class="card empty"><span class="spin"></span></div>`; await loadBadges(); }
   const st = BG.st; if (!st) return;
   const total = st.defs.length, got = unlockedIds().length;
-  const cards = st.cats.map((c, ci) => {
+  const card = (c, ci) => {
     const defs = st.defs.filter(d => d.cat === c.id);
     const best = bestOf(c.id), nx = nextTier(c.id), v = st.values[c.id];
     const shown = best || defs[0];
     const m = bMat(shown);
     const hidden = c.secret && !best;
+    const former = best && st.former?.[c.id];
     const from = best ? best.need : 0;
-    const prog = nx ? Math.max(0, Math.min(100, (v - from) / (nx.need - from) * 100)) : 100;
-    const pips = defs.map(d => `<i class="${st.unlocked[d.id] ? 'on' : ''} ${best && d.id === best.id ? 'cur' : ''}" title="${hidden ? '???' : `${esc(d.name)} · ${bLabel(d)}`}"></i>`).join('');
-    return `<div class="card tc ${best ? 'has' : 'none'} ${hidden ? 'secret' : ''}" style="--i:${ci + 1};--ma:${m.a};--mb:${m.b};--mr:${m.r}">
-      <div class="tc-top"><span class="tc-cat">${hidden ? 'Secret' : esc(c.title)}</span>
-        <span class="tc-tier">${best ? `Tier <b>${best.tier + 1}</b> / ${defs.length}` : 'Locked'}</span></div>
-      <button class="tc-badge" data-id="${shown.id}" ${best ? '' : 'disabled'}>${badgeSVG(shown, !best)}</button>
-      <div class="tc-name">${hidden ? '???' : best ? esc(best.name) : 'Not unlocked yet'}</div>
-      <div class="tc-sub">${hidden ? 'Keep exploring different games…' : best ? `${m.n} · ${esc(BCAT_DESC[c.id](best.need))}` : esc(c.desc)}</div>
-      <div class="tc-pips">${pips}</div>
-      ${nx ? `<div class="tc-next">
+    const prog = nx ? Math.max(0, Math.min(100, (v - from) / Math.max(1e-9, nx.need - from) * 100)) : 100;
+    const pips = defs.length > 1 ? `<div class="tc-pips">${defs.map(d => `<i class="${st.unlocked[d.id] ? 'on' : ''} ${best && d.id === best.id ? 'cur' : ''}" title="${hidden ? '???' : `${esc(d.name)} · ${bLabel(d)}`}"></i>`).join('')}</div>` : '';
+    const month = t => new Date(t * 1000).toLocaleDateString(undefined, { month: 'short', year: 'numeric' });
+    const sub = hidden ? 'Keep exploring different games…'
+      : former ? `Former ${esc(c.title.toLowerCase())} · ${month(former.from)} – ${month(former.to)}`
+      : best ? `${m.n} · ${esc(BCAT_DESC[c.id](best.need))}`
+      : esc(c.community ? BCAT_HOW[c.id] : c.desc);
+    let foot;
+    if (c.community && !best) {
+      const act = c.id === 'supporter' || c.id === 'patron' ? ['kofi', 'heart', 'Ko-fi'] : c.id === 'linked' || !st.discord ? ['link', 'chat', 'Link Discord'] : ['join', 'chat', 'Open Discord'];
+      foot = `<div class="tc-how"><span>${esc(BCAT_HOW[c.id])}</span><button class="btn sm" data-act="${act[0]}">${ic(act[1])}${act[2]}</button></div>`;
+    } else if (former) {
+      const again = { member: 'Rejoin the ROcat Discord to light this up again', booster: 'Boost again to light this up and keep climbing',
+        supporter: 'Thank you for supporting ROcat ♡', patron: 'Support monthly again to light this up' }[c.id];
+      foot = `<div class="tc-how"><span>${again}</span>${c.id === 'patron' ? `<button class="btn sm" data-act="kofi">${ic('heart')}Ko-fi</button>` : c.id === 'member' ? `<button class="btn sm" data-act="join">${ic('chat')}Join</button>` : ''}</div>`;
+    } else if (nx) {
+      foot = `<div class="tc-next">
           ${hidden ? '' : `<div class="tc-ghost" title="${esc(nx.name)}">${badgeSVG(nx, true)}</div>`}
           <div class="grow"><div class="tc-next-t"><span>${hidden ? 'Next' : `Next: <b>${esc(nx.name)}</b>`}</span><span>${hidden ? '' : esc(bLabel(nx))}</span></div>
             <div class="bp-next-bar"><i style="--w:${prog}%"></i></div>
-            <small>${hidden ? '' : esc(bValueText(c.id, v)) + ' · '}${Math.floor(prog)}% there</small></div></div>`
-        : `<div class="tc-max">${ic('trophy')}Maxed out. Nothing left to unlock.</div>`}
+            <small>${hidden ? '' : esc(bValueText(c.id, v)) + ' · '}${Math.floor(prog)}% there</small></div></div>`;
+    } else foot = `<div class="tc-max">${ic('trophy')}${defs.length > 1 ? 'Maxed out. Nothing left to unlock.' : 'Unlocked ♡'}</div>`;
+    return `<div class="card tc ${best ? 'has' : 'none'} ${hidden ? 'secret' : ''} ${former ? 'former' : ''}" style="--i:${ci + 1};--ma:${m.a};--mb:${m.b};--mr:${m.r}">
+      <div class="tc-top"><span class="tc-cat">${hidden ? 'Secret' : esc(c.title)}</span>
+        <span class="tc-tier">${former ? 'Former' : best ? (defs.length > 1 ? `Tier <b>${best.tier + 1}</b> / ${defs.length}` : '<b>Unlocked</b>') : 'Locked'}</span></div>
+      <button class="tc-badge" data-id="${shown.id}" ${best ? '' : 'disabled'}>${badgeSVG(shown, !best)}${former ? '<span class="tc-former">former</span>' : ''}</button>
+      <div class="tc-name">${hidden ? '???' : best ? esc(best.name) : 'Not unlocked yet'}</div>
+      <div class="tc-sub">${sub}</div>
+      ${pips}${foot}
     </div>`;
-  }).join('');
+  };
+  const play = st.cats.filter(c => !c.community), comm = st.cats.filter(c => c.community);
+  const cards = `<div class="tc-sec" style="--i:1"><b>Playing</b><span class="line"></span></div>
+    <div class="tc-grid">${play.map(card).join('')}</div>
+    <div class="tc-sec" style="--i:5"><b>Community</b><span class="line"></span>${st.discord ? '' : `<button class="btn sm primary" data-act="link">${ic('chat')}Link Discord to unlock these</button>`}</div>
+    <div class="tc-grid">${comm.map((c, i) => card(c, i + 5)).join('')}</div>`;
   pg.innerHTML = `<div class="${stag(animate)}">
     <div class="card bh" style="--i:0">
       <div class="bh-txt"><span class="tc-cat">Trophy room</span><h2>${got} <small>/ ${total} badges</small></h2>
@@ -353,12 +418,13 @@ async function renderBadges(animate) {
         <span class="bh-sound">${switchHTML('bhSound', S.st.settings.badgeSound !== false)}<span>Unlock sound</span></span></div></div>
       <div class="bh-show"><small>On your Home</small>${showcaseHTML('in-page')}</div>
     </div>
-    <div class="tc-grid">${cards}</div>
+    ${cards}
   </div>`;
   wireShowcase(pg);
   $('#bhPick').onclick = showcasePicker;
   const sw = $('#bhSound'); if (sw) sw.onchange = e => { S.st.settings.badgeSound = e.target.checked; api('save_settings', { badgeSound: e.target.checked }); if (e.target.checked) badgeSound(false); };
   $$('.tc-badge:not([disabled])', pg).forEach(b => b.onclick = () => celebrateOne([b.dataset.id], 0, true));
+  $$('[data-act]', pg).forEach(b => b.onclick = () => supportAction(b.dataset.act));
 }
 
 function refreshBadgeViews() {

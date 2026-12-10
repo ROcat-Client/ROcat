@@ -525,6 +525,9 @@ def disc_update(store, member, now=None):
                 x["last"] = now
                 if since:
                     x["since"] = since
+                    t = _ts(since)
+                    if t:
+                        x["first"] = min(x["first"], int(t))     # the real start date from Discord
             x["active"] = bool(active)
             if best is not None:
                 x["best"] = max(x.get("best", -1), best)
